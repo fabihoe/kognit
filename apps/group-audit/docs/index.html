@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Documentation — Group Audit for Jira</title>
-<meta name="description" content="Documentation for Group Audit for Jira: setup, running a scan, reading the report, CSV column reference, coverage notes and troubleshooting.">
+<meta name="description" content="Documentation for Group Audit for Jira: setup, running a scan, reading the report, asking in Rovo, CSV column reference, coverage notes and troubleshooting.">
 <style>
   :root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#1868db; }
   @media (prefers-color-scheme: dark) {
@@ -33,7 +33,7 @@
 <body>
 <main>
   <h1>Documentation — Group Audit for Jira</h1>
-  <p class="meta">Setup, usage, CSV reference and troubleshooting.</p>
+  <p class="meta">Setup, usage, Rovo, CSV reference and troubleshooting. Covers app version 3.1.</p>
 
   <h2>1. Setup</h2>
   <ol>
@@ -147,19 +147,89 @@
     the “Group members” row says so instead of being left out.
   </p>
 
-  <h2>4. Permissions &amp; security</h2>
+  <h2>4. Asking in Rovo (version 3.1)</h2>
+  <p>
+    If your site has Atlassian Rovo, you can ask Group Audit in chat instead of
+    opening the admin page. The answers come from the same scan engine and carry
+    the same links, coverage notes and “incomplete” warnings.
+  </p>
+  <ol>
+    <li>In a group report, click <strong>Ask Rovo</strong> (next to Export). Rovo
+      opens with the <em>Group Audit Agent</em> and a ready question about that
+      group. The button is only shown on sites with Rovo.</li>
+    <li>Or open Rovo chat, choose <em>Group Audit Agent</em> and ask, for example:
+      <ul>
+        <li><em>Where is the group jira-software-users used?</em></li>
+        <li><em>Which groups have no usages and could be cleaned up?</em></li>
+        <li><em>Who is in the group finance-approvers?</em></li>
+      </ul></li>
+    <li>The first time, Atlassian asks you to allow the app to act on your behalf.
+      After that the agent answers with a one-line verdict, the findings by area
+      with links, and a checklist of what to change before you delete or rename
+      the group.</li>
+  </ol>
+  <h3>What to know</h3>
+  <ul>
+    <li><strong>Jira administrators only.</strong> Anyone else gets a refusal and
+      no data, even if they can open the agent.</li>
+    <li><strong>Exact group names.</strong> The agent answers only for an exact
+      name. For a near match it asks <em>“Did you mean …?”</em> and waits for you;
+      it never picks a similar group on its own.</li>
+    <li><strong>Read-only.</strong> The agent cannot change, delete or create
+      anything, and it says so when asked.</li>
+    <li><strong>Time limit.</strong> One answer may scan for at most 35 seconds and
+      1,500 Jira requests. On very large sites that may not be enough; the answer
+      is then marked <em>incomplete</em> and tells you to run the scan on the admin
+      page, which has no such limit.</li>
+    <li><strong>“No usages found” is not “safe to delete”.</strong> The agent uses
+      the same wording as the report and lists what still has to be checked by
+      hand.</li>
+  </ul>
+  <h3>The three tools</h3>
+  <div class="tablewrap">
+  <table>
+    <tr><th>Tool</th><th>What it returns</th></tr>
+    <tr><td><code>find-group-usage</code></td><td>Every place one group is used, by area, with links, affected projects, member counts and the coverage notes</td></tr>
+    <tr><td><code>list-group-usage</code></td><td>All groups of the site: groups with no usages found, the most used groups, and places that still reference a group that no longer exists</td></tr>
+    <tr><td><code>get-group-members</code></td><td>Who is in a group: people, app and bot accounts, and deactivated accounts that are still members</td></tr>
+  </table>
+  </div>
+  <p>
+    The same tools are packaged as a skill (<code>group-usage-audit</code>) for
+    your own agents in Rovo Studio.
+  </p>
+  <h3>External AI clients (MCP)</h3>
+  <p>
+    The three tools can also be offered to MCP-compatible AI clients through
+    Atlassian’s MCP server. This is <strong>off by default</strong>. A site or
+    organization admin turns it on per installation: <em>Atlassian Administration →
+    Apps → Sites → your site → Connected apps → Group Audit → Details</em>, then
+    enable the tools. Each user then connects their client to
+    <code>https://mcp.atlassian.com/forge/aa56989c-0930-4df2-8892-72849d776a22</code>
+    and approves access in Atlassian’s consent screen. Read that screen before
+    you approve: the client decides which Atlassian permissions it asks for, and
+    a generic client may ask for far more than Group Audit needs, including write
+    access to Jira or Confluence. Group Audit’s own tools only read. The
+    admin-only rule and the user’s own Jira permissions apply in the same way. Before you turn it on, read
+    section 4 of the <a href="../privacy.html">privacy policy</a>: the answers are
+    then delivered to the client the user connected.
+  </p>
+
+  <h2>5. Permissions &amp; security</h2>
   <ul>
     <li>All scopes are granular <strong>read-only</strong> scopes — deliberately not
       the broad “Administer Jira” permission. The app cannot change or delete anything.</li>
     <li>No storage, no egress, no analytics: the app runs entirely on Atlassian
-      infrastructure (<em>Runs on Atlassian</em>) and your data never leaves your instance.
-      Details: <a href="../privacy.html">privacy policy</a>.</li>
-    <li>No backend: every Jira request is made from the app page with <em>your</em>
-      permissions (Forge <code>requestJira</code>), so the app can never see more than
-      you can, and nothing runs outside your session.</li>
+      infrastructure (<em>Runs on Atlassian</em>) and sends nothing to us or to any
+      server outside Atlassian. Details: <a href="../privacy.html">privacy policy</a>.</li>
+    <li>Your permissions, always: on the admin page every Jira request is made from
+      the page with <em>your</em> permissions (Forge <code>requestJira</code>). The
+      Rovo tools run on Atlassian Forge on behalf of the person asking and answer
+      Jira administrators only. Either way the app can never see more than you can.
+      Details: <a href="../security/">security page</a>.</li>
   </ul>
 
-  <h2>5. Troubleshooting</h2>
+  <h2>6. Troubleshooting</h2>
   <h3>“Incomplete scan” banner</h3>
   <p>
     One or more checks could not finish — usually Jira rate limiting on very large
@@ -179,6 +249,18 @@
     so it never degrades your instance. Sites with hundreds of projects take a few
     minutes; the progress bar shows where it is, and you can cancel at any time.
   </p>
+
+  <h3>The agent says the scan is incomplete</h3>
+  <p>
+    The answer says why. If the site is too large for one chat answer, run the
+    scan on the admin page (<em>Jira settings → Apps → Group Audit</em>), which has
+    no time limit. If the app paused to stay inside Jira’s rate limit, try again in
+    an hour or use the admin page, which is not affected.
+  </p>
+  <h3>The agent says it is for Jira administrators only</h3>
+  <p>The Rovo tools answer only people with the <em>Administer Jira</em> global permission. This cannot be changed.</p>
+  <h3>There is no “Ask Rovo” button</h3>
+  <p>The button appears only on sites where Rovo is enabled. The admin page works the same without it.</p>
 
   <h2>Contact</h2>
   <p>

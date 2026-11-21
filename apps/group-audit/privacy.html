@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — Group Audit for Jira</title>
-<meta name="description" content="Privacy policy for Group Audit for Jira: read-only, no storage, no tracking — no data ever leaves your Atlassian instance.">
+<meta name="description" content="Privacy policy for Group Audit for Jira: read-only, no storage, no tracking, nothing sent to us or to any server outside Atlassian.">
 <style>
   :root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#1868db; }
   @media (prefers-color-scheme: dark) {
@@ -25,13 +25,15 @@
 <body>
 <main>
   <h1>Privacy Policy — Group Audit for Jira</h1>
-  <p class="meta">Effective date: 7 August 2026</p>
+  <p class="meta">Effective with app version 3.1 (November 2026) · Previous version: 7 August 2026</p>
 
   <div class="panel">
-    <strong>Summary:</strong> Group Audit runs entirely inside your Atlassian instance
-    on Atlassian Forge infrastructure. It is read-only, stores no data, uses no
-    external servers, no analytics and no cookies. No data — personal or otherwise —
-    is ever transmitted to us or to any third party.
+    <strong>Summary:</strong> Group Audit runs entirely on Atlassian Forge
+    infrastructure. It is read-only, stores no data, uses no external servers, no
+    analytics and no cookies. The app transmits no report data to us or to any
+    third party. Since version 3.1 an admin can also ask the app’s questions in
+    Atlassian Rovo; those answers are then processed by Rovo under Atlassian’s
+    terms (section 4).
   </div>
 
   <h2>1. Who we are</h2>
@@ -40,9 +42,9 @@
     (contact: <a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a>).
     For the data the app reads inside your Jira instance we are
     <strong>neither a data controller nor a data processor</strong> — that data
-    is processed entirely within your Atlassian environment and never reaches
-    us (sections 2–4). We act as a data controller only for support
-    correspondence you choose to send us directly (section 5).
+    is processed on Atlassian’s platform and does not reach us (sections 2–5).
+    We act as a data controller only for support correspondence you choose to
+    send us directly (section 6).
   </p>
 
   <h2>2. What the app does with data</h2>
@@ -54,24 +56,73 @@
     (display names and active/inactive status).
   </p>
   <p>
-    This data is processed <strong>only inside your Atlassian instance</strong> and
-    only for the moment of the scan, to display the audit report in the
-    administrator's browser. The app has <strong>no database and no storage</strong>:
-    results exist only in the administrator's browser session and, if the
-    administrator chooses to export them, in a CSV or JSON file saved locally on
-    their own device. When the page is closed, the results are gone.
+    This data is processed <strong>only on Atlassian’s platform</strong> and only
+    for the moment of the scan, to display the audit report in the administrator's
+    browser. The app has <strong>no database and no storage</strong>: results exist
+    only in the administrator's browser session and, if the administrator chooses
+    to export them, in a CSV or JSON file saved locally on their own device. When
+    the page is closed, the results are gone.
+  </p>
+  <p>
+    Since version 3.1 an administrator can ask the same questions in Atlassian
+    Rovo. In that case three read-only functions of the app, running on Atlassian
+    Forge, read the same data on behalf of the administrator who asks and hand the
+    answer to Rovo. Section 4 describes this.
   </p>
 
   <h2>3. What the app does not do</h2>
   <p>
-    The app has no backend servers of its own, makes no network requests to any
-    system other than your own Atlassian instance (no egress), does not modify any
-    Jira data (read-only permission scopes only), and does not use cookies,
-    analytics, tracking or advertising of any kind. We — the app vendor — never
-    see, receive or store any of your data. We cannot access your Jira instance.
+    The app has no servers of its own outside Atlassian, makes no network requests
+    to any system other than your own Atlassian instance (no egress), does not
+    modify any Jira data (read-only permission scopes only), and does not use
+    cookies, analytics, tracking or advertising of any kind. We — the app vendor —
+    never see, receive or store your reports, group names or member names. We
+    cannot access your Jira instance.
+  </p>
+  <p>
+    What we can see is technical only. Atlassian shows every Forge vendor metrics
+    for its app (number of calls, error rate, duration, per site). If one of the
+    three Rovo functions fails unexpectedly, it writes one line to the app log on
+    Atlassian’s side: the name of the function, the error type, the HTTP status
+    code if there is one, and the code location. The error text itself is not
+    logged, because it could quote a group or filter name. Atlassian lets a
+    vendor read the log lines of the last 30 days. A site administrator can
+    switch off our access to these logs under <em>Atlassian Administration →
+    Apps → Sites → Connected apps → Group Audit → Details → Logs access</em>.
   </p>
 
-  <h2>4. Hosting and platform</h2>
+  <h2>4. Rovo and external AI clients (since version 3.1)</h2>
+  <p>
+    <strong>Rovo.</strong> When an administrator uses the “Ask Rovo” button or the
+    Group Audit Agent, the question (which usually contains a group name) and the
+    app’s answer become part of a Rovo chat. The answer can contain group names,
+    the places where a group is used, project names, links, counts and — if the
+    administrator asks who is in a group — display names of members and whether
+    an account is deactivated. Rovo is operated by Atlassian, not by us. Atlassian
+    processes chat content with AI models, including models of third-party
+    providers, and keeps chat inputs and outputs for a limited time. The details
+    are in Atlassian’s
+    <a href="https://support.atlassian.com/rovo/docs/rovo-data-privacy-and-usage-guidelines/" rel="noopener">Rovo data, privacy, and usage guidelines</a>.
+    The app itself contains no AI model and sends nothing to any AI provider. If
+    you do not use Rovo with the app, none of this happens.
+  </p>
+  <p>
+    <strong>Who can ask.</strong> The functions act on behalf of the person in the
+    chat, after that person has allowed it once, and they answer Jira
+    administrators only. Everyone else receives a refusal and no data.
+  </p>
+  <p>
+    <strong>External AI clients (MCP).</strong> Atlassian can offer the app’s three
+    functions to external, MCP-compatible AI clients. This is switched off by
+    default. Only a site or organization administrator can switch it on for your
+    installation in Atlassian Administration, and each user who then connects a
+    client has to approve it in Atlassian’s consent screen. From that moment the
+    answers described above are delivered to the client that user connected and
+    are subject to that provider’s terms. That is your organization’s decision;
+    we receive nothing in either case.
+  </p>
+
+  <h2>5. Hosting and platform</h2>
   <p>
     The app runs on Atlassian Forge, Atlassian's own app platform. Atlassian's
     processing of your data is governed by the
@@ -81,7 +132,7 @@
     aggregated sales reporting from Atlassian, not your payment data.
   </p>
 
-  <h2>5. Support requests</h2>
+  <h2>6. Support requests</h2>
   <p>
     If you contact us at <a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a>,
     we use your email address and the content of your message solely to answer your
@@ -90,7 +141,7 @@
     legally required.
   </p>
 
-  <h2>6. Your rights</h2>
+  <h2>7. Your rights</h2>
   <p>
     Under the GDPR you have the rights of access, rectification, erasure,
     restriction, data portability and objection regarding personal data we process
@@ -99,7 +150,7 @@
     contact <a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a>.
   </p>
 
-  <h2>7. Changes</h2>
+  <h2>8. Changes</h2>
   <p>
     If the app ever changes in a way that affects data handling, this policy will
     be updated before the change ships, with a new effective date.

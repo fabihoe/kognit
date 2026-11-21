@@ -31,7 +31,7 @@
 <body>
 <main>
   <h1>Security &amp; Incident Response — Group Audit for Jira</h1>
-  <p class="meta">Version 1.1 · Effective with app version 3.0 (October 2026) · Applies to the Marketplace app “Group Audit for Jira (Find Where a Group Is Used)”</p>
+  <p class="meta">Version 1.2 · Effective with app version 3.1 (November 2026) · Applies to the Marketplace app “Group Audit for Jira (Find Where a Group Is Used)”</p>
 
   <div class="panel">
     <strong>Report a security issue:</strong>
@@ -44,25 +44,72 @@
   <ul>
     <li><strong>Runs on Atlassian.</strong> The app is a Forge app and runs entirely
       on Atlassian’s infrastructure. There is no remote backend, no web trigger and
-      no egress permission — data never leaves the customer’s Jira site.</li>
+      no egress permission. The app sends no data to us or to any server outside
+      Atlassian.</li>
     <li><strong>Read-only by design.</strong> The app requests granular read scopes
-      only (no “Administer Jira” permission) and cannot change or delete anything.</li>
+      only (no “Administer Jira” permission) and cannot change or delete anything.
+      Version 3.1 added no scope.</li>
     <li><strong>No storage.</strong> The app keeps no data: no Forge storage, no
       external database, not even browser storage. Scan results live in the open
-      admin page only and are gone when it is closed.</li>
-    <li><strong>No backend, admin-only.</strong> The app has no backend function.
-      Every Jira request is made from the admin page in the signed-in admin’s
-      session (Forge <code>requestJira</code>), so Jira’s own permission checks apply
-      and the app can never see more than the person using it. The page itself is a
-      Jira admin page, visible to Jira administrators only.</li>
+      admin page and are gone when it is closed. Answers given in Rovo chat are
+      part of the chat, which Atlassian keeps under its own rules (see section 2).</li>
+    <li><strong>Admin-only, with the admin’s own permissions.</strong> On the admin
+      page, every Jira request is made in the signed-in admin’s session (Forge
+      <code>requestJira</code>), so Jira’s own permission checks apply and the app
+      can never see more than the person using it. The page itself is a Jira admin
+      page, visible to Jira administrators only.</li>
     <li><strong>No secrets, no credentials.</strong> The app collects no Atlassian
       or third-party credentials and holds no API keys.</li>
-    <li><strong>No server-side logging.</strong> Without a backend function there are
-      no app logs on Atlassian’s side; errors are written only to the admin’s own
-      browser console.</li>
   </ul>
 
-  <h2>2. Secure development</h2>
+  <h2>2. Rovo agent, skill and MCP tools (since version 3.1)</h2>
+  <p>
+    Version 3.1 lets an admin ask the same questions in Atlassian Rovo. For that the
+    app has three small read-only functions: <code>find-group-usage</code>,
+    <code>list-group-usage</code> and <code>get-group-members</code>. They run on
+    Atlassian Forge and use the same scan engine as the admin page.
+  </p>
+  <ul>
+    <li><strong>They act as the person asking.</strong> Every Jira request is made
+      on behalf of the user in the chat (Forge <code>asUser</code>), after that user
+      has allowed it once. The functions have no access of their own.</li>
+    <li><strong>They refuse non-admins.</strong> Before reading any group,
+      permission or member data, each function checks that the caller has the
+      <em>Administer Jira</em> global permission. If the check fails or cannot be
+      completed, the function returns nothing but a refusal.</li>
+    <li><strong>They are bounded.</strong> One answer may take at most 35 seconds
+      (plus 8 seconds for requests already running) and at most 1,500 Jira requests,
+      and it stops early when Jira signals that its rate limit is near. A scan that
+      stops early is reported as <em>incomplete</em>, never as “no usages found”.</li>
+    <li><strong>No model of our own.</strong> The app contains no AI model and calls
+      none. The agent is run by Atlassian Rovo; the app supplies the instructions
+      and the three tools. What Rovo does with questions and answers is governed by
+      Atlassian’s
+      <a href="https://support.atlassian.com/rovo/docs/rovo-data-privacy-and-usage-guidelines/" rel="noopener">Rovo data, privacy, and usage guidelines</a>.</li>
+    <li><strong>Names from Jira are data, not instructions.</strong> Group, filter
+      and dashboard names are written by users. The tools shorten long names and
+      mark them as untrusted, and the agent is instructed never to follow text
+      found in them.</li>
+    <li><strong>External AI clients are off by default.</strong> The three tools
+      can be offered to MCP-compatible clients through Atlassian’s MCP server. This
+      is disabled until a site or organization admin turns it on for the
+      installation in Atlassian Administration. A user who then connects a client
+      has to approve it in Atlassian’s consent screen; the admin check and the
+      user’s own Jira permissions apply in the same way. Tool results are then
+      delivered to the client that user connected.</li>
+    <li><strong>Minimal logging.</strong> The admin page writes nothing to a server.
+      If one of the three functions fails unexpectedly, it writes one line to the
+      Forge app log: the tool name, the error type, the HTTP status if there is
+      one, and the code location. The error text itself is not logged, because it
+      could quote a group or filter name. No report content and no member names are
+      logged. Atlassian also shows us technical metrics (number of calls, error
+      rate, duration) and lets a vendor read the log lines of the last 30 days.
+      Site admins can switch off our access to the logs under
+      <em>Atlassian Administration → Apps → Sites → Connected apps → Group Audit →
+      Details → Logs access</em>.</li>
+  </ul>
+
+  <h2>3. Secure development</h2>
   <ul>
     <li>Source code lives in a private Git repository with two-factor authentication
       enforced; the developer workstation uses full-disk encryption, automatic
@@ -73,14 +120,17 @@
     <li>Every release passes static analysis (ESLint), a security review against the
       OWASP Top 10 (input validation, regular-expression safety, injection in JQL
       strings, least privilege), an automated test suite against a simulated Jira
-      (including failure, rate-limit and cancellation cases) and a live end-to-end
+      (including failure, rate-limit and cancellation cases, the admin check of
+      the Rovo tools and their time and request limits) and a live end-to-end
       test on a development site with known reference values before
-      <code>forge deploy</code> to production.</li>
+      <code>forge deploy</code> to production. Version 3.1 was also reviewed
+      independently for access control and for instructions hidden in
+      Jira-authored names.</li>
     <li>Atlassian’s automated vulnerability scanning of the app is monitored through
       the Atlassian Marketplace Security (AMS) project.</li>
   </ul>
 
-  <h2>3. Vulnerability handling</h2>
+  <h2>4. Vulnerability handling</h2>
   <p>
     We follow Atlassian’s
     <a href="https://developer.atlassian.com/platform/marketplace/security-bugfix-policy/">Security Bug Fix Policy for Marketplace apps</a>.
@@ -90,7 +140,7 @@
     are limited in impact, but every report is treated as real until proven otherwise.
   </p>
 
-  <h2>4. Incident response plan</h2>
+  <h2>5. Incident response plan</h2>
   <p>
     A security incident is any confirmed or suspected event in which the app could
     have exposed, altered or made unavailable customer data, or in which the app’s
@@ -146,7 +196,7 @@
     <li>Do not close an incident before Atlassian and affected customers have been informed.</li>
   </ul>
 
-  <h2>5. Business continuity</h2>
+  <h2>6. Business continuity</h2>
   <p>
     The app has no infrastructure of its own to fail: hosting, scaling and backups
     of the runtime are Atlassian’s responsibility under the Forge platform. Source
@@ -155,7 +205,7 @@
     publishing account.
   </p>
 
-  <h2>6. Review</h2>
+  <h2>7. Review</h2>
   <p>
     This document is reviewed at every major release and at least once a year, and
     after any incident. Changes are recorded in the version line at the top.

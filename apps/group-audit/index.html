@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Group Audit for Jira — Find Where a Group Is Used</title>
-<meta name="description" content="Group Audit for Jira shows every place a Jira Cloud group is used — permission schemes, project roles, notification and issue security schemes, filters, dashboards, product access — before you change or delete it. Read-only, runs on Atlassian, CSV export. Free for sites up to 10 users.">
+<meta name="description" content="Group Audit for Jira shows every place a Jira Cloud group is used — permission schemes, project roles, notification and issue security schemes, filters, dashboards, product access — before you change or delete it. Read-only, runs on Atlassian, CSV export, Rovo agent. Free for sites up to 10 users.">
 <link rel="canonical" href="https://arbeitstyp.de/apps/group-audit/">
 <meta property="og:title" content="Group Audit for Jira — Find Where a Group Is Used">
 <meta property="og:description" content="See every place a group is used in Jira Cloud before you change or delete it. Read-only admin page with CSV export. Free up to 10 users.">
@@ -58,6 +58,7 @@
     <span class="badge">Read-only</span>
     <span class="badge">Runs on Atlassian</span>
     <span class="badge">CSV export</span>
+    <span class="badge">Rovo agent</span>
     <span class="badge">Free up to 10 users</span>
   </p>
 
@@ -92,6 +93,19 @@
     SOX user access reviews.
   </p>
 
+  <h2>Ask in Rovo</h2>
+  <p>
+    New in version 3.1: on sites with Atlassian Rovo, ask the
+    <em>Group Audit Agent</em> in chat — “Where is the group finance-approvers
+    used, and what do I have to change before I delete it?” It runs the same scan,
+    answers with a verdict, the findings with links and a checklist, and marks an
+    unfinished scan as incomplete instead of guessing. It answers Jira
+    administrators only and cannot change anything. The same three read-only tools
+    are available as a skill for your own Rovo agents and, if an admin switches it
+    on, to external AI clients over MCP. See the
+    <a href="docs/">documentation</a>.
+  </p>
+
   <div class="panel">
     <strong>Honest by design.</strong> If any check cannot finish, the report is marked
     <em>incomplete</em> — in the UI and in the CSV export — because an audit tool must
@@ -104,9 +118,10 @@
   <h2>Permissions and data</h2>
   <p>
     All scopes are granular read scopes, deliberately not "Administer Jira". The app
-    cannot change or delete anything, stores nothing, and sends nothing out of your
-    site — it runs entirely on Atlassian infrastructure ("Runs on Atlassian").
-    The <a href="security/">security page</a> lists every scope with a reason.
+    cannot change or delete anything, stores nothing, and sends nothing to us or to
+    any server outside Atlassian — it runs entirely on Atlassian infrastructure
+    ("Runs on Atlassian"). The <a href="security/">security page</a> explains how
+    it is built, including the Rovo tools.
   </p>
 
   <h2>Guide</h2>
@@ -127,8 +142,9 @@
 
   <h2>Privacy in one sentence</h2>
   <p>
-    The app is read-only, stores nothing, and no data ever leaves your Atlassian
-    instance — see the <a href="privacy.html">privacy policy</a>.
+    The app is read-only, stores nothing and sends nothing to us; if you ask it
+    in Rovo, the answer is processed by Atlassian Rovo — see the
+    <a href="privacy.html">privacy policy</a>.
   </p>
 
   <p class="links">
