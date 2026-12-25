@@ -53,6 +53,16 @@
   .shot img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; }
   .shot figcaption { color:var(--muted); font-size:0.88rem; margin-top:8px; line-height:1.5; }
   footer { max-width:720px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
+  .video { margin:18px 0 22px; }
+  .video-box { position:relative; }
+  .video video { display:block; width:100%; height:auto; aspect-ratio:16/9; border:1px solid var(--border); border-radius:10px; background:#edf1fa; }
+  .video button { position:absolute; inset:0; width:100%; padding:0; border:0; border-radius:10px; background:none; cursor:pointer; }
+  .video button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .video .play { position:absolute; left:4.4%; bottom:8%; display:flex; align-items:center; gap:10px; height:44px; padding:0 20px 0 18px; border-radius:999px; background:#1c1e21; color:#fff; font:600 15px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'Hiragino Sans','Noto Sans JP',sans-serif; box-shadow:0 2px 10px rgba(0,0,0,.3); transition:background .15s; }
+  .video .play::before { content:''; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #fff; }
+  @media (max-width:520px) { .video .play { height:34px; gap:8px; padding:0 14px 0 13px; font-size:13px; } .video .play::before { border-width:6px 0 6px 10px; } }
+  .video button:hover .play, .video button:focus-visible .play { background:#0b57d0; }
+  .video figcaption { color:var(--muted); font-size:0.88rem; margin-top:8px; line-height:1.5; }
 </style>
 <script type="application/ld+json">
 {
@@ -112,6 +122,19 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Google スプレッドシートでゴールシークを使う方法（無料アドオン、Excel と同じ使い方）",
+  "description": "70 秒の動画で、Goal Seek – Fast & Private のインストール、損益分岐点の価格の求め方、9 行の一括計算、データテーブルの作成を紹介します。",
+  "inLanguage": "ja",
+  "thumbnailUrl": "https://arbeitstyp.de/apps/goal-seek/assets/tutorial-video-ja.jpg",
+  "contentUrl": "https://arbeitstyp.de/apps/goal-seek/assets/goal-seek-ja.mp4",
+  "uploadDate": "2026-12-25",
+  "duration": "PT1M9S"
+}
+</script>
 </head>
 <body>
 <main>
@@ -126,7 +149,7 @@
     <ol>
       <li><a href="#formula">数式を変形する</a>：簡単な数式ならこれで十分です。</li>
       <li><a href="#google">Google のアドオン「Goal Seek」</a>：無料ですが、レビューには動作が遅いという声があり、すべてのスプレッドシートへのアクセス権を求められます。</li>
-      <li><a href="#fast-private">Goal Seek – Fast &amp; Private</a>：日本語対応で速く、複数の行もまとめて処理できます。アクセスするのは、開いているスプレッドシートだけです。</li>
+      <li><a href="#fast-private">Goal Seek – Fast &amp; Private</a>：日本語対応で速く、複数の行もまとめて処理できます。アクセスするのは、開いているスプレッドシートだけです（<a href="#video">動画あり</a>）。</li>
     </ol>
   </div>
 
@@ -158,7 +181,11 @@
     <li><strong>プライバシーに配慮：</strong>アクセスするのは、アドオンを開いたスプレッドシートだけです。ほかのファイルにはアクセスせず、外部のサーバーにデータを送信することもありません。</li>
     <li><strong>わかりやすい結果：</strong>解がないときは、そのことを伝え、見つかった中で目標に最も近い値を表示し、セルを元の状態に戻します。</li>
   </ul>
-  <figure class="shot"><img src="../assets/guide-goal-seek-ja.png" width="1280" height="640" loading="lazy" alt="損益分岐点の計算が入った Google スプレッドシートと、新しい価格 5,350 を表示している Goal Seek のサイドバー"><figcaption>例の結果です。価格を 5,350 円にすると、利益が 0 になります。</figcaption></figure>
+  <figure class="video" id="video">
+    <div class="video-box"><video controls preload="none" playsinline width="1280" height="720" poster="../assets/tutorial-video-ja.jpg"
+      aria-label="Google スプレッドシートでゴールシークを使う方法（無料アドオン、Excel と同じ使い方）" data-play="動画を見る · 1:09" data-track="gs-video-play-ja"><source src="../assets/goal-seek-ja.mp4" type="video/mp4"><a href="../assets/goal-seek-ja.mp4">動画を見る</a></video></div>
+    <figcaption>すべての手順を 70 秒の動画（音声なし）で紹介しています。損益分岐点の価格を求め、9 行をまとめて計算し、データテーブルを作成します。</figcaption>
+  </figure>
   <p>例の解き方は次のとおりです。</p>
   <ol>
     <li>Google Workspace Marketplace から <a data-track="gs-install-ja-steps" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek_%E2%80%93_fast_private/640557799458">Goal Seek – Fast &amp; Private をインストール</a>します。無料で、1 分もかかりません。</li>
@@ -167,6 +194,7 @@
     <li>［ゴールシークを実行］をクリックします。新しい値と前の値が表示されます。</li>
     <li>［解を残す］を選ぶか、［元に戻す］で元の値に戻します。元の内容は最初の変更の前に保存されるので、途中でキャンセルしてもシートは変わりません。</li>
   </ol>
+  <figure class="shot"><img src="../assets/guide-goal-seek-ja.png" width="1280" height="640" loading="lazy" alt="損益分岐点の計算が入った Google スプレッドシートと、新しい価格 5,350 を表示している Goal Seek のサイドバー"><figcaption>例の結果です。価格を 5,350 円にすると、利益が 0 になります。</figcaption></figure>
 
   <div class="cta">
     <strong>試してみる：</strong><a data-track="gs-install-ja-cta" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek_%E2%80%93_fast_private/640557799458">Google Workspace Marketplace から Goal Seek – Fast &amp; Private をインストール</a>。無料で、1 日の実行回数に制限はなく、日本語で使えます。
@@ -232,6 +260,36 @@
         new Image().src = u.toString();
       } catch (e) {}
     });
+  }
+})();
+(function () {
+  // The poster is the start button; nothing is loaded before. Without this
+  // script the video has the controls of the browser. Counts the first start.
+  var videos = document.querySelectorAll('video[data-play]');
+  for (var i = 0; i < videos.length; i++) {
+    (function (v) {
+      var b = document.createElement('button'), s = document.createElement('span');
+      b.type = 'button';
+      s.className = 'play';
+      s.textContent = v.getAttribute('data-play');
+      b.appendChild(s);
+      v.controls = false;
+      v.parentNode.appendChild(b);
+      b.addEventListener('click', function () {
+        v.parentNode.removeChild(b);
+        v.controls = true;
+        v.focus();
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+        try {
+          var u = new URL('https://arbeitstyp.goatcounter.com/count');
+          u.searchParams.set('p', '/' + v.getAttribute('data-track'));
+          u.searchParams.set('t', v.getAttribute('data-track'));
+          u.searchParams.set('rnd', String(Date.now()));
+          new Image().src = u.toString();
+        } catch (e) {}
+      });
+    })(videos[i]);
   }
 })();
 </script>

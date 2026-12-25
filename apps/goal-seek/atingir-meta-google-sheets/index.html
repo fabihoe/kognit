@@ -53,6 +53,16 @@
   .shot img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; }
   .shot figcaption { color:var(--muted); font-size:0.88rem; margin-top:8px; line-height:1.5; }
   footer { max-width:720px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
+  .video { margin:18px 0 22px; }
+  .video-box { position:relative; }
+  .video video { display:block; width:100%; height:auto; aspect-ratio:16/9; border:1px solid var(--border); border-radius:10px; background:#edf1fa; }
+  .video button { position:absolute; inset:0; width:100%; padding:0; border:0; border-radius:10px; background:none; cursor:pointer; }
+  .video button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .video .play { position:absolute; left:4.4%; bottom:8%; display:flex; align-items:center; gap:10px; height:44px; padding:0 20px 0 18px; border-radius:999px; background:#1c1e21; color:#fff; font:600 15px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'Hiragino Sans','Noto Sans JP',sans-serif; box-shadow:0 2px 10px rgba(0,0,0,.3); transition:background .15s; }
+  .video .play::before { content:''; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #fff; }
+  @media (max-width:520px) { .video .play { height:34px; gap:8px; padding:0 14px 0 13px; font-size:13px; } .video .play::before { border-width:6px 0 6px 10px; } }
+  .video button:hover .play, .video button:focus-visible .play { background:#0b57d0; }
+  .video figcaption { color:var(--muted); font-size:0.88rem; margin-top:8px; line-height:1.5; }
 </style>
 <script type="application/ld+json">
 {
@@ -112,6 +122,19 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Como atingir meta no Google Sheets (complemento gratuito, como no Excel)",
+  "description": "Em 70 segundos: instalar o Goal Seek – Fast & Private, encontrar o preço de equilíbrio, calcular nove linhas de uma vez e criar uma tabela de dados.",
+  "inLanguage": "pt-BR",
+  "thumbnailUrl": "https://arbeitstyp.de/apps/goal-seek/assets/tutorial-video-pt.jpg",
+  "contentUrl": "https://arbeitstyp.de/apps/goal-seek/assets/goal-seek-pt.mp4",
+  "uploadDate": "2026-12-25",
+  "duration": "PT1M10S"
+}
+</script>
 </head>
 <body>
 <main>
@@ -131,7 +154,7 @@
     <ol>
       <li><a href="#isolar">Isolar a variável</a>: basta para fórmulas simples</li>
       <li><a href="#google">O complemento “Goal Seek” do Google</a>: grátis, mas muitas vezes lento segundo as avaliações e com acesso a todas as suas planilhas</li>
-      <li><a href="#fast-private">Goal Seek – Fast &amp; Private</a>: em português, rápido, também para várias linhas e com acesso só à planilha aberta</li>
+      <li><a href="#fast-private">Goal Seek – Fast &amp; Private</a>: em português, rápido, também para várias linhas e com acesso só à planilha aberta (<a href="#video">com vídeo</a>)</li>
     </ol>
   </div>
 
@@ -180,7 +203,11 @@
     <li><strong>Claro:</strong> se não houver solução, ele avisa, mostra o valor mais
       próximo que encontrou e deixa a célula como estava.</li>
   </ul>
-  <figure class="shot"><img src="../assets/guide-goal-seek-pt.png" width="1280" height="640" loading="lazy" alt="Google Sheets com o cálculo do preço de equilíbrio e o painel do Goal Seek, que mostra o novo preço 53,50"><figcaption>O resultado do exemplo: com o preço de R$&nbsp;53,50, o lucro é 0.</figcaption></figure>
+  <figure class="video" id="video">
+    <div class="video-box"><video controls preload="none" playsinline width="1280" height="720" poster="../assets/tutorial-video-pt.jpg"
+      aria-label="Como atingir meta no Google Sheets (complemento gratuito, como no Excel)" data-play="Assistir ao vídeo · 1:09" data-track="gs-video-play-pt"><source src="../assets/goal-seek-pt.mp4" type="video/mp4"><a href="../assets/goal-seek-pt.mp4">Assistir ao vídeo</a></video></div>
+    <figcaption>Todos os passos em um vídeo de 70 segundos, sem som: o preço de equilíbrio, nove linhas de uma vez e uma tabela de dados.</figcaption>
+  </figure>
   <p>Assim se resolve o exemplo:</p>
   <ol>
     <li><a data-track="gs-install-pt-steps" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek_%E2%80%93_fast_private/640557799458">Instale o Goal Seek – Fast &amp; Private</a> pelo Google
@@ -199,6 +226,7 @@
       conteúdo original é salvo antes da primeira alteração, então uma busca cancelada
       não muda sua planilha.</li>
   </ol>
+  <figure class="shot"><img src="../assets/guide-goal-seek-pt.png" width="1280" height="640" loading="lazy" alt="Google Sheets com o cálculo do preço de equilíbrio e o painel do Goal Seek, que mostra o novo preço 53,50"><figcaption>O resultado do exemplo: com o preço de R$&nbsp;53,50, o lucro é 0.</figcaption></figure>
 
   <div class="cta">
     <strong>Experimente:</strong> <a data-track="gs-install-pt-cta" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek_%E2%80%93_fast_private/640557799458">instale o Goal Seek – Fast &amp; Private
@@ -285,6 +313,36 @@
         new Image().src = u.toString();
       } catch (e) {}
     });
+  }
+})();
+(function () {
+  // The poster is the start button; nothing is loaded before. Without this
+  // script the video has the controls of the browser. Counts the first start.
+  var videos = document.querySelectorAll('video[data-play]');
+  for (var i = 0; i < videos.length; i++) {
+    (function (v) {
+      var b = document.createElement('button'), s = document.createElement('span');
+      b.type = 'button';
+      s.className = 'play';
+      s.textContent = v.getAttribute('data-play');
+      b.appendChild(s);
+      v.controls = false;
+      v.parentNode.appendChild(b);
+      b.addEventListener('click', function () {
+        v.parentNode.removeChild(b);
+        v.controls = true;
+        v.focus();
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+        try {
+          var u = new URL('https://arbeitstyp.goatcounter.com/count');
+          u.searchParams.set('p', '/' + v.getAttribute('data-track'));
+          u.searchParams.set('t', v.getAttribute('data-track'));
+          u.searchParams.set('rnd', String(Date.now()));
+          new Image().src = u.toString();
+        } catch (e) {}
+      });
+    })(videos[i]);
   }
 })();
 </script>

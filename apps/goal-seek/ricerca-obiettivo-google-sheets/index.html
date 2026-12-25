@@ -53,6 +53,16 @@
   .shot img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; }
   .shot figcaption { color:var(--muted); font-size:0.88rem; margin-top:8px; line-height:1.5; }
   footer { max-width:720px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
+  .video { margin:18px 0 22px; }
+  .video-box { position:relative; }
+  .video video { display:block; width:100%; height:auto; aspect-ratio:16/9; border:1px solid var(--border); border-radius:10px; background:#edf1fa; }
+  .video button { position:absolute; inset:0; width:100%; padding:0; border:0; border-radius:10px; background:none; cursor:pointer; }
+  .video button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .video .play { position:absolute; left:4.4%; bottom:8%; display:flex; align-items:center; gap:10px; height:44px; padding:0 20px 0 18px; border-radius:999px; background:#1c1e21; color:#fff; font:600 15px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'Hiragino Sans','Noto Sans JP',sans-serif; box-shadow:0 2px 10px rgba(0,0,0,.3); transition:background .15s; }
+  .video .play::before { content:''; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #fff; }
+  @media (max-width:520px) { .video .play { height:34px; gap:8px; padding:0 14px 0 13px; font-size:13px; } .video .play::before { border-width:6px 0 6px 10px; } }
+  .video button:hover .play, .video button:focus-visible .play { background:#0b57d0; }
+  .video figcaption { color:var(--muted); font-size:0.88rem; margin-top:8px; line-height:1.5; }
 </style>
 <script type="application/ld+json">
 {
@@ -112,6 +122,19 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Come usare la ricerca obiettivo in Google Sheets (componente aggiuntivo gratuito, come in Excel)",
+  "description": "In 70 secondi: installare Goal Seek – Fast & Private, trovare il prezzo di pareggio, calcolare nove righe insieme e creare una tabella dati.",
+  "inLanguage": "it",
+  "thumbnailUrl": "https://arbeitstyp.de/apps/goal-seek/assets/tutorial-video-it.jpg",
+  "contentUrl": "https://arbeitstyp.de/apps/goal-seek/assets/goal-seek-it.mp4",
+  "uploadDate": "2026-12-25",
+  "duration": "PT1M9S"
+}
+</script>
 </head>
 <body>
 <main>
@@ -131,7 +154,7 @@
     <ol>
       <li><a href="#invertire">Invertire la formula</a>: basta per le formule semplici</li>
       <li><a href="#google">Il componente aggiuntivo «Goal Seek» di Google</a>: gratis, ma secondo le recensioni spesso lento, e con accesso a tutti i tuoi fogli di lavoro</li>
-      <li><a href="#fast-private">Goal Seek – Fast &amp; Private</a>: in italiano, veloce, anche per molte righe e con accesso solo al foglio di lavoro aperto</li>
+      <li><a href="#fast-private">Goal Seek – Fast &amp; Private</a>: in italiano, veloce, anche per molte righe e con accesso solo al foglio di lavoro aperto (<a href="#video">con video</a>)</li>
     </ol>
   </div>
 
@@ -180,7 +203,11 @@
     <li><strong>Chiaro:</strong> se non c’è una soluzione te lo dice, ti mostra il
       valore più vicino che ha trovato e lascia la cella com’era.</li>
   </ul>
-  <figure class="shot"><img src="../assets/guide-goal-seek-it.png" width="1280" height="640" loading="lazy" alt="Google Sheets con il calcolo del prezzo di pareggio e il riquadro di Goal Seek, che mostra il nuovo prezzo 53,50"><figcaption>Il risultato dell’esempio: con un prezzo di 53,50&nbsp;€ l’utile è 0.</figcaption></figure>
+  <figure class="video" id="video">
+    <div class="video-box"><video controls preload="none" playsinline width="1280" height="720" poster="../assets/tutorial-video-it.jpg"
+      aria-label="Come usare la ricerca obiettivo in Google Sheets (componente aggiuntivo gratuito, come in Excel)" data-play="Guarda il video · 1:09" data-track="gs-video-play-it"><source src="../assets/goal-seek-it.mp4" type="video/mp4"><a href="../assets/goal-seek-it.mp4">Guarda il video</a></video></div>
+    <figcaption>Tutti i passaggi in un video di 70 secondi, senza audio: il prezzo di pareggio, nove righe insieme e una tabella dati.</figcaption>
+  </figure>
   <p>Così si risolve l’esempio:</p>
   <ol>
     <li><a data-track="gs-install-it-steps" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek_%E2%80%93_fast_private/640557799458">Installa Goal Seek – Fast &amp; Private</a> da Google Workspace
@@ -199,6 +226,7 @@
       <em>Ripristina</em>. Il contenuto originale viene salvato prima della prima
       modifica, quindi una ricerca annullata non cambia il tuo foglio.</li>
   </ol>
+  <figure class="shot"><img src="../assets/guide-goal-seek-it.png" width="1280" height="640" loading="lazy" alt="Google Sheets con il calcolo del prezzo di pareggio e il riquadro di Goal Seek, che mostra il nuovo prezzo 53,50"><figcaption>Il risultato dell’esempio: con un prezzo di 53,50&nbsp;€ l’utile è 0.</figcaption></figure>
 
   <div class="cta">
     <strong>Provalo:</strong> <a data-track="gs-install-it-cta" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek_%E2%80%93_fast_private/640557799458">installa Goal Seek – Fast &amp; Private da
@@ -286,6 +314,36 @@
         new Image().src = u.toString();
       } catch (e) {}
     });
+  }
+})();
+(function () {
+  // The poster is the start button; nothing is loaded before. Without this
+  // script the video has the controls of the browser. Counts the first start.
+  var videos = document.querySelectorAll('video[data-play]');
+  for (var i = 0; i < videos.length; i++) {
+    (function (v) {
+      var b = document.createElement('button'), s = document.createElement('span');
+      b.type = 'button';
+      s.className = 'play';
+      s.textContent = v.getAttribute('data-play');
+      b.appendChild(s);
+      v.controls = false;
+      v.parentNode.appendChild(b);
+      b.addEventListener('click', function () {
+        v.parentNode.removeChild(b);
+        v.controls = true;
+        v.focus();
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+        try {
+          var u = new URL('https://arbeitstyp.goatcounter.com/count');
+          u.searchParams.set('p', '/' + v.getAttribute('data-track'));
+          u.searchParams.set('t', v.getAttribute('data-track'));
+          u.searchParams.set('rnd', String(Date.now()));
+          new Image().src = u.toString();
+        } catch (e) {}
+      });
+    })(videos[i]);
   }
 })();
 </script>
