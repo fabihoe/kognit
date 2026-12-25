@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — Goal Seek for Google Sheets</title>
 <meta name="description" content="Privacy policy for the Goal Seek add-on: runs only in the spreadsheet you open it in, no external servers, no tracking — your data never leaves Google Sheets.">
+<link rel="canonical" href="https://arbeitstyp.de/apps/goal-seek/privacy.html">
 <style>
   :root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#188038; }
   @media (prefers-color-scheme: dark) {
@@ -28,31 +29,33 @@
 <body>
 <main>
   <h1>Privacy Policy — Goal Seek for Google Sheets</h1>
-  <p class="meta">Effective date: 16 October 2026 · Last updated: 22 November 2026</p>
+  <p class="meta">Effective date: 25 December 2026 · Applies to version 1.3 and later</p>
 
   <div class="panel">
     <strong>Summary:</strong> Goal Seek runs entirely inside Google Sheets, in the
     one spreadsheet you open it in. It has no external servers, makes no network
-    requests, uses no analytics and no cookies. No spreadsheet data — personal or
-    otherwise — is ever transmitted to us or to any third party. All data stays
+    requests and uses no cookies and no trackers. No spreadsheet data — personal
+    or otherwise — is ever transmitted to us or to any third party. It stays
     inside your Google account, protected by Google's encryption in transit and
-    at rest (see section 6).
+    at rest (see section 6). Google keeps a technical log without cell contents,
+    which we can read (see section 4).
   </div>
 
   <h2>1. Who we are</h2>
   <p>
-    Goal Seek ("the add-on") is operated by Fabian Hönes
+    Goal Seek – Fast &amp; Private ("the add-on") is operated by Fabian Hönes
     (contact: <a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a>).
     For the data the add-on processes inside your spreadsheet we are
     <strong>neither a data controller nor a data processor</strong> — that data is
     processed entirely within your Google account and never reaches us
-    (sections 2–6). We act as a data controller only for support correspondence
-    you choose to send us directly (section 10).
+    (sections 2–6). We act as a data controller only for the technical log
+    (section 4) and for support correspondence you choose to send us directly
+    (section 10).
   </p>
 
   <h2>2. Google user data the add-on accesses</h2>
-  <p>The add-on requests exactly two OAuth scopes — the minimum required for its
-    single function:</p>
+  <p>The add-on requests exactly two OAuth scopes, the minimum required for its
+    function:</p>
   <p>
     <code>…/auth/spreadsheets.currentonly</code> — read and modify
     <em>only the spreadsheet this add-on is used in</em>. The add-on cannot see
@@ -62,36 +65,76 @@
     add-on's user interface and grants no access to your data by itself.
   </p>
   <p>
-    Through these scopes the add-on accesses, in the spreadsheet you use it in:
-    the value and formula of the target cell and the variable cell you select,
-    the recalculated values during the search, the sidebar form inputs you type,
-    and the address of the cell currently selected in the sheet and whether it
-    holds a formula (so that clicking a cell can fill a field). To suggest
-    suitable variable cells, it also reads the formulas and values of the cells
-    your target formula refers to, directly or through other formulas (at most
-    40 cells), and the neighbouring cells to the left of and above each
-    suggested cell, whose text it shows as a label. It also reads the
-    spreadsheet's locale and time zone and your language setting, so that
-    numbers and dates are read and shown correctly. It accesses nothing else —
-    not your other spreadsheets, not your Drive, not your contacts, not your
-    email, not your account profile.
+    The add-on's page in the Google Workspace Marketplace also lists your email
+    address and your personal info. Google includes these two permissions for
+    every app by default; the add-on uses neither.
+  </p>
+  <p>Through these scopes the add-on accesses, in the spreadsheet you use it in:</p>
+  <ul>
+    <li><strong>The cells you choose:</strong> the formula cells, the cells to
+      change and, if the target value stands in the sheet, the goal cells. It
+      reads their values, formulas and number formats and checks whether a text
+      among them contains links or several text styles. During a run it reads
+      the recalculated results. Cells that lie close together are read as one
+      block, and those in between are not used. When it puts content back, it may
+      switch off a cell's data validation rule for a moment and then set it
+      again.</li>
+    <li><strong>What you enter in the sidebar</strong>, and the address of the
+      range currently selected in the sheet and whether it holds a formula, so
+      that clicking a cell can fill a field.</li>
+    <li><strong>For suggestions and names:</strong> to suggest suitable cells to
+      change, it reads the formulas and values of the cells your formula refers
+      to, directly, through other formulas or through named ranges (about 80
+      cells at most). Here, too, cells that lie close together are read as one
+      block. It shows the text to the left of or above a cell as its name. If a cell you choose as the formula cell has no formula
+      of its own, it looks at the formulas above and to the left of it, because
+      an array formula there may fill the cell.</li>
+    <li><strong>For undoing:</strong> up to ten cells on either side of the
+      changed cells. From them it calculates a fingerprint (a short checksum,
+      not the contents), so that it still finds the right cells if rows or
+      columns were inserted or sorted in the meantime. If the cells have moved,
+      it looks for them up to 50 rows and 5 columns away.</li>
+    <li><strong>Settings:</strong> the names of the sheets, the spreadsheet's
+      locale and time zone, and your language setting, so that numbers and dates
+      are read and shown correctly.</li>
+  </ul>
+  <p>
+    It accesses nothing else: not your other spreadsheets, not your Drive, not
+    your contacts, not your email, not your account profile.
   </p>
 
   <h2>3. How that data is used</h2>
   <p>
-    When you run a goal seek, the add-on reads the value of the target cell and
-    of the variable cell you selected, writes trial values into that
-    <strong>one variable cell</strong>, and reads the recalculated target value
-    until a solution is found. Before the first write it saves the original
-    content of the variable cell into the spreadsheet's own document properties,
-    so it can always be restored — after a cancel, an error, or an interrupted
-    run. While you fill in the form, it shows the current values of the cells
-    you chose and suggests variable cells as described in section 2; these reads
-    only produce hints in the sidebar and are not stored. It also remembers your
-    last form inputs per spreadsheet, so the sidebar can prefill them next time,
-    and counts your successful runs, so that after the first one it can ask
-    whether you would like to rate the add-on (at most twice in total). That is the
-    <strong>only</strong> use of the data — providing the goal-seek feature you
+    <strong>Goal seek.</strong> The add-on writes trial values into the
+    <strong>cell you selected for changing</strong> (or, if you selected a range,
+    into its cells, up to 500) and reads the recalculated results until a
+    solution is found.<br>
+    <strong>Data table.</strong> The add-on writes each value of your series into
+    the one or two input cells you selected, reads the results and puts the
+    original content back. It writes the finished table into a new sheet of the
+    same spreadsheet.<br>
+    <strong>Example.</strong> If you ask for the example, the add-on creates a
+    new sheet with a small sample calculation in the same spreadsheet.
+  </p>
+  <p>
+    Before the first write it saves the original content of the cells it is going
+    to change in the spreadsheet's own document properties, so that they can be
+    restored after a cancel, an error or an interrupted run, and when you click
+    “Undo”. If an earlier run was interrupted, even another person's, the next
+    run puts the original content back into cells that still hold a trial value.
+    If you ask it to, the add-on deletes a sheet that it has just created. It
+    writes nowhere else.
+  </p>
+  <p>
+    While you fill in the form, the add-on shows the current values of the cells
+    you chose and suggests cells as described in section 2. These reads only
+    produce hints in the sidebar and are not stored. It remembers your last form
+    inputs per spreadsheet, so that the sidebar can fill them in next time, and
+    counts your successful runs, so that it can ask whether you would like to
+    rate the add-on (at most twice in total).
+  </p>
+  <p>
+    That is the <strong>only</strong> use of the data: providing the feature you
     invoked. There is no secondary use of any kind.
   </p>
 
@@ -99,34 +142,62 @@
   <p>
     All processing happens <strong>inside Google's infrastructure</strong>,
     executed by Google Apps Script under your own Google account. Nothing is
-    copied to any system outside your Google account. We — the developer —
-    operate no servers and no databases, and we never see, receive, store or
-    retain any of your spreadsheet data.
+    copied to any system outside Google. We, the developer, operate no servers
+    and no databases for the add-on, and we never see, receive, store or retain
+    any of your spreadsheet data.
   </p>
-  <p>The add-on persists only the following, all in Google Apps Script's
-    storage for your account:</p>
+  <p>
+    <strong>Technical log.</strong> Google logs every call of the add-on, and we
+    can read this log: the name of the function, the time, how long it took,
+    whether it succeeded, the error message if it failed, and a temporary,
+    anonymous user key. We use it to find errors and to see how often functions
+    are used (legal basis: Art. 6(1)(f) GDPR — our interest in an add-on that
+    works). The log contains none of your formulas or cell values; an error
+    message can contain the address of a cell, the name of a sheet or the ID of
+    the spreadsheet. Google deletes the entries after 30 days.
+  </p>
+  <p>The add-on itself persists only the following, all in Google Apps Script's
+    storage.</p>
+  <p>In the <strong>document properties</strong>, which belong to the
+    spreadsheet:</p>
   <ul>
-    <li>the saved original content of the variable cell, in the spreadsheet's
-      own document properties, until the run is over and the cell either keeps
-      the new value or has its original content back;</li>
-    <li>while a run is active, a short marker in the same document properties
-      that stops two people from running Goal Seek on one spreadsheet at the
-      same time; it is removed when the run ends. The marker and the saved
-      original content are filed under a temporary, anonymous user key provided
-      by Google, so that several people can use the add-on in one spreadsheet;</li>
-    <li>your last sidebar inputs (cell references, target value and advanced
-      options), stored per spreadsheet ID for up to the 20 spreadsheets you used
-      most recently, in the add-on's user properties. These belong to your
-      Google account and only the add-on can read them, while you use it;</li>
-    <li>in the same user properties, the number of your successful runs and
-      whether you have answered the rating request.</li>
+    <li>the original content of the cells it changes (value or formula, displayed
+      text and, for text cells, the number format), the last numbers it has
+      written into them, and the fingerprints described in section 2. This
+      is removed when you keep or undo the result. If you close the sidebar
+      without choosing, it is replaced at your next run in this spreadsheet;</li>
+    <li>while a run is active, a short marker that stops two people from running
+      Goal Seek in one spreadsheet at the same time. It is removed when the run
+      ends;</li>
+    <li>after a run, a small note with a random run ID and the time, which lets
+      the sidebar pick up the result if the connection was interrupted. For a
+      data table it also contains the ID of the new sheet. If someone changed a
+      cell during a run, so that the add-on left it alone, the note contains the
+      address and the previous content of that cell (eight cells at most). The
+      note is replaced at your next run.</li>
+  </ul>
+  <p>
+    These entries also hold cell addresses, random run IDs and times. They are
+    filed under a temporary, anonymous user key provided by Google, so that
+    several people can use the add-on in one spreadsheet. Entries older than 30
+    days (one day if the storage is full) are deleted when someone uses the
+    add-on in the spreadsheet again.
+  </p>
+  <p>In the add-on's <strong>user properties</strong>, which belong to your Google
+    account and which only the add-on can read, while you use it:</p>
+  <ul>
+    <li>your last sidebar inputs (cell references, target value, advanced
+      options and the series of a data table) together with the ID of the
+      spreadsheet, for up to the 20 spreadsheets you used most recently;</li>
+    <li>the number of your successful runs and whether you have answered the
+      rating request.</li>
   </ul>
   <p>
     Document properties live inside the spreadsheet and are deleted together
     with it. The user properties contain no cell values other than the
     references and numbers you typed into the form; older entries are replaced
-    automatically. Because no data ever reaches us, our own retention period for
-    Google user data is <strong>zero</strong>.
+    automatically. Because no cell contents ever reach us, our own retention
+    period for them is <strong>zero</strong>.
   </p>
 
   <h2>5. Sharing of Google user data</h2>
@@ -135,8 +206,7 @@
     to anyone — no third parties, no service providers, no advertisers, no data
     brokers. Technically we could not even do so, because the data never leaves
     your Google account. The add-on makes no network requests to any external
-    system (no egress) and uses no cookies, analytics, tracking or advertising of
-    any kind.
+    system (no egress) and uses no cookies, trackers or advertising of any kind.
   </p>
 
   <h2>6. Data protection mechanisms</h2>
@@ -152,9 +222,8 @@
     <a href="https://cloud.google.com/docs/security/encryption/default-encryption" rel="noopener">Google's default encryption documentation</a>.<br>
     <strong>Data minimization &amp; least privilege.</strong> The add-on requests
     the narrowest available scopes (section 2): it can only touch the spreadsheet
-    it runs in, and only while you use it. It reads only the cells involved in
-    the goal-seek you configure and, for the suggestions, the cells your target
-    formula depends on.<br>
+    it runs in, and only while you use it. It reads only the cells described in
+    section 2.<br>
     <strong>No external attack surface.</strong> With no servers, no database and
     no egress, there is no system of ours that could be breached to expose your
     data. Sandboxing and isolation of the Apps Script runtime are provided and
@@ -163,8 +232,8 @@
     that publishes the add-on is protected by strong authentication (two-factor
     authentication). No mechanism exists by which the developer can read user
     spreadsheets through the add-on.<br>
-    <strong>Change control.</strong> The add-on ships as reviewed, versioned
-    releases through the Google Workspace Marketplace. Any future change to the
+    <strong>Change control.</strong> The add-on ships as versioned releases
+    through the Google Workspace Marketplace. Any future change to the
     requested scopes would trigger a new Google review and a new consent screen —
     the add-on's access cannot silently expand.<br>
     <strong>Incident response.</strong> In the unlikely event of a security
@@ -187,8 +256,8 @@
     including the Limited Use requirements, and to the
     <a href="https://developers.google.com/workspace/marketplace/terms/policies" rel="noopener">Google Workspace Marketplace program policies</a>.
     In short: data accessed via the scopes above is used only to provide the
-    user-facing goal-seek feature, and is never transferred, sold, used for
-    advertising, or used to train AI/ML models.
+    user-facing features (goal seek and data tables), and is never transferred,
+    sold, used for advertising, or used to train AI/ML models.
   </p>
 
   <h2>9. Revoking access and deleting data</h2>
@@ -196,14 +265,15 @@
     You can revoke the add-on's access at any time at
     <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>
     or uninstall it via <em>Extensions → Add-ons → Manage add-ons</em> in Google
-    Sheets — the add-on then loses all access immediately. The small amount of
-    data stored in a spreadsheet's document properties (section 4) is removed by
-    deleting the spreadsheet, and it never leaves that file. The entries in the
-    add-on's user properties stay with your Google account; they hold only cell
-    references, the numbers you typed into the form and two counters, and older
-    entries are replaced automatically. Because we hold no
-    copy of your data, there is nothing further for us to delete; if you have
-    any doubt, contact us (section 10) and we will confirm this for your case.
+    Sheets. Revoking takes effect immediately. The small amount of data stored in
+    a spreadsheet's document properties (section 4) is removed by deleting the
+    spreadsheet, and it never leaves that file. The entries in the add-on's user
+    properties stay with your Google account; they hold only cell references, the
+    numbers you typed into the form, the IDs of the spreadsheets, the number of
+    your successful runs and your answer to the rating request, and older entries
+    are replaced automatically. Because we hold no copy of your spreadsheet data,
+    there is nothing further for us to delete; if you have any doubt, contact us
+    (section 10) and we will confirm this for your case.
   </p>
 
   <h2>10. Support requests</h2>
@@ -219,8 +289,8 @@
   <p>
     Under the GDPR you have the rights of access, rectification, erasure,
     restriction, data portability and objection regarding personal data we
-    process (which, per the above, is limited to support correspondence). You
-    also have the right to lodge a complaint with a supervisory authority. For
+    process (which, per the above, is limited to the technical log and support
+    correspondence). You also have the right to lodge a complaint with a supervisory authority. For
     any request, contact <a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a>.
   </p>
 
