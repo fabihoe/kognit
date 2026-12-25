@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- built by goal-seek-sheets/website/build-guides.js -->
+<title>Atingir meta no Google Sheets: 3 formas com exemplos</title>
+<meta name="description" content="O Google Sheets não tem o Atingir Meta do Excel. Três formas de fazer isso, com exemplos: isolar a variável, o complemento do Google ou um mais rápido.">
+<link rel="canonical" href="https://arbeitstyp.de/apps/goal-seek/atingir-meta-google-sheets/">
+<link rel="alternate" hreflang="en" href="https://arbeitstyp.de/apps/goal-seek/how-to-goal-seek-in-google-sheets/">
+<link rel="alternate" hreflang="de" href="https://arbeitstyp.de/apps/goal-seek/zielwertsuche-google-sheets/">
+<link rel="alternate" hreflang="es" href="https://arbeitstyp.de/apps/goal-seek/buscar-objetivo-google-sheets/">
+<link rel="alternate" hreflang="pt-BR" href="https://arbeitstyp.de/apps/goal-seek/atingir-meta-google-sheets/">
+<link rel="alternate" hreflang="it" href="https://arbeitstyp.de/apps/goal-seek/ricerca-obiettivo-google-sheets/">
+<link rel="alternate" hreflang="fr" href="https://arbeitstyp.de/apps/goal-seek/valeur-cible-google-sheets/">
+<link rel="alternate" hreflang="ja" href="https://arbeitstyp.de/apps/goal-seek/goal-seek-google-spreadsheet-ja/">
+<link rel="alternate" hreflang="x-default" href="https://arbeitstyp.de/apps/goal-seek/how-to-goal-seek-in-google-sheets/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Atingir meta no Google Sheets: 3 formas com exemplos">
+<meta property="og:description" content="O Google Sheets não tem o Atingir Meta do Excel. Três formas de fazer isso, com exemplos: isolar a variável, o complemento do Google ou um mais rápido.">
+<meta property="og:url" content="https://arbeitstyp.de/apps/goal-seek/atingir-meta-google-sheets/">
+<meta property="og:image" content="https://arbeitstyp.de/apps/goal-seek/assets/guide-goal-seek-pt.png">
+<style>
+:root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#188038; }
+  @media (prefers-color-scheme: dark) {
+    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#5bb974; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'Hiragino Sans','Noto Sans JP',sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
+  main { max-width:720px; margin:0 auto; padding:48px 20px 64px; }
+  h1 { font-size:1.75rem; margin:0 0 4px; line-height:1.3; }
+  .meta { color:var(--muted); font-size:0.9rem; margin:0 0 28px; }
+  .back { margin-top:36px; }
+  h2 { font-size:1.25rem; margin:34px 0 8px; }
+  h3 { font-size:1.05rem; margin:22px 0 6px; }
+  ul, ol { padding-left:20px; margin:8px 0; }
+  li { margin:6px 0; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:18px 0; }
+  code { background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; font-size:0.9em; overflow-wrap:anywhere; }
+  .scroll { overflow-x:auto; margin:12px 0; }
+  table { border-collapse:collapse; margin:12px 0; width:100%; max-width:420px; }
+  .scroll table { margin:0; width:auto; max-width:none; }
+  th, td { border:1px solid var(--border); padding:6px 10px; text-align:left; font-size:0.95rem; }
+  th { background:var(--panel); }
+  table.model td:last-child, table.model th:last-child, table.num td, table.num th { text-align:right; }
+  table.num th:first-child, table.num td.l { text-align:left; }
+  .neg { background:rgba(234,67,53,.16); }
+  .pos { background:rgba(52,168,83,.20); }
+  .cta { background:var(--panel); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:8px; padding:16px 18px; margin:26px 0; }
+  .shot { margin:18px 0 22px; }
+  .shot img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; }
+  .shot figcaption { color:var(--muted); font-size:0.88rem; margin-top:8px; line-height:1.5; }
+  footer { max-width:720px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Atingir meta no Google Sheets: 3 formas com exemplos",
+  "description": "O Google Sheets não tem o Atingir Meta do Excel. Três formas de fazer isso, com exemplos: isolar a variável, o complemento do Google ou um mais rápido.",
+  "inLanguage": "pt-BR",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "author": {
+    "@type": "Person",
+    "name": "Fabian Hönes"
+  },
+  "image": "https://arbeitstyp.de/apps/goal-seek/assets/guide-goal-seek-pt.png",
+  "mainEntityOfPage": "https://arbeitstyp.de/apps/goal-seek/atingir-meta-google-sheets/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "pt-BR",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "O Google Sheets tem o Atingir Meta?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não, esse recurso não vem incluído. No Excel, ele fica em Dados → Teste de Hipóteses; no Google Sheets, você precisa de um complemento ou isola a variável à mão."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "É grátis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. O complemento do Google é grátis, e o Goal Seek – Fast & Private também, sem limite diário."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ele pode mudar várias células ao mesmo tempo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cada fórmula tem uma única célula que muda. Com intervalos, você resolve muitas fórmulas em uma só busca. Para otimizar várias variáveis com restrições, você precisa de um solver, que é outro tipo de ferramenta."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Meus dados estão seguros?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Veja as permissões na hora de instalar. O complemento do Google pede acesso a todas as suas planilhas. O Goal Seek – Fast & Private usa a permissão limitada spreadsheets.currentonly, que vale só para o arquivo em que você o abre, e não envia nada para servidores externos. Mais informações na política de privacidade (em inglês)."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+  <h1>Atingir meta no Google Sheets</h1>
+  <p class="meta">Dezembro de 2026 · 7 minutos de leitura · <a href="../index.html" lang="en">Goal Seek – Fast &amp; Private</a><br><a href="../how-to-goal-seek-in-google-sheets/" lang="en" hreflang="en">English</a> · <a href="../zielwertsuche-google-sheets/" lang="de" hreflang="de">Deutsch</a> · <a href="../buscar-objetivo-google-sheets/" lang="es" hreflang="es">Español</a> · <a href="../ricerca-obiettivo-google-sheets/" lang="it" hreflang="it">Italiano</a> · <a href="../valeur-cible-google-sheets/" lang="fr" hreflang="fr">Français</a> · <a href="../goal-seek-google-spreadsheet-ja/" lang="ja" hreflang="ja">日本語</a></p>
+
+
+  <p><strong>O Atingir Meta calcula de trás para frente:</strong> você sabe qual
+  resultado uma fórmula deve dar e procura o valor de entrada que leva até ele. Com
+  que preço o lucro é exatamente zero? Que rendimento seu plano de poupança precisa
+  ter para chegar a R$&nbsp;40.000? Que nota você precisa tirar na última prova?</p>
+
+  <div class="panel">
+    <strong>Em resumo:</strong> o Google Sheets (Planilhas Google) <em>não tem</em>
+    esse recurso. No Excel, ele fica em <em>Dados → Teste de Hipóteses → Atingir
+    Meta</em>. No Google Sheets, há três caminhos:
+    <ol>
+      <li><a href="#isolar">Isolar a variável</a>: basta para fórmulas simples</li>
+      <li><a href="#google">O complemento “Goal Seek” do Google</a>: grátis, mas muitas vezes lento segundo as avaliações e com acesso a todas as suas planilhas</li>
+      <li><a href="#fast-private">Goal Seek – Fast &amp; Private</a>: em português, rápido, também para várias linhas e com acesso só à planilha aberta</li>
+    </ol>
+  </div>
+
+  <h2 id="exemplo">O exemplo: o preço de equilíbrio</h2>
+  <p>Você vende um produto e quer saber a partir de que preço deixa de perder
+  dinheiro:</p>
+  <table class="model">
+    <tr><th></th><th>A</th><th>B</th></tr>
+    <tr><td><strong>1</strong></td><td>Unidades vendidas</td><td>400</td></tr>
+    <tr><td><strong>2</strong></td><td>Preço por unidade</td><td>R$&nbsp;49,00</td></tr>
+    <tr><td><strong>3</strong></td><td>Custo variável por unidade</td><td>R$&nbsp;31,00</td></tr>
+    <tr><td><strong>4</strong></td><td>Custos fixos</td><td>R$&nbsp;9.000,00</td></tr>
+    <tr><td><strong>5</strong></td><td>Lucro</td><td>=B1*(B2-B3)-B4</td></tr>
+  </table>
+  <p>Com o preço de R$&nbsp;49,00, o lucro é de
+  <strong>−R$&nbsp;1.800,00</strong>. A meta: <strong>levar B5 a 0 alterando
+  B2.</strong> A resposta é R$&nbsp;53,50, e é esse valor que o Google Sheets
+  precisa encontrar.</p>
+
+  <h2 id="isolar">Forma 1: isolar a variável</h2>
+  <p>Se dá para isolar o valor de entrada na fórmula, você não precisa de nenhuma
+  ferramenta. O preço de equilíbrio é calculado com álgebra simples:</p>
+  <p><code>=B3+B4/B1</code> dá 31 + 9.000 / 400 = <strong>53,50</strong></p>
+  <p>Isso deixa de funcionar quando a cadeia de fórmulas se complica: juros
+  compostos, impostos e descontos encadeados, condições com SE, buscas em tabelas ou
+  valores de várias páginas. Aí você testa valores à mão ou deixa um complemento
+  fazer isso.</p>
+
+  <h2 id="google">Forma 2: o complemento “Goal Seek” do Google</h2>
+  <p>É grátis, publicado pelo Google e instalado pelo Google Workspace Marketplace.
+  Em um exemplo como este, ele chega ao resultado. Vale saber: ele pede acesso a <em>todas</em> as
+  suas planilhas e tem média de 2,8 de 5 estrelas (dezembro de 2026). As avaliações falam de
+  buscas demoradas e de buscas que param sem solução, por exemplo, com SOMASES. Se funciona
+  bem para você, fique com ele.</p>
+
+  <h2 id="fast-private">Forma 3: Goal Seek – Fast &amp; Private</h2>
+  <p>É o nosso complemento para a mesma tarefa:</p>
+  <ul>
+    <li><strong>Em português:</strong> os textos seguem o idioma da sua Conta do
+      Google, e os números são lidos no formato da sua planilha, com vírgula ou ponto
+      decimal.</li>
+    <li><strong>Rápido:</strong> quase sempre bastam poucos recálculos, e em planilhas
+      simples ele termina em segundos.</li>
+    <li><strong>Privado:</strong> só tem acesso à planilha em que você o abre, não aos
+      seus outros arquivos, e não envia dados para servidores externos.</li>
+    <li><strong>Claro:</strong> se não houver solução, ele avisa, mostra o valor mais
+      próximo que encontrou e deixa a célula como estava.</li>
+  </ul>
+  <figure class="shot"><img src="../assets/guide-goal-seek-pt.png" width="1280" height="640" loading="lazy" alt="Google Sheets com o cálculo do preço de equilíbrio e o painel do Goal Seek, que mostra o novo preço 53,50"><figcaption>O resultado do exemplo: com o preço de R$&nbsp;53,50, o lucro é 0.</figcaption></figure>
+  <p>Assim se resolve o exemplo:</p>
+  <ol>
+    <li><a data-track="gs-install-pt-steps" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek_%E2%80%93_fast_private/640557799458">Instale o Goal Seek – Fast &amp; Private</a> pelo Google
+      Workspace Marketplace. É grátis e leva menos de um minuto.</li>
+    <li>Na sua planilha, escolha <em>Extensões → Goal Seek – Fast &amp; Private → Abrir
+      Goal Seek</em>. Na primeira vez, o Google pede duas permissões: marque
+      <em>todas</em> as caixas e clique em <em>Continuar</em>. Depois, um painel se abre à
+      direita.</li>
+    <li><em>Definir célula:</em> B5. <em>Para valor:</em> 0. <em>Alternando
+      célula:</em> B2. Você não precisa digitar as células: clique no ícone de grade ao
+      lado do campo e depois na célula. Para a célula que muda, o painel também sugere
+      as células de entrada da sua fórmula.</li>
+    <li>Clique em <em>Atingir meta</em>. O resultado mostra o valor novo e o
+      anterior.</li>
+    <li>Escolha <em>Manter</em> ou recupere o valor original com <em>Desfazer</em>. O
+      conteúdo original é salvo antes da primeira alteração, então uma busca cancelada
+      não muda sua planilha.</li>
+  </ol>
+
+  <div class="cta">
+    <strong>Experimente:</strong> <a data-track="gs-install-pt-cta" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek_%E2%80%93_fast_private/640557799458">instale o Goal Seek – Fast &amp; Private
+    pelo Google Workspace Marketplace</a>. Grátis, sem limite diário e em português.
+  </div>
+
+  <h2 id="poupanca">Segundo exemplo: que rendimento seu plano de poupança precisa ter?</h2>
+  <p>Há fórmulas em que não dá para isolar o valor procurado. Imagine que você guarda
+  R$&nbsp;250 por mês durante 10 anos e quer chegar a R$&nbsp;40.000:</p>
+  <table class="model">
+    <tr><th></th><th>A</th><th>B</th></tr>
+    <tr><td><strong>1</strong></td><td>Depósito mensal</td><td>R$&nbsp;250,00</td></tr>
+    <tr><td><strong>2</strong></td><td>Meses</td><td>120</td></tr>
+    <tr><td><strong>3</strong></td><td>Rendimento mensal</td><td>0,30%</td></tr>
+    <tr><td><strong>4</strong></td><td>Saldo final</td><td>=B1*((1+B3)^B2-1)/B3</td></tr>
+  </table>
+  <p>A meta: <strong>levar B4 a 40.000 alterando B3.</strong> O resultado é de cerca de
+  <strong>0,46% ao mês</strong>, ou seja, 5,7% ao ano. Com álgebra não se chega a esse
+  número, mas uma busca o encontra em poucos passos.</p>
+
+  <h2 id="linhas">Várias linhas de uma vez</h2>
+  <p>Precisa do preço de equilíbrio de 50 produtos? Informe intervalos do mesmo
+  tamanho em vez de células individuais, por exemplo, <code>F2:F51</code> e
+  <code>C2:C51</code>. Cada linha recebe sua própria solução, até 500 linhas em uma só
+  busca. Funciona também quando uma linha depende da outra, por exemplo, por meio de um
+  total.</p>
+
+  <h2 id="tabela">Tabela de dados: o resultado para muitos valores</h2>
+  <p>No menu <em>Teste de Hipóteses</em>, o Excel também oferece a tabela de dados, que calcula o resultado
+  para uma série inteira de valores de entrada. O complemento faz isso na guia
+  <em>Tabela de dados</em>: você escolhe uma ou duas células de entrada com início, fim
+  e incremento, e a tabela aparece em uma nova página. Com duas entradas, ela é
+  colorida do menor ao maior valor; com uma, vem com um gráfico de linhas.</p>
+
+  <h2 id="problemas">Quando a busca não funciona</h2>
+  <ul>
+    <li><strong>“Nenhuma solução encontrada”:</strong> a fórmula não atinge a meta com
+      nenhum dos valores testados. Muitas vezes é impossível: um quadrado nunca é
+      negativo. Às vezes ajuda outro valor inicial ou um limite inferior e outro superior em
+      <em>Opções avançadas</em>.</li>
+    <li><strong>A fórmula dá saltos:</strong> arredondamentos, faixas ou buscas em
+      tabelas. Nesse caso, nenhum valor dá exatamente a meta. O complemento percebe isso
+      e insere o valor alcançável mais próximo.</li>
+    <li><strong>A célula da fórmula mostra um erro</strong> (#DIV/0!, #N/A) com alguns
+      valores: a busca desvia dessas regiões. Se o erro aparece sempre, corrija primeiro
+      a fórmula.</li>
+    <li><strong>Nada muda:</strong> verifique se a fórmula depende mesmo da célula que
+      muda. Muitas vezes há no caminho um número digitado em vez de uma referência.</li>
+    <li><strong>Falta uma permissão:</strong> abra o Goal Seek de novo pelo menu
+      Extensões e marque todas as caixas quando o Google pedir.</li>
+  </ul>
+
+
+  <h2 id="faq">Perguntas frequentes</h2>
+  <h3>O Google Sheets tem o Atingir Meta?</h3>
+  <p>Não, esse recurso não vem incluído. No Excel, ele fica em <em>Dados → Teste de Hipóteses</em>; no Google Sheets, você precisa de um complemento ou isola a variável à mão.</p>
+  <h3>É grátis?</h3>
+  <p>Sim. O complemento do Google é grátis, e o Goal Seek – Fast &amp; Private também, sem limite diário.</p>
+  <h3>Ele pode mudar várias células ao mesmo tempo?</h3>
+  <p>Cada fórmula tem uma única célula que muda. Com intervalos, você resolve muitas fórmulas em uma só busca. Para otimizar várias variáveis com restrições, você precisa de um solver, que é outro tipo de ferramenta.</p>
+  <h3>Meus dados estão seguros?</h3>
+  <p>Veja as permissões na hora de instalar. O complemento do Google pede acesso a todas as suas planilhas. O Goal Seek – Fast &amp; Private usa a permissão limitada <code>spreadsheets.currentonly</code>, que vale só para o arquivo em que você o abre, e não envia nada para servidores externos. Mais informações na <a href="../privacy.html" lang="en">política de privacidade (em inglês)</a>.</p>
+
+  <p class="meta back"><a href="../index.html" lang="en">← Goal Seek – Fast &amp; Private para o Google Sheets (em inglês)</a></p>
+</main>
+<footer>
+  Escrito por Fabian Hönes · <a href="https://arbeitstyp.de/impressum.html" lang="de">Informações legais (Impressum)</a> ·
+  <a href="https://arbeitstyp.de/datenschutz.html" lang="de">Privacidade do site (em alemão)</a> · <a href="../support/" lang="en">Suporte (em inglês)</a> ·
+  Google Sheets™, Google Workspace Marketplace™ e Excel são marcas de seus respectivos proprietários.
+  Este site não é afiliado ao Google nem à Microsoft, nem endossado por eles.
+</footer>
+<script>
+'use strict';
+(function () {
+  // counts clicks on the Marketplace link (GoatCounter, no cookies)
+  var links = document.querySelectorAll('a[data-track]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function () {
+      try {
+        var u = new URL('https://arbeitstyp.goatcounter.com/count');
+        u.searchParams.set('p', '/' + this.getAttribute('data-track'));
+        u.searchParams.set('t', this.getAttribute('data-track'));
+        u.searchParams.set('rnd', String(Date.now()));
+        new Image().src = u.toString();
+      } catch (e) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>

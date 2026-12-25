@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- built by goal-seek-sheets/website/build-guides.js -->
+<title>Was-wäre-wenn-Analyse in Google Sheets: Datentabelle erstellen</title>
+<meta name="description" content="Google Sheets hat keine Was-wäre-wenn-Analyse im Menü. So erstellst du Datentabellen mit einer oder zwei Variablen, per Formel oder Add-on, und Szenarien.">
+<link rel="canonical" href="https://arbeitstyp.de/apps/goal-seek/was-waere-wenn-analyse-google-sheets/">
+<link rel="alternate" hreflang="en" href="https://arbeitstyp.de/apps/goal-seek/what-if-analysis-google-sheets/">
+<link rel="alternate" hreflang="de" href="https://arbeitstyp.de/apps/goal-seek/was-waere-wenn-analyse-google-sheets/">
+<link rel="alternate" hreflang="x-default" href="https://arbeitstyp.de/apps/goal-seek/what-if-analysis-google-sheets/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Was-wäre-wenn-Analyse in Google Sheets: Datentabelle erstellen">
+<meta property="og:description" content="Google Sheets hat keine Was-wäre-wenn-Analyse im Menü. So erstellst du Datentabellen mit einer oder zwei Variablen, per Formel oder Add-on, und Szenarien.">
+<meta property="og:url" content="https://arbeitstyp.de/apps/goal-seek/was-waere-wenn-analyse-google-sheets/">
+<meta property="og:image" content="https://arbeitstyp.de/apps/goal-seek/assets/guide-data-table-de.png">
+<style>
+:root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#188038; }
+  @media (prefers-color-scheme: dark) {
+    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#5bb974; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'Hiragino Sans','Noto Sans JP',sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
+  main { max-width:720px; margin:0 auto; padding:48px 20px 64px; }
+  h1 { font-size:1.75rem; margin:0 0 4px; line-height:1.3; }
+  .meta { color:var(--muted); font-size:0.9rem; margin:0 0 28px; }
+  .back { margin-top:36px; }
+  h2 { font-size:1.25rem; margin:34px 0 8px; }
+  h3 { font-size:1.05rem; margin:22px 0 6px; }
+  ul, ol { padding-left:20px; margin:8px 0; }
+  li { margin:6px 0; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:18px 0; }
+  code { background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; font-size:0.9em; overflow-wrap:anywhere; }
+  .scroll { overflow-x:auto; margin:12px 0; }
+  table { border-collapse:collapse; margin:12px 0; width:100%; max-width:420px; }
+  .scroll table { margin:0; width:auto; max-width:none; }
+  th, td { border:1px solid var(--border); padding:6px 10px; text-align:left; font-size:0.95rem; }
+  th { background:var(--panel); }
+  table.model td:last-child, table.model th:last-child, table.num td, table.num th { text-align:right; }
+  table.num th:first-child, table.num td.l { text-align:left; }
+  .neg { background:rgba(234,67,53,.16); }
+  .pos { background:rgba(52,168,83,.20); }
+  .cta { background:var(--panel); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:8px; padding:16px 18px; margin:26px 0; }
+  .shot { margin:18px 0 22px; }
+  .shot img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; }
+  .shot figcaption { color:var(--muted); font-size:0.88rem; margin-top:8px; line-height:1.5; }
+  footer { max-width:720px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Was-wäre-wenn-Analyse in Google Sheets: Datentabelle erstellen",
+  "description": "Google Sheets hat keine Was-wäre-wenn-Analyse im Menü. So erstellst du Datentabellen mit einer oder zwei Variablen, per Formel oder Add-on, und Szenarien.",
+  "inLanguage": "de",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "author": {
+    "@type": "Person",
+    "name": "Fabian Hönes"
+  },
+  "image": "https://arbeitstyp.de/apps/goal-seek/assets/guide-data-table-de.png",
+  "mainEntityOfPage": "https://arbeitstyp.de/apps/goal-seek/was-waere-wenn-analyse-google-sheets/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "de",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Gibt es in Google Sheets eine Was-wäre-wenn-Analyse?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nicht als Menüpunkt. Für die drei Werkzeuge aus Excel gibt es aber guten Ersatz: ein Add-on für Zielwertsuche und Datentabelle und ein Drop-down-Menü mit einer Nachschlageformel für Szenarien."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie erstelle ich in Google Sheets eine Datentabelle mit zwei Variablen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Schreib eine Eingabe in eine Spalte und die andere in eine Zeile und nimm eine Formel mit gemischten Bezügen wie =$D2*(E$1-$B$3)-$B$4. Braucht deine Rechnung mehr als eine Zelle, nimm ein Add-on, das die Werte in die Eingabezellen deines Modells schreibt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Aktualisiert sich die Tabelle von selbst?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Eine Tabelle aus Formeln ja. Eine Tabelle von Goal Seek – Fast & Private ist eine Momentaufnahme: Erstell sie neu, wenn du das Modell geändert hast."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was ist der Unterschied zwischen Datentabelle und Zielwertsuche?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Eine Datentabelle zeigt das Ergebnis für viele Eingaben. Die Zielwertsuche rechnet rückwärts: Du nennst das Ergebnis, sie findet die eine Eingabe, die dorthin führt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kostet das etwas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Goal Seek – Fast & Private ist kostenlos und hat kein Tageslimit. Es bekommt Zugriff auf die Tabelle, in der du es öffnest, nicht auf deine anderen Dateien."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+  <h1>Was-wäre-wenn-Analyse in Google Sheets: Datentabelle und Sensitivitätsanalyse</h1>
+  <p class="meta">Dezember 2026 · 7 Minuten Lesezeit · <a href="../index.html" lang="en">Goal Seek – Fast &amp; Private</a><br><a href="../what-if-analysis-google-sheets/" lang="en" hreflang="en">English</a></p>
+
+
+  <p><strong>Was wäre, wenn …? Bei dieser Analyse änderst du eine Eingabe und
+  schaust, was mit dem Ergebnis passiert.</strong> Wie hoch ist der Gewinn bei
+  einem Preis von 52&nbsp;€ statt 49&nbsp;€? Und was, wenn du gleichzeitig 100
+  Stück weniger verkaufst? Eine <em>Datentabelle</em> beantwortet viele solcher
+  Fragen auf einmal: Sie listet das Ergebnis für eine ganze Reihe von
+  Eingabewerten auf. Mit zwei Eingaben entsteht ein Raster, oft
+  Sensitivitätstabelle genannt.</p>
+
+  <div class="panel">
+    <strong>Kurz gesagt:</strong> In Excel steht das alles unter <em>Daten ›
+    Was-wäre-wenn-Analyse</em>. Google Sheets (auf Deutsch Google Tabellen) hat
+    kein solches Menü, aber du kommst zum selben Ergebnis:
+    <ol>
+      <li><a href="#formeln">Eine Tabelle aus Formeln</a>: immer aktuell, gut, solange die Rechnung in eine Formel passt</li>
+      <li><a href="#add-on">Eine Datentabelle mit einem kostenlosen Add-on</a>: klappt mit jeder Rechnung, auch über mehrere Zellen und Blätter</li>
+      <li><a href="#szenarien">Ein Drop-down-Menü für Szenarien</a>: schaltet zwischen ganzen Sätzen von Eingaben um</li>
+    </ol>
+    Du suchst das Gegenteil, also die Eingabe zu einem gewünschten Ergebnis? Das
+    ist die <a href="../zielwertsuche-google-sheets/">Zielwertsuche</a>.
+  </div>
+
+  <h2 id="beispiel">Das Beispiel</h2>
+  <table class="model">
+    <tr><th></th><th>A</th><th>B</th></tr>
+    <tr><td><strong>1</strong></td><td>Absatz (Stück)</td><td>400</td></tr>
+    <tr><td><strong>2</strong></td><td>Preis pro Stück</td><td>49,00&nbsp;€</td></tr>
+    <tr><td><strong>3</strong></td><td>Variable Kosten pro Stück</td><td>31,00&nbsp;€</td></tr>
+    <tr><td><strong>4</strong></td><td>Fixkosten</td><td>9.000,00&nbsp;€</td></tr>
+    <tr><td><strong>5</strong></td><td>Gewinn</td><td>=B1*(B2-B3)-B4</td></tr>
+  </table>
+  <p>Mit diesen Zahlen machst du 1.800&nbsp;€ Verlust. Wie ändert sich das mit
+  dem Preis, und wie mit der Stückzahl?</p>
+
+  <h2 id="formeln">Weg 1: Datentabelle aus Formeln</h2>
+  <h3>Eine Eingabe</h3>
+  <p>Schreib die Preise, die du vergleichen willst, untereinander, zum Beispiel
+  in D2 bis D7. Gib dann in E2 diese Formel ein und zieh sie nach unten:</p>
+  <p><code>=B$1*(D2-B$3)-B$4</code></p>
+  <p>Das ist die Gewinnformel, nur steht an der Stelle des Preises D2. Die
+  Dollarzeichen halten die übrigen Eingaben fest, wenn du die Formel
+  kopierst.</p>
+  <table class="num">
+    <tr><th>Preis</th><th>Gewinn</th></tr>
+    <tr><td class="l">46,00&nbsp;€</td><td>-3.000&nbsp;€</td></tr>
+    <tr><td class="l">48,00&nbsp;€</td><td>-2.200&nbsp;€</td></tr>
+    <tr><td class="l">50,00&nbsp;€</td><td>-1.400&nbsp;€</td></tr>
+    <tr><td class="l">52,00&nbsp;€</td><td>-600&nbsp;€</td></tr>
+    <tr><td class="l">54,00&nbsp;€</td><td>200&nbsp;€</td></tr>
+    <tr><td class="l">56,00&nbsp;€</td><td>1.000&nbsp;€</td></tr>
+  </table>
+
+  <h3>Zwei Eingaben</h3>
+  <p>Für ein Raster kommen die Stückzahlen in die erste Spalte (D2 bis D5) und
+  die Preise in die erste Zeile (E1 bis I1). Die Formel für E2, kopiert ins
+  ganze Raster:</p>
+  <p><code>=$D2*(E$1-$B$3)-$B$4</code></p>
+  <p><code>$D2</code> liest die Stückzahl immer aus Spalte D, <code>E$1</code>
+  den Preis immer aus Zeile 1.</p>
+  <div class="scroll"><table class="num">
+    <tr><th>Stück \ Preis</th><th>48&nbsp;€</th><th>50&nbsp;€</th><th>52&nbsp;€</th><th>54&nbsp;€</th><th>56&nbsp;€</th></tr>
+    <tr><td class="l">300</td><td class="neg">-3.900</td><td class="neg">-3.300</td><td class="neg">-2.700</td><td class="neg">-2.100</td><td class="neg">-1.500</td></tr>
+    <tr><td class="l">400</td><td class="neg">-2.200</td><td class="neg">-1.400</td><td class="neg">-600</td><td class="pos">200</td><td class="pos">1.000</td></tr>
+    <tr><td class="l">500</td><td class="neg">-500</td><td class="pos">500</td><td class="pos">1.500</td><td class="pos">2.500</td><td class="pos">3.500</td></tr>
+    <tr><td class="l">600</td><td class="pos">1.200</td><td class="pos">2.400</td><td class="pos">3.600</td><td class="pos">4.800</td><td class="pos">6.000</td></tr>
+  </table></div>
+  <p>Farben bekommt das Raster so: Zahlen markieren, dann <em>Format › Bedingte
+  Formatierung › Farbskala</em>.</p>
+
+  <h3>Wo das nicht mehr klappt</h3>
+  <p>Die kopierte Formel muss die <em>ganze</em> Rechnung enthalten. In echten
+  Modellen entsteht das Ergebnis aber über viele Zellen: Umsatz, Rabatte,
+  Provision, Steuern, oft auf mehreren Blättern. Das alles müsstest du in eine
+  einzige Formel packen und sie bei jeder Änderung am Modell anpassen. Die
+  Datentabelle in Excel umgeht das Problem: Sie schreibt jeden Wert in die
+  Eingabezelle selbst und lässt die ganze Datei neu rechnen.</p>
+
+  <h2 id="add-on">Weg 2: Datentabelle mit einem Add-on</h2>
+  <p><a href="../index.html" lang="en">Goal Seek – Fast &amp; Private</a> arbeitet
+  wie Excel. Es schreibt jeden Wert in deine Eingabezelle, liest das Ergebnis ab
+  und stellt am Ende den alten Inhalt wieder her. Deshalb ist es egal, wie viele
+  Zellen zwischen Eingabe und Ergebnis liegen.</p>
+  <figure class="shot"><img src="../assets/guide-data-table-de.png" width="1280" height="640" loading="lazy" alt="Google Sheets mit einer farbigen Datentabelle: Gewinn für neun Preise und fünf Stückzahlen, daneben die Seitenleiste von Goal Seek"><figcaption>Eine Datentabelle für zwei Eingaben, erstellt mit dem Add-on. Der Rahmen markiert die Werte, die du gerade hast.</figcaption></figure>
+  <ol>
+    <li><a data-track="gs-install-waswaerewenn-steps" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek_%E2%80%93_fast_private/640557799458">Goal Seek – Fast &amp; Private installieren</a>,
+      kostenlos im Google Workspace Marketplace.</li>
+    <li><em>Erweiterungen › Goal Seek – Fast &amp; Private › Datentabelle erstellen
+      (Was-wäre-wenn)</em> öffnen. Beim ersten Mal fragt Google nach zwei
+      Berechtigungen: Setze <em>alle</em> Häkchen und klicke auf
+      <em>Weiter</em>.</li>
+    <li><em>Formelzelle:</em> B5. Tipp sie ein oder klick auf das
+      Raster-Symbol und dann auf die Zelle in der Tabelle.</li>
+    <li><em>Eingabezelle:</em> B2, <em>Von</em> 46, <em>Bis</em> 54,
+      <em>Schritt</em> 1.</li>
+    <li>Für ein Raster <em>Zweite Eingabezelle hinzufügen</em> klicken: B1, <em>Von</em> 300,
+      <em>Bis</em> 700, <em>Schritt</em> 100.</li>
+    <li><em>Tabelle erstellen</em> klicken. Die Tabelle öffnet sich in einem neuen
+      Tabellenblatt: mit zwei Eingaben farbig von niedrig bis hoch, mit einer
+      Eingabe samt Liniendiagramm.</li>
+  </ol>
+  <p>Gut zu wissen:</p>
+  <ul>
+    <li><strong>Sie ist eine Momentaufnahme.</strong> Anders als eine Tabelle aus
+      Formeln ändert sie sich nicht mit dem Modell. Erstell sie dann einfach
+      neu.</li>
+    <li><strong>Bis zu 400 Berechnungen</strong> je Tabelle, zum Beispiel 20 Preise
+      mal 20 Stückzahlen. Wie lange es dauert, zeigt die Seitenleiste vorher
+      an.</li>
+    <li><strong>Mehrere Ergebnisse auf einmal:</strong> Mit einer Eingabezelle
+      kannst du bis zu zehn Formelzellen wählen, etwa einen Bereich mit Umsatz,
+      Kosten und Gewinn.</li>
+    <li><strong>Prozente, Datumswerte und Uhrzeiten</strong> gibst du so ein, wie
+      sie in deiner Tabelle stehen, zum Beispiel 2&nbsp;% bis 6&nbsp;% in Schritten
+      von 0,5&nbsp;%.</li>
+  </ul>
+
+  <div class="cta">
+    <strong>Ausprobieren:</strong> <a data-track="gs-install-waswaerewenn-cta" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek_%E2%80%93_fast_private/640557799458">Goal Seek – Fast &amp; Private
+    im Google Workspace Marketplace installieren</a>. Kostenlos, ohne Tageslimit und
+    nur mit Zugriff auf die Tabelle, in der du es öffnest.
+  </div>
+
+  <h2 id="szenarien">Szenarien: zwischen ganzen Sätzen von Eingaben umschalten</h2>
+  <p>Der Szenario-Manager in Excel speichert mehrere Sätze von Eingaben unter
+  einem Namen. In Google Sheets erledigt das ein Drop-down-Menü:</p>
+  <ol>
+    <li>Schreib die Namen der Szenarien in F1 bis H1, zum Beispiel Vorsichtig,
+      Erwartet und Gut. Darunter, in den Zeilen 2 bis 5, stehen die vier Eingaben
+      in derselben Reihenfolge wie in B1 bis B4.</li>
+    <li>Klick auf D1 und füg eine Auswahlliste mit diesen drei Namen ein:
+      <em>Einfügen › Drop-down-Menü</em>.</li>
+    <li>Ersetz B1 durch diese Formel und zieh sie bis B4 nach unten:<br>
+      <code>=INDEX(F2:H2; VERGLEICH($D$1; $F$1:$H$1; 0))</code></li>
+  </ol>
+  <p>Jetzt richtet sich das ganze Modell nach der Auswahl in D1. Verwendet deine
+  Tabelle englische Funktionsnamen, heißt VERGLEICH dort MATCH.</p>
+
+  <h2 id="sensitivitaet">Sensitivitätsanalyse: Welche Eingabe zählt am meisten?</h2>
+  <p>Ein einfacher und nützlicher Test: Erhöhe eine Eingabe nach der anderen um
+  10&nbsp;% und notiere, wie stark sich das Ergebnis ändert. In unserem
+  Beispiel:</p>
+  <table class="num">
+    <tr><th>Eingabe, +10&nbsp;%</th><th>Gewinn neu</th><th>Änderung</th></tr>
+    <tr><td class="l">Preis: 49,00 → 53,90&nbsp;€</td><td>160&nbsp;€</td><td>+1.960&nbsp;€</td></tr>
+    <tr><td class="l">Variable Kosten: 31,00 → 34,10&nbsp;€</td><td>-3.040&nbsp;€</td><td>-1.240&nbsp;€</td></tr>
+    <tr><td class="l">Fixkosten: 9.000 → 9.900&nbsp;€</td><td>-2.700&nbsp;€</td><td>-900&nbsp;€</td></tr>
+    <tr><td class="l">Absatz: 400 → 440 Stück</td><td>-1.080&nbsp;€</td><td>+720&nbsp;€</td></tr>
+  </table>
+  <p>Am stärksten wirkt hier der Preis, fast dreimal so stark wie die Stückzahl.
+  Für die Eingaben mit der größten Wirkung lohnt sich eine Datentabelle.</p>
+
+
+  <h2 id="faq">Häufige Fragen</h2>
+  <h3>Gibt es in Google Sheets eine Was-wäre-wenn-Analyse?</h3>
+  <p>Nicht als Menüpunkt. Für die drei Werkzeuge aus Excel gibt es aber guten Ersatz: ein Add-on für Zielwertsuche und Datentabelle und ein Drop-down-Menü mit einer Nachschlageformel für Szenarien.</p>
+  <h3>Wie erstelle ich in Google Sheets eine Datentabelle mit zwei Variablen?</h3>
+  <p>Schreib eine Eingabe in eine Spalte und die andere in eine Zeile und nimm eine Formel mit gemischten Bezügen wie <code>=$D2*(E$1-$B$3)-$B$4</code>. Braucht deine Rechnung mehr als eine Zelle, nimm ein Add-on, das die Werte in die Eingabezellen deines Modells schreibt.</p>
+  <h3>Aktualisiert sich die Tabelle von selbst?</h3>
+  <p>Eine Tabelle aus Formeln ja. Eine Tabelle von Goal Seek – Fast &amp; Private ist eine Momentaufnahme: Erstell sie neu, wenn du das Modell geändert hast.</p>
+  <h3>Was ist der Unterschied zwischen Datentabelle und Zielwertsuche?</h3>
+  <p>Eine Datentabelle zeigt das Ergebnis für viele Eingaben. Die <a href="../zielwertsuche-google-sheets/">Zielwertsuche</a> rechnet rückwärts: Du nennst das Ergebnis, sie findet die eine Eingabe, die dorthin führt.</p>
+  <h3>Kostet das etwas?</h3>
+  <p>Nein. Goal Seek – Fast &amp; Private ist kostenlos und hat kein Tageslimit. Es bekommt Zugriff auf die Tabelle, in der du es öffnest, nicht auf deine anderen Dateien.</p>
+
+  <p class="meta back"><a href="../index.html" lang="en">← Goal Seek – Fast &amp; Private für Google Sheets</a></p>
+</main>
+<footer>
+  Geschrieben von Fabian Hönes · <a href="https://arbeitstyp.de/impressum.html">Impressum</a> ·
+  <a href="https://arbeitstyp.de/datenschutz.html">Datenschutz</a> · <a href="../support/" lang="en">Support</a> ·
+  Google Sheets™, Google Tabellen, Google Workspace Marketplace™ und Excel sind Marken ihrer jeweiligen Inhaber.
+  Diese Seite steht in keiner Verbindung zu Google oder Microsoft und wird von ihnen nicht unterstützt.
+</footer>
+<script>
+'use strict';
+(function () {
+  // counts clicks on the Marketplace link (GoatCounter, no cookies)
+  var links = document.querySelectorAll('a[data-track]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function () {
+      try {
+        var u = new URL('https://arbeitstyp.goatcounter.com/count');
+        u.searchParams.set('p', '/' + this.getAttribute('data-track'));
+        u.searchParams.set('t', this.getAttribute('data-track'));
+        u.searchParams.set('rnd', String(Date.now()));
+        new Image().src = u.toString();
+      } catch (e) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>

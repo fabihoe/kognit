@@ -4,11 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zielwertsuche in Google Sheets: 3 Wege mit Beispielen</title>
-<meta name="description" content="Google Sheets (Google Tabellen) hat keine eingebaute Zielwertsuche wie Excel. Drei Wege im Vergleich: Formel umstellen, Googles Add-on und ein schnelles, privates Add-on, mit Beispielen zu Break-even und Sparplan.">
+<meta name="description" content="Google Sheets hat keine eingebaute Zielwertsuche. Drei Wege mit Beispielen: Formel umstellen, Googles Add-on oder ein schnelles, privates, auch für viele Zeilen.">
 <link rel="canonical" href="https://arbeitstyp.de/apps/goal-seek/zielwertsuche-google-sheets/">
-<link rel="alternate" hreflang="de" href="https://arbeitstyp.de/apps/goal-seek/zielwertsuche-google-sheets/">
 <link rel="alternate" hreflang="en" href="https://arbeitstyp.de/apps/goal-seek/how-to-goal-seek-in-google-sheets/">
+<link rel="alternate" hreflang="de" href="https://arbeitstyp.de/apps/goal-seek/zielwertsuche-google-sheets/">
+<link rel="alternate" hreflang="es" href="https://arbeitstyp.de/apps/goal-seek/buscar-objetivo-google-sheets/">
+<link rel="alternate" hreflang="pt-BR" href="https://arbeitstyp.de/apps/goal-seek/atingir-meta-google-sheets/">
+<link rel="alternate" hreflang="it" href="https://arbeitstyp.de/apps/goal-seek/ricerca-obiettivo-google-sheets/">
+<link rel="alternate" hreflang="fr" href="https://arbeitstyp.de/apps/goal-seek/valeur-cible-google-sheets/">
+<link rel="alternate" hreflang="ja" href="https://arbeitstyp.de/apps/goal-seek/goal-seek-google-spreadsheet-ja/">
 <link rel="alternate" hreflang="x-default" href="https://arbeitstyp.de/apps/goal-seek/how-to-goal-seek-in-google-sheets/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Zielwertsuche in Google Sheets: 3 Wege mit Beispielen">
+<meta property="og:description" content="Google Sheets hat keine eingebaute Zielwertsuche. Drei Wege mit Beispielen: Formel umstellen, Googles Add-on oder ein schnelles, privates, auch für viele Zeilen.">
+<meta property="og:url" content="https://arbeitstyp.de/apps/goal-seek/zielwertsuche-google-sheets/">
+<meta property="og:image" content="https://arbeitstyp.de/apps/goal-seek/assets/guide-goal-seek-de.png">
 <style>
   :root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#188038; }
   @media (prefers-color-scheme: dark) {
@@ -32,6 +42,9 @@
   th { background:var(--panel); }
   td:last-child, th:last-child { text-align:right; }
   .cta { background:var(--panel); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:8px; padding:16px 18px; margin:26px 0; }
+  .shot { margin:18px 0 22px; }
+  .shot img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; }
+  .shot figcaption { color:var(--muted); font-size:0.88rem; margin-top:8px; line-height:1.5; }
   .video { margin:16px 0 22px; }
   .video-poster { display:block; position:relative; width:100%; padding:0; border:1px solid var(--border); border-radius:10px; overflow:hidden; background:#000; cursor:pointer; aspect-ratio:16/9; }
   .video-poster img { display:block; width:100%; height:100%; object-fit:cover; }
@@ -52,8 +65,9 @@
   "description": "Google Sheets hat keine eingebaute Zielwertsuche. Drei praktische Wege, eine Formel rückwärts zu lösen, mit Beispielen und Hilfe bei Problemen.",
   "inLanguage": "de",
   "datePublished": "2026-10-23",
-  "dateModified": "2026-10-23",
+  "dateModified": "2026-12-25",
   "author": { "@type": "Person", "name": "Fabian Hönes" },
+  "image": "https://arbeitstyp.de/apps/goal-seek/assets/guide-goal-seek-de.png",
   "mainEntityOfPage": "https://arbeitstyp.de/apps/goal-seek/zielwertsuche-google-sheets/"
 }
 </script>
@@ -66,22 +80,42 @@
     {
       "@type": "Question",
       "name": "Gibt es in Google Sheets eine Zielwertsuche?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Nicht eingebaut. Excel hat die Zielwertsuche unter Daten, Was-wäre-wenn-Analyse. In Google Sheets brauchst du ein Add-on aus dem Google Workspace Marketplace, oder du stellst die Formel von Hand um." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nicht eingebaut. Excel hat sie unter Daten › Was-wäre-wenn-Analyse › Zielwertsuche, in Google Sheets brauchst du ein Add-on oder stellst die Formel von Hand um."
+      }
     },
     {
       "@type": "Question",
       "name": "Ist die Zielwertsuche in Google Sheets kostenlos?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Ja. Googles eigenes Add-on Goal Seek ist kostenlos, und Goal Seek – Fast & Private ist ebenfalls kostenlos und ohne Tageslimit." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Googles Add-on ist kostenlos, Goal Seek – Fast & Private ebenfalls, ohne Tageslimit."
+      }
     },
     {
       "@type": "Question",
       "name": "Funktioniert die Zielwertsuche mit deutschen Zahlen wie 1.234,5?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Goal Seek – Fast & Private liest Zahlen im Format der Tabelle, in einer deutschen Tabelle also mit Komma als Dezimalzeichen. Die Oberfläche gibt es auf Deutsch und in sechs weiteren Sprachen." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Goal Seek – Fast & Private liest Zahlen im Format der Tabelle. In einer deutschen Tabelle tippst du also wie gewohnt mit Komma."
+      }
     },
     {
       "@type": "Question",
       "name": "Kann die Zielwertsuche mehrere Zellen gleichzeitig ändern?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Nein. Die Zielwertsuche verändert genau eine Eingabezelle. Für mehrere Eingaben mit Nebenbedingungen brauchst du einen Optimierer (Solver), das ist eine andere Art Werkzeug." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In Excel und in Googles Add-on ändert die Zielwertsuche pro Lauf genau eine Zelle. Goal Seek – Fast & Private löst auf Wunsch bis zu 500 Zeilen in einem Lauf, jede mit ihrer eigenen Eingabezelle. Sollen mehrere Eingaben zusammen zu einem Ergebnis führen, brauchst du einen Solver mit Nebenbedingungen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Sind meine Daten bei einem Add-on sicher?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Schau bei der Installation auf die Berechtigungen. Googles eigenes Add-on fragt nach Zugriff auf alle deine Tabellen. Goal Seek – Fast & Private nutzt bewusst die enge Berechtigung spreadsheets.currentonly, die nur für die Datei gilt, in der du es öffnest, und sendet nichts an fremde Server. Details stehen in der Datenschutzerklärung (Englisch)."
+      }
     }
   ]
 }
@@ -103,9 +137,8 @@
 <body>
 <main>
   <h1>Zielwertsuche in Google Sheets</h1>
-  <p class="meta">Stand Oktober 2026 · 7 Minuten Lesezeit ·
-    <a href="../index.html" lang="en">Goal Seek – Fast &amp; Private</a> ·
-    <a href="../how-to-goal-seek-in-google-sheets/" lang="en" hreflang="en">English version</a></p>
+  <p class="meta">Stand Dezember 2026 · 8 Minuten Lesezeit ·
+    <a href="../index.html" lang="en">Goal Seek – Fast &amp; Private</a><br><a href="../how-to-goal-seek-in-google-sheets/" lang="en" hreflang="en">English</a> · <a href="../buscar-objetivo-google-sheets/" lang="es" hreflang="es">Español</a> · <a href="../atingir-meta-google-sheets/" lang="pt-BR" hreflang="pt-BR">Português</a> · <a href="../ricerca-obiettivo-google-sheets/" lang="it" hreflang="it">Italiano</a> · <a href="../valeur-cible-google-sheets/" lang="fr" hreflang="fr">Français</a> · <a href="../goal-seek-google-spreadsheet-ja/" lang="ja" hreflang="ja">日本語</a></p>
 
   <p><strong>Die Zielwertsuche rechnet rückwärts:</strong> Du weißt, welches
   Ergebnis eine Formel liefern soll, und suchst den Eingabewert dazu. Bei
@@ -120,8 +153,8 @@
     hast du drei Möglichkeiten:
     <ol>
       <li><a href="#formel">Formel umstellen</a>: reicht bei einfachen Formeln</li>
-      <li><a href="#google-addon">Googles Add-on „Goal Seek“</a>: kostenlos, aber langsam und seit 2023 nicht mehr aktualisiert</li>
-      <li><a href="#fast-private">Goal Seek – Fast &amp; Private</a>: auf Deutsch, schnell und nur mit Zugriff auf die geöffnete Tabelle (<a href="#video">mit Video</a>)</li>
+      <li><a href="#google-addon">Googles Add-on „Goal Seek“</a>: kostenlos, laut Rezensionen aber oft langsam, und mit Zugriff auf alle deine Tabellen</li>
+      <li><a href="#fast-private">Goal Seek – Fast &amp; Private</a>: auf Deutsch, schnell, auch für viele Zeilen und nur mit Zugriff auf die geöffnete Tabelle (<a href="#video">mit Video</a>)</li>
     </ol>
   </div>
 
@@ -151,18 +184,17 @@
 
   <h2 id="google-addon">Weg 2: Googles Add-on „Goal Seek“</h2>
   <ol>
-    <li><em>Erweiterungen › Add-ons › Add-ons abrufen</em>, nach „Goal Seek“
+    <li><em>Erweiterungen › Add-ons › Add-ons aufrufen</em>, nach „Goal Seek“
       suchen und das Add-on von Google installieren.</li>
     <li>Über <em>Erweiterungen › Goal Seek</em> öffnen, dann Zielzelle,
       Zielwert und die zu ändernde Zelle eintragen.</li>
     <li>Die Suche starten.</li>
   </ol>
   <p>Es ist kostenlos und kommt von Google. Für ein Beispiel wie oben kommt es
-  zum Ziel. Ein paar Dinge solltest du wissen: Der Eintrag im Marketplace wurde
-  zuletzt im Mai 2023 aktualisiert, das Add-on will Zugriff auf <em>alle</em>
-  deine Tabellen, und es hat im Schnitt 2,8 von 5 Sternen. Rezensionen
-  berichten von langen Laufzeiten und von Fehlern bei Formeln mit
-  SUMMEWENNS. Wenn es bei dir gut läuft, bleib dabei. Wenn es dir zu langsam
+  zum Ziel. Ein paar Dinge solltest du wissen: Das Add-on will Zugriff auf
+  <em>alle</em> deine Tabellen, und es hat im Schnitt 2,8 von 5 Sternen (Stand
+  Dezember 2026). In Rezensionen ist von langen Laufzeiten die Rede und von
+  Suchen, die ohne Lösung abbrechen, etwa bei SUMMEWENNS. Wenn es bei dir gut läuft, bleib dabei. Wenn es dir zu langsam
   ist oder an deinem Modell scheitert, ist der dritte Weg genau dafür gebaut.</p>
 
   <h2 id="fast-private">Weg 3: Goal Seek – Fast &amp; Private</h2>
@@ -173,14 +205,16 @@
       Sprache deines Google-Kontos, Zahlen liest es im Format der Tabelle, in
       einer deutschen Tabelle also mit Komma (1.234,5).</li>
     <li><strong>Schnell:</strong> Es braucht meist nur wenige Neuberechnungen
-      und ist bei einfachen Tabellen nach Sekunden fertig. Große Tabellen, die
+      und ist bei einfachen Tabellen nach wenigen Sekunden fertig. Große Tabellen, die
       selbst lange rechnen, brauchen länger. Du siehst den Fortschritt und
       kannst jederzeit abbrechen.</li>
     <li><strong>Privat:</strong> Es hat nur Zugriff auf die Tabelle, in der du
       es öffnest, nicht auf deine anderen Dateien. Es sendet keine Daten an
       fremde Server.</li>
     <li><strong>Ehrlich:</strong> Gibt es keine Lösung, sagt es das, zeigt den
-      nächsten gefundenen Wert und setzt deinen Ausgangswert zurück.</li>
+      nächsten gefundenen Wert und stellt deinen Ausgangswert wieder her.</li>
+    <li><strong>Auch für Listen:</strong> Es löst bis zu 500 Zeilen in einem Lauf
+      (<a href="#zeilen">siehe unten</a>).</li>
   </ul>
   <figure class="video" id="video">
     <button type="button" class="video-poster" data-yt="D5yExK_DiIc" data-track="gs-video-play-de"
@@ -202,7 +236,9 @@
       Seek – Fast &amp; Private installieren</a>: kostenlos im Google Workspace
       Marketplace, dauert unter einer Minute.</li>
     <li>In der Tabelle <em>Erweiterungen › Goal Seek – Fast &amp; Private ›
-      Goal Seek öffnen</em> wählen. Rechts erscheint eine Seitenleiste.</li>
+      Goal Seek öffnen</em> wählen. Beim ersten Mal fragt Google nach zwei
+      Berechtigungen: Setze <em>alle</em> Häkchen und klicke auf
+      <em>Weiter</em>. Danach erscheint rechts eine Seitenleiste.</li>
     <li><em>Zielzelle:</em> B5, <em>Zielwert:</em> 0, <em>Veränderbare
       Zelle:</em> B2. Du musst die Zellen nicht tippen: Klick auf das
       Raster-Symbol neben dem Feld und dann auf die Zelle in der Tabelle. Für
@@ -215,6 +251,7 @@
       Änderung gesichert, ein abgebrochener oder gescheiterter Lauf verändert
       deine Tabelle also nicht.</li>
   </ol>
+  <figure class="shot"><img src="../assets/guide-goal-seek-de.png" width="1280" height="640" loading="lazy" alt="Das Break-even-Beispiel in Google Sheets mit der Seitenleiste von Goal Seek: Der neue Preis ist 53,50 €, der Gewinn 0,00 €"><figcaption>Das Ergebnis des Beispiels: Bei einem Preis von 53,50&nbsp;€ ist der Gewinn genau 0.</figcaption></figure>
 
   <div class="cta">
     <strong>Ausprobieren:</strong> <a data-track="gs-install-zielwertsuche-cta" target="_blank" rel="noopener"
@@ -240,6 +277,32 @@
   also rund 5,7&nbsp;% pro Jahr. Diese Zahl bekommst du mit Algebra nicht
   sauber heraus, eine Zielwertsuche findet sie in ein paar Schritten.</p>
 
+  <h2 id="zeilen">Zielwertsuche für viele Zeilen auf einmal</h2>
+  <p>In Excel müsstest du die Zielwertsuche für jede Zeile einer Liste einzeln
+  starten. In Goal Seek – Fast &amp; Private gibst du statt einzelner Zellen
+  gleich große Bereiche an. Angenommen, in Spalte B stehen die Kosten von neun
+  Produkten, in Spalte C die Preise und in Spalte D die Marge,
+  <code>=(C4-B4)/C4</code>. Bei welchem Preis hat jedes Produkt 40&nbsp;%
+  Marge?</p>
+  <ul>
+    <li><em>Zielzelle:</em> D4:D12</li>
+    <li><em>Zielwert:</em> 40%, oder ein gleich großer Bereich mit einem eigenen
+      Ziel für jede Zeile</li>
+    <li><em>Veränderbare Zelle:</em> C4:C12</li>
+  </ul>
+  <figure class="shot"><img src="../assets/guide-rows-de.png" width="1280" height="640" loading="lazy" alt="Eine Preisliste mit neun Produkten in Google Sheets: Goal Seek hat jeden Preis so gesetzt, dass die Marge 40,0 % beträgt"><figcaption>Ein Lauf statt neun: Jedes Produkt hat seinen eigenen Preis für 40&nbsp;% Marge.</figcaption></figure>
+  <p>Bis zu 500 Zeilen gehen in einem Lauf, auch wenn die Zeilen sich gegenseitig
+  beeinflussen, etwa über eine Summe oder einen laufenden Saldo.</p>
+
+  <h2 id="datentabelle">Die andere Richtung: Datentabellen</h2>
+  <p>Die Zielwertsuche geht vom Ergebnis aus und findet die Eingabe. Eine
+  <em>Datentabelle</em> zeigt das Ergebnis für eine ganze Reihe von Eingaben, zum
+  Beispiel den Gewinn bei neun Preisen und fünf Stückzahlen. Dasselbe Add-on
+  erstellt auch solche Tabellen. Wie das geht, und mit welchen Formeln es ohne
+  Add-on klappt, steht in unserer Anleitung
+  <a href="../was-waere-wenn-analyse-google-sheets/">Was-wäre-wenn-Analyse in
+  Google Sheets</a>.</p>
+
   <h2 id="probleme">Wenn die Zielwertsuche nicht klappt</h2>
   <ul>
     <li><strong>„Keine Lösung gefunden“:</strong> Bei keinem getesteten Wert hat
@@ -251,7 +314,7 @@
       Nachschlagetabellen mit SUMMEWENNS, KÜRZEN oder SVERWEIS. Dann trifft kein
       Eingabewert das Ziel genau. Goal Seek – Fast &amp; Private meldet das und
       zeigt den nächsten erreichbaren Wert.</li>
-    <li><strong>Die Zielzelle zeigt einen Fehler</strong> (#DIV/0!, #NV) bei
+    <li><strong>Die Zielzelle zeigt einen Fehler</strong> (#DIV/0!, #N/A) bei
       manchen Eingaben: Die Suche umgeht solche Bereiche. Zeigt die Zelle bei
       <em>jeder</em> Eingabe einen Fehler, korrigiere zuerst die Formel.</li>
     <li><strong>Es ändert sich nichts:</strong> Prüfe, ob die Zielformel
@@ -260,9 +323,9 @@
     <li><strong>In der Zielzelle steht ein Wert, keine Formel:</strong> Die
       Zielwertsuche braucht eine Formel, die neu rechnet. Wähle die Zelle mit
       der Formel.</li>
-    <li><strong>Die Seitenleiste meldet eine fehlende Berechtigung:</strong>
-      Öffne Goal Seek erneut über das Menü Erweiterungen und erlaube alle
-      Berechtigungen, nach denen Google fragt. Bist du in mehreren
+    <li><strong>Die Seitenleiste öffnet sich nicht oder meldet eine fehlende
+      Berechtigung:</strong> Öffne Goal Seek erneut über das Menü Erweiterungen
+      und setze im Google-Fenster <em>alle</em> Häkchen. Bist du in mehreren
       Google-Konten angemeldet, öffne die Tabelle in einem Fenster, in dem nur
       dieses Konto angemeldet ist.</li>
   </ul>
@@ -275,17 +338,19 @@
   <h3>Ist die Zielwertsuche in Google Sheets kostenlos?</h3>
   <p>Ja. Googles Add-on ist kostenlos, Goal Seek – Fast &amp; Private ebenfalls,
   ohne Tageslimit.</p>
-  <h3>Funktioniert das mit deutschen Zahlen wie 1.234,5?</h3>
+  <h3>Funktioniert die Zielwertsuche mit deutschen Zahlen wie 1.234,5?</h3>
   <p>Ja. Goal Seek – Fast &amp; Private liest Zahlen im Format der Tabelle. In
   einer deutschen Tabelle tippst du also wie gewohnt mit Komma.</p>
   <h3>Kann die Zielwertsuche mehrere Zellen gleichzeitig ändern?</h3>
-  <p>Nein. Die Zielwertsuche verändert genau eine Eingabezelle. Für mehrere
-  Eingaben mit Nebenbedingungen brauchst du einen Optimierer (Solver), das ist
-  eine andere Art Werkzeug.</p>
+  <p>In Excel und in Googles Add-on ändert die Zielwertsuche pro Lauf genau eine
+  Zelle. Goal Seek – Fast &amp; Private löst auf Wunsch <a href="#zeilen">bis zu
+  500 Zeilen in einem Lauf</a>, jede mit ihrer eigenen Eingabezelle. Sollen
+  mehrere Eingaben zusammen zu einem Ergebnis führen, brauchst du einen Solver
+  mit Nebenbedingungen.</p>
   <h3>Sind meine Daten bei einem Add-on sicher?</h3>
   <p>Schau bei der Installation auf die Berechtigungen. Googles eigenes Add-on
   fragt nach Zugriff auf alle deine Tabellen. Goal Seek – Fast &amp; Private
-  nutzt bewusst die eingeschränkte Berechtigung
+  nutzt bewusst die enge Berechtigung
   <code>spreadsheets.currentonly</code>, die nur für die Datei gilt, in der du
   es öffnest, und sendet nichts an fremde Server. Details stehen in der
   <a href="../privacy.html" lang="en">Datenschutzerklärung (Englisch)</a>.</p>
@@ -296,7 +361,7 @@
 </main>
 <footer>
   Geschrieben von Fabian Hönes · <a href="https://arbeitstyp.de/impressum.html">Impressum</a> ·
-  <a href="../support/" lang="en">Support</a> ·
+  <a href="https://arbeitstyp.de/datenschutz.html">Datenschutz</a> · <a href="../support/" lang="en">Support</a> ·
   Google Sheets™, Google Tabellen, Google Workspace Marketplace™ und Excel sind
   Marken ihrer jeweiligen Inhaber. Diese Seite steht in keiner Verbindung zu
   Google oder Microsoft und wird von ihnen nicht unterstützt.

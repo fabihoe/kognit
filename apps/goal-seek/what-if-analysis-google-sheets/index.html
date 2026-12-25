@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- built by goal-seek-sheets/website/build-guides.js -->
+<title>What-If Analysis in Google Sheets: Data Tables Like in Excel</title>
+<meta name="description" content="Google Sheets has no What-If Analysis menu. How to build one- and two-variable data tables anyway, with formulas or a free add-on, plus scenarios.">
+<link rel="canonical" href="https://arbeitstyp.de/apps/goal-seek/what-if-analysis-google-sheets/">
+<link rel="alternate" hreflang="en" href="https://arbeitstyp.de/apps/goal-seek/what-if-analysis-google-sheets/">
+<link rel="alternate" hreflang="de" href="https://arbeitstyp.de/apps/goal-seek/was-waere-wenn-analyse-google-sheets/">
+<link rel="alternate" hreflang="x-default" href="https://arbeitstyp.de/apps/goal-seek/what-if-analysis-google-sheets/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What-If Analysis in Google Sheets: Data Tables Like in Excel">
+<meta property="og:description" content="Google Sheets has no What-If Analysis menu. How to build one- and two-variable data tables anyway, with formulas or a free add-on, plus scenarios.">
+<meta property="og:url" content="https://arbeitstyp.de/apps/goal-seek/what-if-analysis-google-sheets/">
+<meta property="og:image" content="https://arbeitstyp.de/apps/goal-seek/assets/guide-data-table-en.png">
+<style>
+:root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#188038; }
+  @media (prefers-color-scheme: dark) {
+    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#5bb974; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'Hiragino Sans','Noto Sans JP',sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
+  main { max-width:720px; margin:0 auto; padding:48px 20px 64px; }
+  h1 { font-size:1.75rem; margin:0 0 4px; line-height:1.3; }
+  .meta { color:var(--muted); font-size:0.9rem; margin:0 0 28px; }
+  .back { margin-top:36px; }
+  h2 { font-size:1.25rem; margin:34px 0 8px; }
+  h3 { font-size:1.05rem; margin:22px 0 6px; }
+  ul, ol { padding-left:20px; margin:8px 0; }
+  li { margin:6px 0; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:18px 0; }
+  code { background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; font-size:0.9em; overflow-wrap:anywhere; }
+  .scroll { overflow-x:auto; margin:12px 0; }
+  table { border-collapse:collapse; margin:12px 0; width:100%; max-width:420px; }
+  .scroll table { margin:0; width:auto; max-width:none; }
+  th, td { border:1px solid var(--border); padding:6px 10px; text-align:left; font-size:0.95rem; }
+  th { background:var(--panel); }
+  table.model td:last-child, table.model th:last-child, table.num td, table.num th { text-align:right; }
+  table.num th:first-child, table.num td.l { text-align:left; }
+  .neg { background:rgba(234,67,53,.16); }
+  .pos { background:rgba(52,168,83,.20); }
+  .cta { background:var(--panel); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:8px; padding:16px 18px; margin:26px 0; }
+  .shot { margin:18px 0 22px; }
+  .shot img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; }
+  .shot figcaption { color:var(--muted); font-size:0.88rem; margin-top:8px; line-height:1.5; }
+  footer { max-width:720px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "What-If Analysis in Google Sheets: Data Tables Like in Excel",
+  "description": "Google Sheets has no What-If Analysis menu. How to build one- and two-variable data tables anyway, with formulas or a free add-on, plus scenarios.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "author": {
+    "@type": "Person",
+    "name": "Fabian Hönes"
+  },
+  "image": "https://arbeitstyp.de/apps/goal-seek/assets/guide-data-table-en.png",
+  "mainEntityOfPage": "https://arbeitstyp.de/apps/goal-seek/what-if-analysis-google-sheets/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Google Sheets have a what-if analysis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not as a menu item. For the three tools in Excel there are good substitutes: an add-on for Goal Seek and data tables, and a drop-down with a lookup formula for scenarios."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I make a two-variable data table in Google Sheets?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Put one input into a column and the other into a row, and use a formula with mixed references such as =$D2*(E$1-$B$3)-$B$4. If your calculation takes more than one cell, use an add-on that puts the values into the input cells of your model."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the table update by itself?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A table made of formulas does. A table created with Goal Seek – Fast & Private is a snapshot: create it again after you have changed the model."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between a data table and Goal Seek?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A data table shows the result for many inputs. Goal Seek works backwards: you name the result, and it finds the one input that leads to it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it cost anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Goal Seek – Fast & Private is free and has no daily limit. It asks for access to the spreadsheet you use it in, not to your other files."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+  <h1>What-If Analysis in Google Sheets: Data Tables and Sensitivity Analysis</h1>
+  <p class="meta">December 2026 · 7 min read · <a href="../index.html">Goal Seek – Fast &amp; Private</a><br><a href="../was-waere-wenn-analyse-google-sheets/" lang="de" hreflang="de">Deutsch</a></p>
+
+
+  <p><strong>What-if analysis means changing an input and watching the
+  result.</strong> What is the profit at a price of 52 instead of 49? And what
+  if you sell 100 fewer units at the same time? A <em>data table</em> answers
+  many such questions at once: it lists the result for a whole series of input
+  values. With two inputs you get a grid, often called a sensitivity table.</p>
+
+  <div class="panel">
+    <strong>The short answer:</strong> Excel has all of this under <em>Data →
+    What-If Analysis</em>. Google Sheets has no such menu, but you can get the
+    same results:
+    <ol>
+      <li><a href="#formulas">A table made of formulas</a>: always up to date, fine as long as the calculation fits into one formula</li>
+      <li><a href="#add-on">A data table from a free add-on</a>: works with any calculation, even across several cells and sheets</li>
+      <li><a href="#scenarios">A drop-down for scenarios</a>: switches between complete sets of inputs</li>
+    </ol>
+    Looking for the opposite, the input that leads to a certain result? That is
+    <a href="../how-to-goal-seek-in-google-sheets/">Goal Seek</a>.
+  </div>
+
+  <h2 id="example">The example</h2>
+  <table class="model">
+    <tr><th></th><th>A</th><th>B</th></tr>
+    <tr><td><strong>1</strong></td><td>Units sold</td><td>400</td></tr>
+    <tr><td><strong>2</strong></td><td>Price</td><td>49.00</td></tr>
+    <tr><td><strong>3</strong></td><td>Variable cost / unit</td><td>31.00</td></tr>
+    <tr><td><strong>4</strong></td><td>Fixed costs</td><td>9,000</td></tr>
+    <tr><td><strong>5</strong></td><td>Profit</td><td>=B1*(B2-B3)-B4</td></tr>
+  </table>
+  <p>With these numbers you lose 1,800. How does that change with the price, and
+  how with the number of units?</p>
+
+  <h2 id="formulas">Way 1: A data table made of formulas</h2>
+  <h3>One input</h3>
+  <p>Write the prices you want to compare below each other, for example in D2 to
+  D7. Then enter this formula in E2 and drag it down:</p>
+  <p><code>=B$1*(D2-B$3)-B$4</code></p>
+  <p>It is the profit formula, with D2 in place of the price. The dollar signs
+  keep the other inputs in place when you copy the formula.</p>
+  <table class="num">
+    <tr><th>Price</th><th>Profit</th></tr>
+    <tr><td class="l">46.00</td><td>-3,000</td></tr>
+    <tr><td class="l">48.00</td><td>-2,200</td></tr>
+    <tr><td class="l">50.00</td><td>-1,400</td></tr>
+    <tr><td class="l">52.00</td><td>-600</td></tr>
+    <tr><td class="l">54.00</td><td>200</td></tr>
+    <tr><td class="l">56.00</td><td>1,000</td></tr>
+  </table>
+
+  <h3>Two inputs</h3>
+  <p>For a grid, put the units into the first column (D2 to D5) and the prices
+  into the first row (E1 to I1). The formula for E2, copied to the whole
+  grid:</p>
+  <p><code>=$D2*(E$1-$B$3)-$B$4</code></p>
+  <p><code>$D2</code> always reads the units from column D, <code>E$1</code>
+  always reads the price from row 1.</p>
+  <div class="scroll"><table class="num">
+    <tr><th>Units \ Price</th><th>48.00</th><th>50.00</th><th>52.00</th><th>54.00</th><th>56.00</th></tr>
+    <tr><td class="l">300</td><td class="neg">-3,900</td><td class="neg">-3,300</td><td class="neg">-2,700</td><td class="neg">-2,100</td><td class="neg">-1,500</td></tr>
+    <tr><td class="l">400</td><td class="neg">-2,200</td><td class="neg">-1,400</td><td class="neg">-600</td><td class="pos">200</td><td class="pos">1,000</td></tr>
+    <tr><td class="l">500</td><td class="neg">-500</td><td class="pos">500</td><td class="pos">1,500</td><td class="pos">2,500</td><td class="pos">3,500</td></tr>
+    <tr><td class="l">600</td><td class="pos">1,200</td><td class="pos">2,400</td><td class="pos">3,600</td><td class="pos">4,800</td><td class="pos">6,000</td></tr>
+  </table></div>
+  <p>To color the grid, select the numbers and choose <em>Format → Conditional
+  formatting → Color scale</em>.</p>
+
+  <h3>Where this stops working</h3>
+  <p>The copied formula has to contain the <em>complete</em> calculation. In a
+  real model the result comes from a chain of cells: revenue, discounts,
+  commission, taxes, often spread over several sheets. You would have to squeeze
+  all of that into one formula, and change it again whenever the model
+  changes. Excel's data table avoids the problem: it puts each value into the
+  input cell itself and lets the whole workbook recalculate.</p>
+
+  <h2 id="add-on">Way 2: A data table with an add-on</h2>
+  <p><a href="../index.html">Goal Seek – Fast &amp; Private</a> works the way Excel
+  does. It writes each value into your input cell, reads the result, and puts
+  the original input back at the end. So it does not matter how many cells lie
+  between the input and the result.</p>
+  <figure class="shot"><img src="../assets/guide-data-table-en.png" width="1280" height="640" loading="lazy" alt="Google Sheets with a colored data table: profit for nine prices and five quantities, next to the Goal Seek sidebar"><figcaption>A data table for two inputs, created with the add-on. The frame marks the values you have at the moment.</figcaption></figure>
+  <ol>
+    <li><a data-track="gs-install-whatif-steps" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek_%E2%80%93_fast_private/640557799458">Install Goal Seek – Fast &amp; Private</a> from the
+      Google Workspace Marketplace (free).</li>
+    <li>Open <em>Extensions → Goal Seek – Fast &amp; Private → Create data table
+      (what-if)</em>. The first time, Google asks for two permissions: tick
+      <em>all</em> boxes, then click <em>Continue</em>.</li>
+    <li><em>Formula cell:</em> B5. You can type it, or click the grid button and
+      then the cell in the sheet.</li>
+    <li><em>Input cell:</em> B2, <em>From</em> 46, <em>To</em> 54, <em>Step</em>
+      1.</li>
+    <li>For a grid, click <em>Add a second input cell</em>: B1, <em>From</em>
+      300, <em>To</em> 700, <em>Step</em> 100.</li>
+    <li>Click <em>Create table</em>. The table opens in a new sheet: with two
+      inputs it is colored from low to high, with one input it comes with a line
+      chart.</li>
+  </ol>
+  <p>Good to know:</p>
+  <ul>
+    <li><strong>It is a snapshot.</strong> Unlike a table made of formulas, it
+      does not update when you change the model. Just create it again.</li>
+    <li><strong>Up to 400 calculations</strong> per table, for example 20 prices
+      times 20 quantities. The sidebar tells you beforehand how long it will
+      take.</li>
+    <li><strong>Several results at once:</strong> with one input cell you can
+      choose up to ten formula cells, for example a range with revenue, cost and
+      profit.</li>
+    <li><strong>Percentages, dates and times</strong> work as they appear in your
+      sheet, such as 2% to 6% in steps of 0.5%.</li>
+  </ul>
+
+  <div class="cta">
+    <strong>Try it:</strong> <a data-track="gs-install-whatif-cta" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek_%E2%80%93_fast_private/640557799458">install Goal Seek – Fast &amp; Private
+    from the Google Workspace Marketplace</a>. Free, no daily limit, and it can only
+    access the spreadsheet you use it in.
+  </div>
+
+  <h2 id="scenarios">Scenarios: switch between complete sets of inputs</h2>
+  <p>Excel's Scenario Manager stores several sets of inputs under a name. In
+  Google Sheets a drop-down does the same job:</p>
+  <ol>
+    <li>Write the names of the scenarios into F1 to H1, for example Careful,
+      Expected and Good. Below them, in rows 2 to 5, enter the four inputs in
+      the same order as in B1 to B4.</li>
+    <li>Click D1 and add a list with these three names: <em>Insert →
+      Dropdown</em>.</li>
+    <li>Replace B1 with this formula and drag it down to B4:<br>
+      <code>=INDEX(F2:H2, MATCH($D$1, $F$1:$H$1, 0))</code></li>
+  </ol>
+  <p>Now the whole model follows the choice in D1.</p>
+
+  <h2 id="sensitivity">Sensitivity analysis: which input matters most?</h2>
+  <p>A simple and useful test is to raise one input at a time by 10% and to
+  write down how much the result changes. In our example:</p>
+  <table class="num">
+    <tr><th>Input, +10%</th><th>New profit</th><th>Change</th></tr>
+    <tr><td class="l">Price: 49.00 → 53.90</td><td>160</td><td>+1,960</td></tr>
+    <tr><td class="l">Variable cost: 31.00 → 34.10</td><td>-3,040</td><td>-1,240</td></tr>
+    <tr><td class="l">Fixed costs: 9,000 → 9,900</td><td>-2,700</td><td>-900</td></tr>
+    <tr><td class="l">Units: 400 → 440</td><td>-1,080</td><td>+720</td></tr>
+  </table>
+  <p>The price has the greatest effect here, almost three times that of the
+  number of units. The inputs with the greatest effect are the ones worth a data
+  table.</p>
+
+
+  <h2 id="faq">FAQ</h2>
+  <h3>Does Google Sheets have a what-if analysis?</h3>
+  <p>Not as a menu item. For the three tools in Excel there are good substitutes: an add-on for Goal Seek and data tables, and a drop-down with a lookup formula for scenarios.</p>
+  <h3>How do I make a two-variable data table in Google Sheets?</h3>
+  <p>Put one input into a column and the other into a row, and use a formula with mixed references such as <code>=$D2*(E$1-$B$3)-$B$4</code>. If your calculation takes more than one cell, use an add-on that puts the values into the input cells of your model.</p>
+  <h3>Does the table update by itself?</h3>
+  <p>A table made of formulas does. A table created with Goal Seek – Fast &amp; Private is a snapshot: create it again after you have changed the model.</p>
+  <h3>What is the difference between a data table and Goal Seek?</h3>
+  <p>A data table shows the result for many inputs. <a href="../how-to-goal-seek-in-google-sheets/">Goal Seek</a> works backwards: you name the result, and it finds the one input that leads to it.</p>
+  <h3>Does it cost anything?</h3>
+  <p>No. Goal Seek – Fast &amp; Private is free and has no daily limit. It asks for access to the spreadsheet you use it in, not to your other files.</p>
+
+  <p class="meta back"><a href="../index.html" lang="en">← Goal Seek – Fast &amp; Private for Google Sheets</a></p>
+</main>
+<footer>
+  Written by Fabian Hönes · <a href="https://arbeitstyp.de/impressum.html">Impressum</a> ·
+  <a href="https://arbeitstyp.de/datenschutz.html">Website privacy (Datenschutz)</a> · <a href="../support/">Support</a> ·
+  Google Sheets™, Google Workspace Marketplace™ and Excel are trademarks of their respective owners.
+  This site is not affiliated with or endorsed by Google or Microsoft.
+</footer>
+<script>
+'use strict';
+(function () {
+  // counts clicks on the Marketplace link (GoatCounter, no cookies)
+  var links = document.querySelectorAll('a[data-track]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function () {
+      try {
+        var u = new URL('https://arbeitstyp.goatcounter.com/count');
+        u.searchParams.set('p', '/' + this.getAttribute('data-track'));
+        u.searchParams.set('t', this.getAttribute('data-track'));
+        u.searchParams.set('rnd', String(Date.now()));
+        new Image().src = u.toString();
+      } catch (e) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>

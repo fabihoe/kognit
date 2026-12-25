@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support — Goal Seek for Google Sheets</title>
-<meta name="description" content="Support for the Goal Seek add-on for Google Sheets: how to reach us, response times, and what to include in a bug report.">
+<meta name="description" content="Help for the Goal Seek add-on for Google Sheets: permissions, a sidebar that does not open, messages, many rows, data tables, undo, and how to reach us.">
+<link rel="canonical" href="https://arbeitstyp.de/apps/goal-seek/support/">
 <style>
   :root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#188038; }
   @media (prefers-color-scheme: dark) {
@@ -13,13 +14,16 @@
   * { box-sizing: border-box; }
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
   main { max-width:720px; margin:0 auto; padding:48px 20px 64px; }
-  h1 { font-size:1.7rem; margin:0 0 4px; }
+  h1 { font-size:1.7rem; line-height:1.3; margin:0 0 4px; }
   .meta { color:var(--muted); font-size:0.9rem; margin:0 0 28px; }
-  h2 { font-size:1.15rem; margin:28px 0 8px; }
-  ul { padding-left:20px; margin:8px 0; }
-  li { margin:4px 0; }
+  h2 { font-size:1.25rem; margin:34px 0 8px; }
+  h3 { font-size:1.02rem; margin:20px 0 4px; }
+  p { margin:8px 0; }
+  ul, ol { padding-left:20px; margin:8px 0; }
+  li { margin:5px 0; }
   a { color:var(--accent); text-decoration:none; }
   a:hover { text-decoration:underline; }
+  code { overflow-wrap:anywhere; }
   .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:18px 0; }
   footer { max-width:720px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
 </style>
@@ -36,48 +40,160 @@
     (Monday–Friday, Central European Time).
   </div>
 
-  <h2>Common questions</h2>
   <ul>
-    <li><strong>"No solution found"</strong> means the add-on tested a range
-      of values and your formula never crossed the target. Check whether a
-      solution exists; a different starting value or bounds (under
-      <em>Advanced options</em>) often help.</li>
-    <li><strong>"Goal not exactly reachable"</strong> appears for staircase
-      formulas (SUMIFS, FLOOR, lookup buckets): no input hits the target
-      exactly, so the closest achievable value is offered instead.</li>
-    <li><strong>A banner about an earlier run</strong> means a run was
-      interrupted (closed sidebar, lost connection). One click restores the
-      original cell content — nothing is lost.</li>
-    <li><strong>Daily limit:</strong> there is none. Since version 1.1 the
-      add-on is free to use without a limit on runs per day.</li>
-    <li><strong>ARRAYFORMULA cells:</strong> if the variable cell is filled by
-      an <code>ARRAYFORMULA</code> spilling from another cell, writing into it
-      blocks the array (Sheets shows a #REF! at the array's anchor). Restore
-      the original value and the array comes back. Pick the array's source
-      cell — or a plain input cell — as the variable instead.</li>
-    <li><strong>Structural edits during a run:</strong> avoid inserting or
-      deleting rows/columns while a run is active — cells are tracked by
-      position, so structural edits can shift which cell is written to.</li>
+    <li><a href="#open">Goal Seek does not open</a></li>
+    <li><a href="#messages">What the messages mean</a></li>
+    <li><a href="#rows">Many rows at once</a></li>
+    <li><a href="#tables">Data tables</a></li>
+    <li><a href="#undo">Undo and interrupted runs</a></li>
+    <li><a href="#numbers">Percentages, dates and number formats</a></li>
+    <li><a href="#report">Reporting a bug</a></li>
   </ul>
 
-  <h2>What to include in a bug report</h2>
+  <h2 id="open">Goal Seek does not open</h2>
+
+  <h3>Google asks for permissions, but the sidebar never appears</h3>
+  <p>Google shows the two permissions with checkboxes, and the boxes can be empty
+  at first. If one of them stays empty, Google does not let the add-on open its
+  sidebar.</p>
+  <ol>
+    <li>Start it again: <em>Extensions → Goal Seek – Fast &amp; Private → Open
+      Goal Seek</em>.</li>
+    <li>On the Google page, tick <strong>all</strong> boxes (or <em>Select
+      all</em>), then click <em>Continue</em>.</li>
+    <li>If the sidebar does not open by itself afterwards, open it once more from
+      the <em>Extensions</em> menu.</li>
+  </ol>
+  <p>What the two permissions are for: one lets the add-on read and change the
+  spreadsheet you use it in, the other lets it show its sidebar (Google calls
+  this “display and run third-party web content”). The Marketplace page also
+  lists your email address and your personal info: Google includes these for
+  every app by default, and the add-on uses neither.</p>
+
+  <h3>That did not help</h3>
+  <p>Remove the connection and allow it again: open
+  <a href="https://myaccount.google.com/connections" rel="noopener">myaccount.google.com/connections</a>,
+  choose <em>Goal Seek – Fast &amp; Private</em> and delete the connection. Then
+  reload the spreadsheet and open Goal Seek from the <em>Extensions</em> menu.</p>
+
+  <h3>You are signed in to several Google accounts</h3>
+  <p>Google sometimes starts add-ons with a different account from the one that
+  owns the spreadsheet. The sidebar then reports that it cannot access the
+  spreadsheet. Open the spreadsheet in a window where only the right account is
+  signed in, for example a private window or a separate browser profile.</p>
+
+  <h3>Uninstalling</h3>
+  <p>Open <em>Extensions → Add-ons → Manage add-ons</em>, click the three dots
+  next to the add-on and choose <em>Uninstall</em>.</p>
+
+  <h3>There is no menu entry</h3>
+  <p>Reload the spreadsheet after installing. Add-ons only work in a browser on a
+  computer, not in the Google Sheets apps for phones and tablets. In a school or
+  company, the administrator may have to allow the add-on first.</p>
+
+  <h2 id="messages">What the messages mean</h2>
   <ul>
-    <li>What you did and what you expected to happen</li>
-    <li>The exact message shown in the sidebar (result card or error text)</li>
-    <li>The target formula's rough shape (e.g. "SUMIFS over a date range") —
-      not your data</li>
-    <li>Your spreadsheet locale (File → Settings), if the issue involves number
-      input</li>
-    <li><strong>No spreadsheets, credentials or personal data, please.</strong>
-      We never need access to your file — and the add-on itself sends us
-      nothing.</li>
+    <li><strong>No solution found:</strong> the add-on tested a wide range of
+      values, and your formula never reached the goal. The message names the
+      closest value. If you know roughly where the solution is, enter a start
+      value or bounds under <em>Advanced options</em>.</li>
+    <li><strong>Goal not exactly reachable:</strong> the formula jumps over the
+      goal, for example because of rounding, tiers or lookups. The cell then
+      holds the value that comes closest.</li>
+    <li><strong>Best rounded solution:</strong> you asked for a rounded solution,
+      and with the rounded number the goal is met only approximately. The exact
+      value is shown as well.</li>
+    <li><strong>No effect:</strong> the result did not change at all. Check that
+      the formula really depends on the cell you want to change.</li>
+    <li><strong>Formula error:</strong> the formula returned an error such as
+      <code>#DIV/0!</code> or <code>#NUM!</code>. Bounds under <em>Advanced
+      options</em> keep the search away from such values.</li>
+    <li><strong>Run stopped:</strong> the formula cell or a cell to change was
+      edited or moved during the run, for example because somebody inserted a
+      row. Your original content is put back, except in a cell that somebody else
+      has changed.</li>
+    <li><strong>Another Goal Seek run is still active:</strong> only one run at a
+      time is possible in a spreadsheet, even if several people work in it. Try
+      again after a moment.</li>
   </ul>
 
-  <h2>Feature requests</h2>
-  <p>
-    Ideas are welcome at the same address. Short, concrete descriptions of what
-    you were trying to do work best.
-  </p>
+  <h2 id="rows">Many rows at once</h2>
+  <ul>
+    <li>Enter ranges of the same size and shape in <em>Set cell</em> and <em>By
+      changing cell</em>, for example D2:D50 and B2:B50. Each row gets its own
+      solution, up to 500 rows in one run.</li>
+    <li><em>To value</em> can be one number for all rows, or a range of the same
+      size with a goal for every row.</li>
+    <li>Headings and rows without a formula are skipped.</li>
+    <li>If the rows affect each other, for example through a total, they are
+      solved together. This takes longer, and sometimes not all goals can be met
+      at the same time. The result lists the rows that are left.</li>
+  </ul>
+
+  <h2 id="tables">Data tables</h2>
+  <ul>
+    <li>Open the <em>Data table</em> tab, or <em>Create data table (what-if)</em>
+      in the menu. You need a formula cell and one or two input cells, each with
+      <em>From</em>, <em>To</em> and <em>Step</em>.</li>
+    <li>A table can have up to 400 calculations. With one input cell you can
+      choose up to ten formula cells.</li>
+    <li>The table is written into a new sheet and is a snapshot: it does not
+      change when your model changes. Create it again, and delete the old
+      sheet.</li>
+    <li>Your input cells get their original content back at the end.</li>
+  </ul>
+
+  <h2 id="undo">Undo and interrupted runs</h2>
+  <ul>
+    <li><strong>Undo</strong> brings back the original content of all changed
+      cells, values as well as formulas. It is also offered right after you have
+      clicked <em>Keep solution</em>.</li>
+    <li><strong>A message about an earlier run</strong> means that a run was
+      interrupted, for example because the connection was lost, or that the
+      sidebar was closed before you chose <em>Keep solution</em> or
+      <em>Undo</em>. <em>Restore</em> brings the original content back, <em>Keep
+      as is</em> leaves the cells as they are.</li>
+    <li><strong>Changed in the meantime:</strong> if somebody has changed a cell
+      since the run, the add-on leaves it alone and tells you which one it is and
+      what was in it before. If the run changed only one cell, <em>Restore
+      anyway</em> brings the original content back.</li>
+    <li>In addition, the version history of Google Sheets (<em>File → Version
+      history</em>) lets you go back to earlier versions of your
+      spreadsheet.</li>
+    <li><strong>Cells filled by an ARRAYFORMULA:</strong> a number in the middle
+      of an array blocks the whole array, and Google Sheets shows
+      <code>#REF!</code>. <em>Undo</em> repairs that. As the cell to change,
+      choose the cell that the array gets its values from.</li>
+  </ul>
+
+  <h2 id="numbers">Percentages, dates and number formats</h2>
+  <ul>
+    <li>Type numbers the way your spreadsheet shows them. Which decimal separator
+      applies depends on the locale of the spreadsheet (<em>File →
+      Settings</em>).</li>
+    <li>In a cell that shows percentages, 40 means 40%, as in Google Sheets
+      itself. But 0.4 also means 40%, and 1 means 100%; for one percent or less,
+      type the sign: 1% or 0.4%.</li>
+    <li>In cells with dates or times, type a date or a time, for example
+      12/31/2027 or 17:30.</li>
+    <li>The line below each field shows how your input was understood.</li>
+  </ul>
+
+  <h2 id="report">Reporting a bug</h2>
+  <p>Please tell us:</p>
+  <ul>
+    <li>what you did and what you expected to happen,</li>
+    <li>the exact message in the sidebar,</li>
+    <li>roughly what the formula looks like (for example "SUMIFS over a date
+      range"), but not your data,</li>
+    <li>the locale of the spreadsheet (<em>File → Settings</em>), if it is about
+      entering numbers.</li>
+  </ul>
+  <p><strong>Please do not send spreadsheets, passwords or personal
+  data.</strong> We never need access to your file, and we cannot see it through
+  the add-on.</p>
+  <p>Ideas for new features are welcome at the same address. It helps most if you
+  briefly describe what you were trying to do.</p>
 </main>
 <footer>
   <a href="../index.html">Goal Seek for Google Sheets</a> ·

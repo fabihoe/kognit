@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- built by goal-seek-sheets/website/build-guides.js -->
+<title>Valeur cible dans Google Sheets : 3 méthodes avec exemples</title>
+<meta name="description" content="Google Sheets n’a pas la fonction Valeur cible d’Excel. Trois méthodes avec exemples : isoler la variable, le module de Google ou un module plus rapide.">
+<link rel="canonical" href="https://arbeitstyp.de/apps/goal-seek/valeur-cible-google-sheets/">
+<link rel="alternate" hreflang="en" href="https://arbeitstyp.de/apps/goal-seek/how-to-goal-seek-in-google-sheets/">
+<link rel="alternate" hreflang="de" href="https://arbeitstyp.de/apps/goal-seek/zielwertsuche-google-sheets/">
+<link rel="alternate" hreflang="es" href="https://arbeitstyp.de/apps/goal-seek/buscar-objetivo-google-sheets/">
+<link rel="alternate" hreflang="pt-BR" href="https://arbeitstyp.de/apps/goal-seek/atingir-meta-google-sheets/">
+<link rel="alternate" hreflang="it" href="https://arbeitstyp.de/apps/goal-seek/ricerca-obiettivo-google-sheets/">
+<link rel="alternate" hreflang="fr" href="https://arbeitstyp.de/apps/goal-seek/valeur-cible-google-sheets/">
+<link rel="alternate" hreflang="ja" href="https://arbeitstyp.de/apps/goal-seek/goal-seek-google-spreadsheet-ja/">
+<link rel="alternate" hreflang="x-default" href="https://arbeitstyp.de/apps/goal-seek/how-to-goal-seek-in-google-sheets/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Valeur cible dans Google Sheets : 3 méthodes avec exemples">
+<meta property="og:description" content="Google Sheets n’a pas la fonction Valeur cible d’Excel. Trois méthodes avec exemples : isoler la variable, le module de Google ou un module plus rapide.">
+<meta property="og:url" content="https://arbeitstyp.de/apps/goal-seek/valeur-cible-google-sheets/">
+<meta property="og:image" content="https://arbeitstyp.de/apps/goal-seek/assets/guide-goal-seek-fr.png">
+<style>
+:root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#188038; }
+  @media (prefers-color-scheme: dark) {
+    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#5bb974; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'Hiragino Sans','Noto Sans JP',sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
+  main { max-width:720px; margin:0 auto; padding:48px 20px 64px; }
+  h1 { font-size:1.75rem; margin:0 0 4px; line-height:1.3; }
+  .meta { color:var(--muted); font-size:0.9rem; margin:0 0 28px; }
+  .back { margin-top:36px; }
+  h2 { font-size:1.25rem; margin:34px 0 8px; }
+  h3 { font-size:1.05rem; margin:22px 0 6px; }
+  ul, ol { padding-left:20px; margin:8px 0; }
+  li { margin:6px 0; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:18px 0; }
+  code { background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; font-size:0.9em; overflow-wrap:anywhere; }
+  .scroll { overflow-x:auto; margin:12px 0; }
+  table { border-collapse:collapse; margin:12px 0; width:100%; max-width:420px; }
+  .scroll table { margin:0; width:auto; max-width:none; }
+  th, td { border:1px solid var(--border); padding:6px 10px; text-align:left; font-size:0.95rem; }
+  th { background:var(--panel); }
+  table.model td:last-child, table.model th:last-child, table.num td, table.num th { text-align:right; }
+  table.num th:first-child, table.num td.l { text-align:left; }
+  .neg { background:rgba(234,67,53,.16); }
+  .pos { background:rgba(52,168,83,.20); }
+  .cta { background:var(--panel); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:8px; padding:16px 18px; margin:26px 0; }
+  .shot { margin:18px 0 22px; }
+  .shot img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; }
+  .shot figcaption { color:var(--muted); font-size:0.88rem; margin-top:8px; line-height:1.5; }
+  footer { max-width:720px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Valeur cible dans Google Sheets : 3 méthodes avec exemples",
+  "description": "Google Sheets n’a pas la fonction Valeur cible d’Excel. Trois méthodes avec exemples : isoler la variable, le module de Google ou un module plus rapide.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "author": {
+    "@type": "Person",
+    "name": "Fabian Hönes"
+  },
+  "image": "https://arbeitstyp.de/apps/goal-seek/assets/guide-goal-seek-fr.png",
+  "mainEntityOfPage": "https://arbeitstyp.de/apps/goal-seek/valeur-cible-google-sheets/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Google Sheets a-t-il la fonction Valeur cible ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non, elle n’est pas incluse. Dans Excel, elle se trouve sous Données → Analyse de scénarios ; dans Google Sheets, il vous faut un module complémentaire, ou vous isolez la variable à la main."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Est-ce gratuit ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Le module de Google est gratuit, et Goal Seek – Fast & Private aussi, sans limite quotidienne."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-il modifier plusieurs cellules à la fois ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chaque formule a une seule cellule à modifier. Avec des plages, vous résolvez de nombreuses formules en une seule recherche. Pour optimiser plusieurs variables sous contraintes, il vous faut un solveur, qui est un autre type d’outil."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mes données sont-elles en sécurité ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Regardez les autorisations au moment de l’installation. Le module de Google demande l’accès à toutes vos feuilles de calcul. Goal Seek – Fast & Private utilise l’autorisation limitée spreadsheets.currentonly, qui ne vaut que pour le fichier dans lequel vous l’ouvrez, et n’envoie rien à des serveurs externes. En savoir plus : règles de confidentialité (en anglais)."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+  <h1>Valeur cible dans Google Sheets</h1>
+  <p class="meta">Décembre 2026 · 7 minutes de lecture · <a href="../index.html" lang="en">Goal Seek – Fast &amp; Private</a><br><a href="../how-to-goal-seek-in-google-sheets/" lang="en" hreflang="en">English</a> · <a href="../zielwertsuche-google-sheets/" lang="de" hreflang="de">Deutsch</a> · <a href="../buscar-objetivo-google-sheets/" lang="es" hreflang="es">Español</a> · <a href="../atingir-meta-google-sheets/" lang="pt-BR" hreflang="pt-BR">Português</a> · <a href="../ricerca-obiettivo-google-sheets/" lang="it" hreflang="it">Italiano</a> · <a href="../goal-seek-google-spreadsheet-ja/" lang="ja" hreflang="ja">日本語</a></p>
+
+
+  <p><strong>La valeur cible calcule à l’envers&nbsp;:</strong> vous connaissez le
+  résultat qu’une formule doit donner et vous cherchez la valeur d’entrée qui y mène. À
+  quel prix le bénéfice est-il exactement nul&nbsp;? Quel rendement faut-il à votre plan
+  d’épargne pour atteindre 40&nbsp;000&nbsp;€&nbsp;? Quelle note vous faut-il au dernier
+  examen&nbsp;?</p>
+
+  <div class="panel">
+    <strong>En bref&nbsp;:</strong> Google Sheets <em>ne propose pas</em> cette fonction.
+    Dans Excel, elle se trouve sous <em>Données → Analyse de scénarios → Valeur
+    cible</em>. Dans Google Sheets, vous avez trois possibilités&nbsp;:
+    <ol>
+      <li><a href="#isoler">Isoler la variable</a>&nbsp;: suffisant pour les formules simples</li>
+      <li><a href="#google">Le module «&nbsp;Goal Seek&nbsp;» de Google</a>&nbsp;: gratuit, mais souvent lent d’après les avis et avec un accès à toutes vos feuilles de calcul</li>
+      <li><a href="#fast-private">Goal Seek – Fast &amp; Private</a>&nbsp;: en français, rapide, utilisable aussi pour de nombreuses lignes à la fois, avec un accès limité à la feuille de calcul ouverte</li>
+    </ol>
+  </div>
+
+  <h2 id="exemple">L’exemple&nbsp;: le prix au seuil de rentabilité</h2>
+  <p>Vous vendez un produit et vous voulez savoir à partir de quel prix vous ne perdez
+  plus d’argent&nbsp;:</p>
+  <table class="model">
+    <tr><th></th><th>A</th><th>B</th></tr>
+    <tr><td><strong>1</strong></td><td>Unités vendues</td><td>400</td></tr>
+    <tr><td><strong>2</strong></td><td>Prix unitaire</td><td>49,00&nbsp;€</td></tr>
+    <tr><td><strong>3</strong></td><td>Coût variable unitaire</td><td>31,00&nbsp;€</td></tr>
+    <tr><td><strong>4</strong></td><td>Coûts fixes</td><td>9&nbsp;000,00&nbsp;€</td></tr>
+    <tr><td><strong>5</strong></td><td>Bénéfice</td><td>=B1*(B2-B3)-B4</td></tr>
+  </table>
+  <p>Avec un prix de 49,00&nbsp;€, le bénéfice est de
+  <strong>−1&nbsp;800,00&nbsp;€</strong>. L’objectif&nbsp;: <strong>amener B5 à 0
+  en modifiant B2.</strong> La réponse est 53,50&nbsp;€, et c’est cette valeur que Google
+  Sheets doit trouver.</p>
+
+  <h2 id="isoler">Méthode 1&nbsp;: isoler la variable</h2>
+  <p>Si vous pouvez isoler la valeur d’entrée dans la formule, vous n’avez besoin d’aucun
+  outil. Le prix au seuil de rentabilité, c’est de l’algèbre simple&nbsp;:</p>
+  <p><code>=B3+B4/B1</code> donne 31 + 9&nbsp;000 / 400 = <strong>53,50</strong></p>
+  <p>Cela ne marche plus quand l’enchaînement de formules se complique&nbsp;: intérêts
+  composés, taxes et remises successives, conditions avec SI, recherches dans des tableaux
+  ou valeurs réparties sur plusieurs feuilles. Vous essayez alors des valeurs à la main, ou
+  vous laissez un module complémentaire s’en charger.</p>
+
+  <h2 id="google">Méthode 2&nbsp;: le module «&nbsp;Goal Seek&nbsp;» de Google</h2>
+  <p>Il est gratuit, publié par Google, et s’installe depuis Google Workspace Marketplace.
+  Sur un exemple comme celui-ci, il arrive au résultat. Bon à savoir&nbsp;: il demande l’accès à
+  <em>toutes</em> vos feuilles de calcul et obtient en moyenne 2,8 étoiles sur 5 (décembre
+  2026). Des avis signalent des recherches longues et d’autres qui s’arrêtent sans solution, par
+  exemple avec SOMME.SI.ENS. S’il fonctionne bien chez vous, gardez-le.</p>
+
+  <h2 id="fast-private">Méthode 3&nbsp;: Goal Seek – Fast &amp; Private</h2>
+  <p>C’est notre module complémentaire pour la même tâche&nbsp;:</p>
+  <ul>
+    <li><strong>En français&nbsp;:</strong> les textes suivent la langue de votre compte
+      Google, et les nombres sont lus dans le format de votre feuille de calcul, avec une
+      virgule ou un point décimal.</li>
+    <li><strong>Rapide&nbsp;:</strong> quelques recalculs suffisent presque toujours, et sur
+      une feuille simple la recherche prend quelques secondes.</li>
+    <li><strong>Privé&nbsp;:</strong> il n’a accès qu’à la feuille de calcul dans laquelle
+      vous l’ouvrez, pas à vos autres fichiers, et n’envoie aucune donnée à des serveurs
+      externes.</li>
+    <li><strong>Clair&nbsp;:</strong> s’il n’y a pas de solution, il le dit, affiche la
+      valeur la plus proche qu’il a trouvée et laisse la cellule comme elle était.</li>
+  </ul>
+  <figure class="shot"><img src="../assets/guide-goal-seek-fr.png" width="1280" height="640" loading="lazy" alt="Google Sheets avec le calcul du seuil de rentabilité et le panneau de Goal Seek, qui affiche le nouveau prix 53,50"><figcaption>Le résultat de l’exemple&nbsp;: avec un prix de 53,50&nbsp;€, le bénéfice est de 0.</figcaption></figure>
+  <p>Voici comment résoudre l’exemple&nbsp;:</p>
+  <ol>
+    <li><a data-track="gs-install-fr-steps" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek_%E2%80%93_fast_private/640557799458">Installez Goal Seek – Fast &amp; Private</a> depuis Google Workspace
+      Marketplace. C’est gratuit et cela prend moins d’une minute.</li>
+    <li>Dans votre feuille de calcul, choisissez <em>Extensions → Goal Seek – Fast &amp;
+      Private → Ouvrir Goal Seek</em>. La première fois, Google demande deux
+      autorisations&nbsp;: cochez <em>toutes</em> les cases, puis cliquez sur
+      <em>Continuer</em>. Un panneau s’ouvre ensuite à droite.</li>
+    <li><em>Cellule à définir&nbsp;:</em> B5. <em>Valeur à atteindre&nbsp;:</em> 0.
+      <em>Cellule à modifier&nbsp;:</em> B2. Inutile de taper les cellules&nbsp;: cliquez sur
+      l’icône de grille à côté du champ, puis sur la cellule. Pour la cellule à modifier, le
+      panneau propose aussi les cellules d’entrée de votre formule.</li>
+    <li>Cliquez sur <em>Lancer la recherche</em>. Le résultat affiche la nouvelle valeur et
+      l’ancienne.</li>
+    <li>Choisissez <em>Conserver</em>, ou récupérez la valeur d’origine avec
+      <em>Restaurer</em>. Le contenu d’origine est enregistré avant le premier changement,
+      une recherche annulée ne modifie donc pas votre feuille.</li>
+  </ol>
+
+  <div class="cta">
+    <strong>Essayez&nbsp;:</strong> <a data-track="gs-install-fr-cta" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek_%E2%80%93_fast_private/640557799458">installez Goal Seek – Fast &amp; Private
+    depuis Google Workspace Marketplace</a>. Gratuit, sans limite quotidienne et en français.
+  </div>
+
+  <h2 id="epargne">Deuxième exemple&nbsp;: quel rendement faut-il à votre plan d’épargne&nbsp;?</h2>
+  <p>Dans certaines formules, il est impossible d’isoler la valeur cherchée. Supposons que
+  vous épargniez 250&nbsp;€ par mois pendant 10 ans et que vous vouliez atteindre
+  40&nbsp;000&nbsp;€&nbsp;:</p>
+  <table class="model">
+    <tr><th></th><th>A</th><th>B</th></tr>
+    <tr><td><strong>1</strong></td><td>Versement mensuel</td><td>250,00&nbsp;€</td></tr>
+    <tr><td><strong>2</strong></td><td>Nombre de mois</td><td>120</td></tr>
+    <tr><td><strong>3</strong></td><td>Rendement mensuel</td><td>0,30&nbsp;%</td></tr>
+    <tr><td><strong>4</strong></td><td>Capital final</td><td>=B1*((1+B3)^B2-1)/B3</td></tr>
+  </table>
+  <p>L’objectif&nbsp;: <strong>amener B4 à 40&nbsp;000 en modifiant B3.</strong> Le résultat est
+  d’environ <strong>0,46&nbsp;% par mois</strong>, soit 5,7&nbsp;% par an. L’algèbre ne donne pas
+  ce nombre, mais une recherche le trouve en quelques étapes.</p>
+
+  <h2 id="lignes">De nombreuses lignes à la fois</h2>
+  <p>Il vous faut le prix au seuil de rentabilité pour 50 produits&nbsp;? Saisissez des plages
+  de même taille au lieu de cellules isolées, par exemple <code>F2:F51</code> et
+  <code>C2:C51</code>. Chaque ligne obtient sa propre solution, jusqu’à 500 lignes en une seule
+  recherche. Cela fonctionne aussi quand les lignes dépendent les unes des autres, par exemple
+  à travers un total.</p>
+
+  <h2 id="table">Table de données&nbsp;: le résultat pour de nombreuses valeurs</h2>
+  <p>Dans le menu <em>Analyse de scénarios</em>, Excel propose aussi la table de données, qui calcule le résultat pour
+  toute une série de valeurs d’entrée. Le module le fait dans l’onglet <em>Table de
+  données</em>&nbsp;: vous choisissez une ou deux cellules d’entrée avec un début, une fin et un
+  pas, et la table s’affiche dans une nouvelle feuille. Avec deux entrées, elle est colorée de la
+  valeur la plus basse à la plus haute&nbsp;; avec une seule, elle est accompagnée d’un graphique en
+  courbes.</p>
+
+  <h2 id="problemes">Quand la recherche ne fonctionne pas</h2>
+  <ul>
+    <li><strong>«&nbsp;Aucune solution trouvée&nbsp;»&nbsp;:</strong> la formule n’atteint
+      l’objectif avec aucune des valeurs testées. Souvent, c’est impossible&nbsp;: un carré n’est
+      jamais négatif. Parfois, une autre valeur de départ ou des limites inférieure et supérieure
+      sous <em>Options avancées</em> aident.</li>
+    <li><strong>La formule fait des sauts&nbsp;:</strong> arrondis, paliers ou recherches dans des
+      tableaux. Aucune valeur ne donne alors exactement l’objectif. Le module le détecte et insère
+      la valeur atteignable la plus proche.</li>
+    <li><strong>La cellule de la formule affiche une erreur</strong> (#DIV/0!, #N/A) pour
+      certaines valeurs&nbsp;: la recherche évite ces zones. Si l’erreur apparaît toujours,
+      corrigez d’abord la formule.</li>
+    <li><strong>Rien ne change&nbsp;:</strong> vérifiez que la formule dépend vraiment de la
+      cellule à modifier. Souvent, un nombre saisi à la main remplace une référence quelque part en
+      chemin.</li>
+    <li><strong>Il manque une autorisation&nbsp;:</strong> rouvrez Goal Seek depuis le menu
+      Extensions et cochez toutes les cases quand Google vous le demande.</li>
+  </ul>
+
+
+  <h2 id="faq">Questions fréquentes</h2>
+  <h3>Google Sheets a-t-il la fonction Valeur cible&nbsp;?</h3>
+  <p>Non, elle n’est pas incluse. Dans Excel, elle se trouve sous <em>Données → Analyse de scénarios</em>&nbsp;; dans Google Sheets, il vous faut un module complémentaire, ou vous isolez la variable à la main.</p>
+  <h3>Est-ce gratuit&nbsp;?</h3>
+  <p>Oui. Le module de Google est gratuit, et Goal Seek – Fast &amp; Private aussi, sans limite quotidienne.</p>
+  <h3>Peut-il modifier plusieurs cellules à la fois&nbsp;?</h3>
+  <p>Chaque formule a une seule cellule à modifier. Avec des plages, vous résolvez de nombreuses formules en une seule recherche. Pour optimiser plusieurs variables sous contraintes, il vous faut un solveur, qui est un autre type d’outil.</p>
+  <h3>Mes données sont-elles en sécurité&nbsp;?</h3>
+  <p>Regardez les autorisations au moment de l’installation. Le module de Google demande l’accès à toutes vos feuilles de calcul. Goal Seek – Fast &amp; Private utilise l’autorisation limitée <code>spreadsheets.currentonly</code>, qui ne vaut que pour le fichier dans lequel vous l’ouvrez, et n’envoie rien à des serveurs externes. En savoir plus&nbsp;: <a href="../privacy.html" lang="en">règles de confidentialité (en anglais)</a>.</p>
+
+  <p class="meta back"><a href="../index.html" lang="en">← Goal Seek – Fast &amp; Private pour Google Sheets (en anglais)</a></p>
+</main>
+<footer>
+  Écrit par Fabian Hönes · <a href="https://arbeitstyp.de/impressum.html" lang="de">Mentions légales (Impressum)</a> ·
+  <a href="https://arbeitstyp.de/datenschutz.html" lang="de">Confidentialité du site (en allemand)</a> · <a href="../support/" lang="en">Assistance (en anglais)</a> ·
+  Google Sheets™, Google Workspace Marketplace™ et Excel sont des marques de leurs propriétaires respectifs.
+  Ce site n’est ni affilié à Google ou Microsoft, ni soutenu par eux.
+</footer>
+<script>
+'use strict';
+(function () {
+  // counts clicks on the Marketplace link (GoatCounter, no cookies)
+  var links = document.querySelectorAll('a[data-track]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function () {
+      try {
+        var u = new URL('https://arbeitstyp.goatcounter.com/count');
+        u.searchParams.set('p', '/' + this.getAttribute('data-track'));
+        u.searchParams.set('t', this.getAttribute('data-track'));
+        u.searchParams.set('rnd', String(Date.now()));
+        new Image().src = u.toString();
+      } catch (e) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>

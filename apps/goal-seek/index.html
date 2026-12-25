@@ -3,37 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Goal Seek for Google Sheets — Fast &amp; Private</title>
-<meta name="description" content="A fast, honest Goal Seek sidebar for Google Sheets: solves in seconds, restores your cell on cancel or failure, and touches only the spreadsheet you run it in.">
+<title>Goal Seek for Google Sheets: Free Add-on, Fast &amp; Private</title>
+<meta name="description" content="Free Goal Seek for Google Sheets, like in Excel: find the input that makes a formula hit your target, for one cell or many rows. With what-if data tables.">
+<link rel="canonical" href="https://arbeitstyp.de/apps/goal-seek/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Goal Seek for Google Sheets: Free Add-on, Fast &amp; Private">
+<meta property="og:description" content="Find the input that makes a formula hit your target, for one cell or many rows. With what-if data tables. Free, no daily limit.">
+<meta property="og:url" content="https://arbeitstyp.de/apps/goal-seek/">
+<meta property="og:image" content="https://arbeitstyp.de/apps/goal-seek/assets/guide-goal-seek-en.png">
 <style>
   :root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#188038; }
   @media (prefers-color-scheme: dark) {
     :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#5bb974; }
   }
   * { box-sizing: border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'Hiragino Sans','Noto Sans JP',sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
   main { max-width:720px; margin:0 auto; padding:48px 20px 64px; }
-  h1 { font-size:1.8rem; margin:0 0 4px; }
+  h1 { font-size:1.8rem; line-height:1.3; margin:0 0 4px; }
   .tagline { color:var(--muted); font-size:1.05rem; margin:0 0 28px; }
-  h2 { font-size:1.15rem; margin:30px 0 8px; }
-  ul { padding-left:20px; margin:8px 0; }
+  h2 { font-size:1.25rem; margin:36px 0 8px; }
+  h3 { font-size:1.05rem; margin:24px 0 6px; }
+  ul, ol { padding-left:20px; margin:8px 0; }
   li { margin:6px 0; }
   a { color:var(--accent); text-decoration:none; }
   a:hover { text-decoration:underline; }
+  code { overflow-wrap:anywhere; }
   .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:18px 0; }
   .btn { display:inline-block; background:var(--accent); color:var(--bg); font-weight:600; padding:10px 18px; border-radius:8px; margin:2px 0; }
   .btn:hover { text-decoration:none; opacity:0.9; }
   .btn-note { color:var(--muted); font-size:0.85rem; margin:6px 0 0; }
+  .shot { margin:18px 0 22px; }
+  .shot img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; }
+  .shot figcaption { color:var(--muted); font-size:0.88rem; margin-top:8px; line-height:1.5; }
   .links { margin-top:34px; }
   .links a { margin-right:18px; }
   footer { max-width:720px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Goal Seek – Fast & Private",
+  "description": "Goal Seek and what-if data tables for Google Sheets: finds the input value that makes a formula reach a target, for one cell or up to 500 rows.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Google Sheets (web)",
+  "url": "https://arbeitstyp.de/apps/goal-seek/",
+  "image": "https://arbeitstyp.de/apps/goal-seek/assets/guide-goal-seek-en.png",
+  "installUrl": "https://workspace.google.com/marketplace/app/goal_seek_%E2%80%93_fast_private/640557799458",
+  "inLanguage": ["en", "de", "es", "pt", "it", "fr", "ja"],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
 </head>
 <body>
 <main>
   <h1>Goal Seek for Google Sheets</h1>
-  <p class="tagline">Fast &amp; private what-if analysis: pick a formula cell, a target
-  value and a cell to change — get the answer in seconds.</p>
+  <p class="tagline">You know the result you want. Goal Seek – Fast &amp; Private
+  finds the input that gets you there, just like Goal Seek in Excel, for one cell
+  or for many rows at once.</p>
 
   <p>
     <a class="btn" data-track="gs-install-app-hero" target="_blank" rel="noopener"
@@ -42,101 +73,141 @@
   </p>
   <p class="btn-note">Free, no daily limit, no sign-up beyond your Google account.</p>
 
+  <figure class="shot"><img src="assets/guide-goal-seek-en.png" width="1280" height="640" alt="A break-even calculation in Google Sheets with the Goal Seek sidebar: the new price is 53.50, and the profit is 0.00"><figcaption>At which price is the profit exactly 0? The add-on puts the answer into the sheet, and one click undoes it.</figcaption></figure>
+
   <div class="panel">
-    <strong>Privacy first:</strong> the add-on requests access to
-    <em>only the spreadsheet you run it in</em> (the non-sensitive
-    <code>spreadsheets.currentonly</code> scope). No external servers, no
-    tracking, no data ever leaves Google Sheets.
-    Details in the <a href="privacy.html">privacy policy</a>.
+    <strong>Privacy:</strong> the add-on gets access to
+    <em>only the spreadsheet you use it in</em> (Google's scope
+    <code>spreadsheets.currentonly</code>), not to your other files. There are no
+    external servers, and the add-on contains no trackers. Details are in the
+    <a href="privacy.html">privacy policy</a>.
   </div>
 
-  <h2>Why this one</h2>
+  <h2>What you can do with it</h2>
+
+  <h3>Goal Seek</h3>
+  <p>Pick the cell with the formula, enter the target value and choose the input
+  cell that may change: the break-even price, the quantity for a certain profit,
+  the interest rate behind a loan payment, the grade you still need. The add-on
+  suggests the input cells your formula depends on.</p>
+
+  <h3>Many rows at once</h3>
+  <p>Enter ranges instead of single cells, for example D2:D50 and B2:B50, and
+  every row gets its own solution. Up to 500 rows in one run, even when the rows
+  affect each other, for example through a total.</p>
+  <figure class="shot"><img src="assets/guide-rows-en.png" width="1280" height="640" loading="lazy" alt="A product list in Google Sheets where Goal Seek has found the price that gives each product the same margin"><figcaption>One run, one price per product: every row reaches the same margin.</figcaption></figure>
+
+  <h3>What-if data tables</h3>
+  <p>Choose one or two input cells with a start, an end and a step. The add-on
+  calculates your result for every combination and puts the table into a new
+  sheet: a sensitivity analysis without copying any formulas.</p>
+  <figure class="shot"><img src="assets/guide-data-table-en.png" width="1280" height="640" loading="lazy" alt="Google Sheets with a colored data table: profit for nine prices and five quantities, next to the Goal Seek sidebar"><figcaption>Profit for every combination of price and quantity. The frame marks the values you have at the moment.</figcaption></figure>
+
+  <h2>What it does differently</h2>
   <ul>
-    <li><strong>Fast.</strong> A secant-guided bracketing solver typically needs
-      only a handful of recalculations — most seeks finish in a few seconds
-      instead of half a minute.</li>
-    <li><strong>Honest results.</strong> If no solution exists, it says so and
-      shows what it tested and the closest value it found — no cryptic
-      convergence errors. Staircase formulas (SUMIFS, FLOOR, lookup buckets) are
-      detected and reported with the best achievable value.</li>
-    <li><strong>Undo-safe by design.</strong> The original content of your
-      variable cell (value <em>or formula</em>, dates and formats included) is
-      backed up before the first write and restored on cancel, on failure and
-      even after an interrupted run — the sidebar offers the restore when you
-      come back.</li>
+    <li><strong>It is fast.</strong> Most runs finish in a few seconds, because
+      only a handful of recalculations are needed.</li>
+    <li><strong>It says what it found.</strong> If there is no solution, you read
+      that in plain words, together with the closest value it found. Formulas
+      with steps (SUMIFS, FLOOR, tiered lookups) are detected and get
+      the closest reachable value.</li>
+    <li><strong>Everything can be undone.</strong> The original content of every
+      cell it changes, value <em>or formula</em>, is saved before the first
+      change. Cancel and Undo bring it back, even right after you have kept a
+      solution. If a run is interrupted, the sidebar offers to restore the
+      original content next time.</li>
     <li><strong>Little typing.</strong> Fill a field by clicking the cell in the
-      sheet (grid button next to the field). The add-on suggests the input cells
-      your formula depends on, with their labels, so picking the cell to change
-      is one click.</li>
-    <li><strong>Made for real spreadsheets.</strong> Prefills from your
-      selection, remembers your last inputs per file, understands your locale's
-      number format ("1.234,5" and "1,234.5"), live progress with an iteration
-      log and a working cancel button. Screen-reader friendly.</li>
-    <li><strong>Seven languages.</strong> English, German, Spanish, Portuguese,
-      Italian, French and Japanese.</li>
-    <li><strong>Advanced controls</strong> when you need them: tolerance,
-      search bounds, starting value and evaluation limit.</li>
+      sheet, or take one of the suggested input cells. Your last inputs are
+      remembered for each spreadsheet.</li>
+    <li><strong>Numbers the way your sheet shows them.</strong> Percentages,
+      dates, times and amounts, in your number format ("1.234,5" as well as
+      "1,234.5"). The target can also come from another cell, and the solution
+      can be rounded to whole numbers or cents.</li>
+    <li><strong>Advanced options</strong> when you need them: bounds, start
+      value, tolerance and the number of evaluations.</li>
+    <li><strong>Seven languages:</strong> English, German, Spanish, Portuguese,
+      Italian, French and Japanese. It works with the keyboard alone, and fields
+      and messages are labeled for screen readers.</li>
   </ul>
 
   <h2>How to use it</h2>
-  <ul>
+  <ol>
     <li><a data-track="gs-install-app-howto" target="_blank" rel="noopener"
       href="https://workspace.google.com/marketplace/app/goal_seek_%E2%80%93_fast_private/640557799458">Install
-      from the Google Workspace Marketplace</a>, then open
-      <em>Extensions → Goal Seek → Open Goal Seek</em>.</li>
-    <li>Choose the <strong>target cell</strong> (must contain a formula), the
-      <strong>target value</strong>, and the <strong>variable cell</strong> the
-      formula depends on. Instead of typing, click the grid button next to a
-      field and then the cell in the sheet, or take one of the suggested input
-      cells.</li>
-    <li>Press <em>Seek goal</em>. Keep the solution or restore the original
-      value with one click.</li>
-  </ul>
+      the add-on</a> and open your spreadsheet in a browser on a computer.</li>
+    <li>Open <em>Extensions → Goal Seek – Fast &amp; Private → Open Goal
+      Seek</em>. The first time, Google asks for two permissions: tick
+      <em>all</em> boxes, then click <em>Continue</em>.</li>
+    <li><em>Set cell:</em> the cell with the formula. <em>To value:</em> your
+      target. <em>By changing cell:</em> the input that may change. Instead of
+      typing, click the grid button next to a field and then the cell in the
+      sheet.</li>
+    <li>Click <em>Seek goal</em>, then <em>Keep solution</em> or
+      <em>Undo</em>.</li>
+  </ol>
+  <p>No formula at hand? If the sidebar opens without a formula cell, it offers
+  <em>Insert an example</em>: a new sheet with a small sample calculation.</p>
+  <p>For a data table, switch to the <em>Data table</em> tab, or choose
+  <em>Create data table (what-if)</em> in the same menu. If something does not
+  work, look at the <a href="support/">support page</a>.</p>
 
   <h2>Price</h2>
-  <p>
-    Goal Seek is free to use, with no daily limit.
-  </p>
+  <p>The add-on is free, with no daily limit.</p>
 
-  <h2>Notes &amp; limitations</h2>
+  <h2>Good to know</h2>
   <ul>
-    <li>Each iteration recalculates your sheet, so very heavy spreadsheets make
-      each step slower — the progress bar keeps you informed either way.</li>
-    <li>Avoid inserting or deleting rows/columns while a run is active: cells
-      are tracked by position, so structural edits during a run can shift which
-      cell is written to.</li>
-    <li>The variable cell should contain a plain value. If it contains a
-      formula, the add-on asks for confirmation first and restores the formula
-      if you don't keep the result.</li>
-    <li>Don't point the variable cell at a cell that is filled by an
-      <code>ARRAYFORMULA</code> spilling from elsewhere: writing into a spill
-      range blocks the array. (Restoring afterwards un-blocks it; the same
-      applies to every Goal Seek tool for Sheets.)</li>
+    <li>Every step recalculates your sheet, so very heavy spreadsheets take
+      longer. The sidebar shows the progress, and you can cancel at any time.</li>
+    <li>If the formula cell or a cell to change is edited or moved while a run is
+      active, for example because somebody inserts a row, the run stops and your
+      original content is put back. What somebody else typed into a cell
+      stays.</li>
+    <li>If the cell to change contains a formula, the add-on asks first. If it is
+      filled by an <code>ARRAYFORMULA</code> in another cell, choose the cell
+      that the array gets its values from instead: a number in the middle of an
+      array blocks it until you click <em>Undo</em>.</li>
+    <li>A data table is a snapshot. Create it again after you have changed your
+      model.</li>
+    <li>Google Sheets add-ons do not run in the mobile apps.</li>
   </ul>
 
-  <h2>Learn more</h2>
-  <p>
-    New to the technique? Read our guide:
-    <a href="how-to-goal-seek-in-google-sheets/">How to do Goal Seek in Google
-    Sheets</a> — three ways compared, with worked break-even and savings
-    examples and a troubleshooting section. In German:
-    <a href="zielwertsuche-google-sheets/" lang="de" hreflang="de">Zielwertsuche in
-    Google Sheets</a>.
-  </p>
+  <h2>Guides with worked examples</h2>
+  <ul>
+    <li><a href="how-to-goal-seek-in-google-sheets/">How to do Goal Seek in Google
+      Sheets</a></li>
+    <li><a href="what-if-analysis-google-sheets/">What-if analysis in Google
+      Sheets: data tables and sensitivity analysis</a></li>
+    <li lang="de"><a href="zielwertsuche-google-sheets/" hreflang="de">Zielwertsuche
+      in Google Sheets</a></li>
+    <li lang="de"><a href="was-waere-wenn-analyse-google-sheets/" hreflang="de">Was-wäre-wenn-Analyse
+      in Google Sheets</a></li>
+    <li lang="es"><a href="buscar-objetivo-google-sheets/" hreflang="es">Buscar
+      objetivo en Google Sheets</a></li>
+    <li lang="pt-BR"><a href="atingir-meta-google-sheets/" hreflang="pt-BR">Atingir
+      meta no Google Sheets</a></li>
+    <li lang="it"><a href="ricerca-obiettivo-google-sheets/" hreflang="it">Ricerca
+      obiettivo in Google Sheets</a></li>
+    <li lang="fr"><a href="valeur-cible-google-sheets/" hreflang="fr">Valeur cible
+      dans Google Sheets</a></li>
+    <li lang="ja"><a href="goal-seek-google-spreadsheet-ja/" hreflang="ja">Google
+      スプレッドシートでゴールシークを使う方法</a></li>
+  </ul>
 
   <p class="links">
     <a data-track="gs-install-app-links" target="_blank" rel="noopener"
        href="https://workspace.google.com/marketplace/app/goal_seek_%E2%80%93_fast_private/640557799458">Install</a>
-    <a href="how-to-goal-seek-in-google-sheets/">Tutorial</a>
-    <a href="privacy.html">Privacy policy</a>
     <a href="support/">Support</a>
+    <a href="privacy.html">Privacy policy</a>
+    <a href="terms.html">Terms</a>
     <a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a>
   </p>
 </main>
 <footer>
   Operated by Fabian Hönes · <a href="https://arbeitstyp.de/impressum.html">Impressum</a> ·
+  <a href="https://arbeitstyp.de/datenschutz.html">Website privacy (Datenschutz)</a> ·
   Google Sheets™ and Google Workspace Marketplace™ are trademarks of Google LLC.
-  This add-on is not affiliated with or endorsed by Google.
+  Excel is a trademark of Microsoft. This add-on is not affiliated with or
+  endorsed by Google or Microsoft.
 </footer>
 <script>
 'use strict';

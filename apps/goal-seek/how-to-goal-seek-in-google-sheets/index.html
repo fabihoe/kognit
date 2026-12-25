@@ -4,11 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to Do Goal Seek in Google Sheets (3 Ways, With Examples)</title>
-<meta name="description" content="Google Sheets has no built-in Goal Seek menu — but you can still backsolve any formula. Three ways compared: by hand, Google's official add-on, and a fast private alternative, with worked break-even and savings examples.">
+<meta name="description" content="Google Sheets has no built-in Goal Seek. Three ways to get it, with examples: solve by hand, Google's add-on, or a fast and private one, also for many rows.">
 <link rel="canonical" href="https://arbeitstyp.de/apps/goal-seek/how-to-goal-seek-in-google-sheets/">
 <link rel="alternate" hreflang="en" href="https://arbeitstyp.de/apps/goal-seek/how-to-goal-seek-in-google-sheets/">
 <link rel="alternate" hreflang="de" href="https://arbeitstyp.de/apps/goal-seek/zielwertsuche-google-sheets/">
+<link rel="alternate" hreflang="es" href="https://arbeitstyp.de/apps/goal-seek/buscar-objetivo-google-sheets/">
+<link rel="alternate" hreflang="pt-BR" href="https://arbeitstyp.de/apps/goal-seek/atingir-meta-google-sheets/">
+<link rel="alternate" hreflang="it" href="https://arbeitstyp.de/apps/goal-seek/ricerca-obiettivo-google-sheets/">
+<link rel="alternate" hreflang="fr" href="https://arbeitstyp.de/apps/goal-seek/valeur-cible-google-sheets/">
+<link rel="alternate" hreflang="ja" href="https://arbeitstyp.de/apps/goal-seek/goal-seek-google-spreadsheet-ja/">
 <link rel="alternate" hreflang="x-default" href="https://arbeitstyp.de/apps/goal-seek/how-to-goal-seek-in-google-sheets/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Do Goal Seek in Google Sheets (3 Ways, With Examples)">
+<meta property="og:description" content="Google Sheets has no built-in Goal Seek. Three ways to get it, with examples: solve by hand, Google's add-on, or a fast and private one, also for many rows.">
+<meta property="og:url" content="https://arbeitstyp.de/apps/goal-seek/how-to-goal-seek-in-google-sheets/">
+<meta property="og:image" content="https://arbeitstyp.de/apps/goal-seek/assets/guide-goal-seek-en.png">
 <style>
   :root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#188038; }
   @media (prefers-color-scheme: dark) {
@@ -32,6 +42,9 @@
   th { background:var(--panel); }
   td:last-child, th:last-child { text-align:right; }
   .cta { background:var(--panel); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:8px; padding:16px 18px; margin:26px 0; }
+  .shot { margin:18px 0 22px; }
+  .shot img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; }
+  .shot figcaption { color:var(--muted); font-size:0.88rem; margin-top:8px; line-height:1.5; }
   .video { margin:16px 0 22px; }
   .video-poster { display:block; position:relative; width:100%; padding:0; border:1px solid var(--border); border-radius:10px; overflow:hidden; background:#000; cursor:pointer; aspect-ratio:16/9; }
   .video-poster img { display:block; width:100%; height:100%; object-fit:cover; }
@@ -49,10 +62,11 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "How to Do Goal Seek in Google Sheets (3 Ways, With Examples)",
-  "description": "Google Sheets has no built-in Goal Seek menu — three practical ways to backsolve any formula, with worked examples and troubleshooting.",
+  "description": "Google Sheets has no built-in Goal Seek. Three practical ways to solve a formula backwards, with worked examples and troubleshooting.",
   "datePublished": "2026-08-12",
-  "dateModified": "2026-10-23",
+  "dateModified": "2026-12-25",
   "author": { "@type": "Person", "name": "Fabian Hönes" },
+  "image": "https://arbeitstyp.de/apps/goal-seek/assets/guide-goal-seek-en.png",
   "mainEntityOfPage": "https://arbeitstyp.de/apps/goal-seek/how-to-goal-seek-in-google-sheets/"
 }
 </script>
@@ -60,26 +74,47 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  "inLanguage": "en",
   "mainEntity": [
     {
       "@type": "Question",
       "name": "Does Google Sheets have a built-in Goal Seek?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. Unlike Excel (Data → What-If Analysis → Goal Seek), Google Sheets has no Goal Seek in its menus. You need an add-on from the Google Workspace Marketplace, or you solve manually." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Excel ships Goal Seek under Data → What-If Analysis; Google Sheets requires an add-on (or manual solving)."
+      }
     },
     {
       "@type": "Question",
       "name": "Is Goal Seek in Google Sheets free?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Google's official Goal Seek add-on is free, and the Goal Seek – Fast & Private add-on is free too, with no daily limit." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Google's add-on is free, and Goal Seek – Fast & Private is free too, with no daily limit."
+      }
     },
     {
       "@type": "Question",
       "name": "Why does Goal Seek fail on SUMIFS or FLOOR formulas?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Formulas like SUMIFS, FLOOR or lookup buckets change in steps, so no input hits the target exactly. A solver can only find the closest achievable value — a good one detects the step and tells you, instead of reporting a generic convergence error." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Formulas like SUMIFS, FLOOR or tiered lookups change in steps, so often no input hits the target exactly. Then only the closest reachable value can be found. A good add-on detects the step and tells you, instead of reporting a general error."
+      }
     },
     {
       "@type": "Question",
       "name": "Can Goal Seek change more than one cell at once?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No — Goal Seek varies exactly one input cell. If you need several inputs optimized at once, you need a solver/optimizer add-on with an objective function and constraints instead." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In Excel and in Google's add-on, Goal Seek changes one cell per run. Goal Seek – Fast & Private can also solve up to 500 rows in one run, each with its own input cell. If several inputs together should lead to one result, you need a solver with constraints instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data safe with a Goal Seek add-on?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check the permissions at install time. Google's own add-on asks for access to all your spreadsheets. Goal Seek – Fast & Private deliberately uses the narrow spreadsheets.currentonly permission, which covers only the file you use it in, and sends nothing to external servers. Details are in the privacy policy."
+      }
     }
   ]
 }
@@ -101,12 +136,11 @@
 <body>
 <main>
   <h1>How to Do Goal Seek in Google Sheets</h1>
-  <p class="meta">Updated October 2026 · 8 min read ·
-    <a href="../index.html">Goal Seek – Fast &amp; Private</a> ·
-    <a href="../zielwertsuche-google-sheets/" lang="de" hreflang="de">Auf Deutsch lesen</a></p>
+  <p class="meta">Updated December 2026 · 8 min read ·
+    <a href="../index.html">Goal Seek – Fast &amp; Private</a><br><a href="../zielwertsuche-google-sheets/" lang="de" hreflang="de">Deutsch</a> · <a href="../buscar-objetivo-google-sheets/" lang="es" hreflang="es">Español</a> · <a href="../atingir-meta-google-sheets/" lang="pt-BR" hreflang="pt-BR">Português</a> · <a href="../ricerca-obiettivo-google-sheets/" lang="it" hreflang="it">Italiano</a> · <a href="../valeur-cible-google-sheets/" lang="fr" hreflang="fr">Français</a> · <a href="../goal-seek-google-spreadsheet-ja/" lang="ja" hreflang="ja">日本語</a></p>
 
   <p><strong>Goal Seek answers the backwards question:</strong> you know the
-  result you want a formula to produce — what input gets you there? What price
+  result you want a formula to produce, so which input gets you there? What price
   makes profit exactly zero? What monthly return turns your savings plan into
   40,000&nbsp;€? What score do you need on the final exam?</p>
 
@@ -115,9 +149,9 @@
     Goal Seek (Excel does, under <em>Data → What-If Analysis</em>). In Sheets
     you have three options:
     <ol>
-      <li><a href="#manual">Solve it manually</a> — fine for simple formulas</li>
-      <li><a href="#google-addon">Google's official Goal Seek add-on</a> — free, but slow and aging</li>
-      <li><a href="#fast-private">Goal Seek – Fast &amp; Private</a> — a modern alternative that only touches the sheet you run it in (<a href="#video">with video</a>)</li>
+      <li><a href="#manual">Solve it by hand</a>: fine for simple formulas</li>
+      <li><a href="#google-addon">Google's official Goal Seek add-on</a>: free, but often slow according to its reviews, and it wants access to all your spreadsheets</li>
+      <li><a href="#fast-private">Goal Seek – Fast &amp; Private</a>: free as well, fast, also for many rows, and with access only to the spreadsheet you use it in (<a href="#video">with video</a>)</li>
     </ol>
   </div>
 
@@ -130,18 +164,18 @@
     <tr><td><strong>2</strong></td><td>Price</td><td>49.00</td></tr>
     <tr><td><strong>3</strong></td><td>Variable cost / unit</td><td>31.00</td></tr>
     <tr><td><strong>4</strong></td><td>Fixed costs</td><td>9,000</td></tr>
-    <tr><td><strong>5</strong></td><td>Profit</td><td>=B1*(B2−B3)−B4</td></tr>
+    <tr><td><strong>5</strong></td><td>Profit</td><td>=B1*(B2-B3)-B4</td></tr>
   </table>
   <p>At a price of 49.00 the profit formula shows <strong>−1,800</strong>. The
   goal: set <strong>B5 to 0</strong> by changing <strong>B2</strong>. (The
-  answer is 53.50 — let's get Sheets to find it.)</p>
+  answer is 53.50. Let's get Sheets to find it.)</p>
 
-  <h2 id="manual">Way 1: Solve it manually</h2>
+  <h2 id="manual">Way 1: Solve it by hand</h2>
   <p>For formulas you can rearrange, you don't need any tool. Break-even price
   is simple algebra:</p>
   <p><code>=B3 + B4/B1</code> → 31 + 9000/400 = <strong>53.50</strong></p>
   <p>The manual route breaks down when the formula chain is too tangled to
-  invert — nested taxes and discounts, compound interest, IF-logic, anything
+  invert: nested taxes and discounts, compound interest, IF logic, anything
   built from several sheets. Then you either try values by hand (tedious) or
   let a solver iterate for you.</p>
 
@@ -153,26 +187,29 @@
       value and the cell to change.</li>
     <li>Click <em>Solve</em>.</li>
   </ol>
-  <p>It's free and made by Google — for a formula like our break-even example
-  it will get there. Be aware of its trade-offs, though: it was last updated in
-  2023, it requests access to <em>all</em> your spreadsheets, and its reviews
-  regularly report runs of 20+ seconds and convergence errors on stepped
-  formulas such as SUMIFS. If it works for you, keep it — if it feels slow or
-  fails on your model, the next option was built exactly for those cases.</p>
+  <p>It's free and made by Google, and for a formula like our break-even
+  example it will get there. A few things to know: it requests access to
+  <em>all</em> your spreadsheets, its average rating is 2.8 out of 5 stars
+  (December 2026), and reviews mention long runs and searches that stop without
+  a solution, for example with SUMIFS. If it works for you, keep it. If it is too
+  slow or fails on your model, the third way was built for exactly that.</p>
 
   <h2 id="fast-private">Way 3: Goal Seek – Fast &amp; Private</h2>
-  <p><a href="../index.html">Goal Seek – Fast &amp; Private</a> is our take on
-  the same idea, designed around the three complaints above:</p>
+  <p><a href="../index.html">Goal Seek – Fast &amp; Private</a> is our add-on for
+  the same task:</p>
   <ul>
-    <li><strong>Fast:</strong> a bracketing solver that typically needs only a
-      handful of recalculations — most seeks finish in a few seconds.</li>
-    <li><strong>Private:</strong> it can only access the spreadsheet you run it
-      in (<code>spreadsheets.currentonly</code> scope) — not your Drive, not
-      your other files. No external servers.</li>
-    <li><strong>Honest:</strong> if there is no solution it says so, shows what
-      it tested and the closest value it found. Stepped formulas (SUMIFS,
-      FLOOR, lookup buckets) are detected and reported with the best
-      achievable value instead of a cryptic error.</li>
+    <li><strong>Fast:</strong> it usually needs only a handful of
+      recalculations, so most runs finish in a few seconds. Heavy spreadsheets
+      that take long to recalculate need more time. You see the progress and can
+      cancel at any time.</li>
+    <li><strong>Private:</strong> it can only access the spreadsheet you use it
+      in (<code>spreadsheets.currentonly</code>), not your Drive and not your
+      other files. There are no external servers.</li>
+    <li><strong>Honest:</strong> if there is no solution, it says so and shows
+      the closest value it found. Formulas with steps (SUMIFS, FLOOR, tiered
+      lookups) are detected and get the closest reachable value.</li>
+    <li><strong>For lists, too:</strong> it solves up to 500 rows in one run
+      (<a href="#rows">see below</a>).</li>
   </ul>
   <figure class="video" id="video">
     <button type="button" class="video-poster" data-yt="NO7wtrwqGOY" data-track="gs-video-play-en"
@@ -193,25 +230,27 @@
       href="https://workspace.google.com/marketplace/app/goal_seek_%E2%80%93_fast_private/640557799458">Install
       Goal Seek – Fast &amp; Private</a> from the Google Workspace Marketplace
       (free, takes under a minute).</li>
-    <li>Open <em>Extensions → Goal Seek → Open Goal Seek</em>.</li>
-    <li><em>Set cell:</em> B5 — <em>To value:</em> 0 — <em>By changing
+    <li>Open <em>Extensions → Goal Seek – Fast &amp; Private → Open Goal
+      Seek</em>. The first time, Google asks for two permissions: tick
+      <em>all</em> boxes, then click <em>Continue</em>.</li>
+    <li><em>Set cell:</em> B5, <em>To value:</em> 0, <em>By changing
       cell:</em> B2. You don't have to type the cells: click the grid button
       next to a field and then the cell in the sheet. For the changing cell the
       sidebar also suggests the inputs of your formula (here B1 to B4, with
       their labels).</li>
-    <li>Press <em>Seek goal</em>. You'll see live progress and an iteration
-      log; the result card shows the new value next to the old one, with
-      deviation and time under <em>Details</em>.</li>
-    <li>Keep the solution — or restore the original value with one click. The
-      original cell content is backed up before the first write, so a failed or
-      cancelled run never damages your sheet.</li>
+    <li>Click <em>Seek goal</em>. The result card shows the new value next to
+      the old one, with deviation and time under <em>Details</em>.</li>
+    <li>Click <em>Keep solution</em>, or <em>Undo</em> to get the original value
+      back. The original content is saved before the first change, so a failed or
+      canceled run does not change your sheet.</li>
   </ol>
+  <figure class="shot"><img src="../assets/guide-goal-seek-en.png" width="1280" height="640" loading="lazy" alt="The break-even example in Google Sheets with the Goal Seek sidebar: the new price is 53.50, and the profit is 0.00"><figcaption>The result of the example: at a price of 53.50 the profit is exactly 0.</figcaption></figure>
 
   <div class="cta">
     <strong>Try it:</strong> <a data-track="gs-install-tutorial-cta" target="_blank" rel="noopener"
     href="https://workspace.google.com/marketplace/app/goal_seek_%E2%80%93_fast_private/640557799458">install
-    Goal Seek – Fast &amp; Private from the Google Workspace Marketplace</a> —
-    free with no daily limit, in seven languages.
+    Goal Seek – Fast &amp; Private from the Google Workspace Marketplace</a>.
+    Free, no daily limit, in seven languages.
     <a href="../index.html">Learn more about the add-on.</a>
   </div>
 
@@ -223,30 +262,60 @@
     <tr><td><strong>1</strong></td><td>Monthly deposit</td><td>250</td></tr>
     <tr><td><strong>2</strong></td><td>Months</td><td>120</td></tr>
     <tr><td><strong>3</strong></td><td>Monthly return</td><td>0.30%</td></tr>
-    <tr><td><strong>4</strong></td><td>Final value</td><td>=B1*((1+B3)^B2−1)/B3</td></tr>
+    <tr><td><strong>4</strong></td><td>Final value</td><td>=B1*((1+B3)^B2-1)/B3</td></tr>
   </table>
   <p>Goal Seek: set <strong>B4 to 40,000</strong> by changing
-  <strong>B3</strong>. The solver lands at roughly <strong>0.46% per month</strong>
-  (about 5.7% per year) — a number you can't cleanly isolate with algebra,
-  found in a few seconds of iteration.</p>
+  <strong>B3</strong>. The answer is about <strong>0.46% per month</strong>, or
+  5.7% per year. Algebra does not give you this number, but a search finds it in
+  a few steps.</p>
+
+  <h2 id="rows">Goal Seek for many rows at once</h2>
+  <p>In Excel you would have to run Goal Seek once for every row of a list. With
+  Goal Seek – Fast &amp; Private you enter ranges of the same size instead of
+  single cells. Suppose column B holds the cost of nine products, column C the
+  price and column D the margin, <code>=(C4-B4)/C4</code>. Which price gives each
+  product a margin of 40%?</p>
+  <ul>
+    <li><em>Set cell:</em> D4:D12</li>
+    <li><em>To value:</em> 40%, or a range of the same size with a separate goal
+      for every row</li>
+    <li><em>By changing cell:</em> C4:C12</li>
+  </ul>
+  <figure class="shot"><img src="../assets/guide-rows-en.png" width="1280" height="640" loading="lazy" alt="A price list with nine products in Google Sheets: Goal Seek has set every price so that each margin is 40.0%"><figcaption>One run instead of nine: every product has its own price for a margin of 40%.</figcaption></figure>
+  <p>Up to 500 rows are possible in one run, even when the rows affect each
+  other, for example through a total or a running balance.</p>
+
+  <h2 id="data-tables">The other direction: data tables</h2>
+  <p>Goal Seek starts with the result and finds the input. A <em>data table</em>
+  shows the result for a whole series of inputs, for example the profit at nine
+  prices and five quantities. The same add-on creates them. Our guide shows how,
+  and which formulas do it without an add-on:
+  <a href="../what-if-analysis-google-sheets/">What-if analysis in Google
+  Sheets</a>.</p>
 
   <h2 id="troubleshooting">Troubleshooting: when Goal Seek "doesn't work"</h2>
   <ul>
-    <li><strong>“No solution found”</strong> — across everything the solver
-      tested, your formula never crossed the target value. Often the goal is
-      simply unreachable (a squared term can't go negative), or the search
-      needs a hint: set a different start value or bounds.</li>
-    <li><strong>The formula moves in steps</strong> — SUMIFS over brackets,
-      FLOOR/CEILING, tiered lookup tables. No input hits the target exactly;
-      a good solver offers the closest achievable value and says why.</li>
-    <li><strong>The target cell shows an error</strong> (#DIV/0!, #N/A) for
-      some inputs — the solver has to navigate around those regions; if the
-      error appears for <em>every</em> input, fix the formula first.</li>
-    <li><strong>Nothing changes</strong> — check that the target formula really
-      depends on the cell you're varying (trace the chain; a hard-coded number
-      somewhere in between is the usual culprit).</li>
-    <li><strong>The target cell contains a value, not a formula</strong> — Goal
-      Seek needs a formula to recalculate. Point it at the formula cell.</li>
+    <li><strong>“No solution found”:</strong> your formula did not reach the
+      target for any tested value. Often the goal cannot be reached at all (a
+      square is never negative, a share never exceeds 100%). Sometimes a
+      different start value or bounds under <em>Advanced options</em> help.</li>
+    <li><strong>The formula moves in steps:</strong> rounding, tiers or lookup
+      tables with SUMIFS, FLOOR or VLOOKUP. Then no input hits the target
+      exactly. Goal Seek – Fast &amp; Private tells you so and gives you the
+      closest reachable value.</li>
+    <li><strong>The set cell shows an error</strong> (#DIV/0!, #N/A) for some
+      inputs: the search avoids such regions. If the error appears for
+      <em>every</em> input, fix the formula first.</li>
+    <li><strong>Nothing changes:</strong> check that the formula really depends
+      on the cell you want to change. Usually there is a typed-in number
+      somewhere in between instead of a cell reference.</li>
+    <li><strong>The set cell contains a value, not a formula:</strong> Goal Seek
+      needs a formula that recalculates. Choose the cell with the formula.</li>
+    <li><strong>The sidebar does not open:</strong> open Goal Seek again from the
+      Extensions menu and tick <em>all</em> boxes when Google asks for
+      permissions. If you are signed in to several Google accounts, open the
+      spreadsheet in a window with only this account. More on the
+      <a href="../support/#open">support page</a>.</li>
   </ul>
 
   <h2 id="faq">FAQ</h2>
@@ -254,18 +323,24 @@
   <p>No. Excel ships Goal Seek under <em>Data → What-If Analysis</em>; Google
   Sheets requires an add-on (or manual solving).</p>
   <h3>Is Goal Seek in Google Sheets free?</h3>
-  <p>Yes — Google's add-on is free, and Goal Seek – Fast &amp; Private is free
+  <p>Yes. Google's add-on is free, and Goal Seek – Fast &amp; Private is free
   too, with no daily limit.</p>
-  <h3>Can Goal Seek change several cells at once?</h3>
-  <p>No. Goal Seek varies exactly one input. For multiple inputs plus
-  constraints you want an optimizer (e.g. a linear-programming solver), which
-  is a different class of tool.</p>
+  <h3>Why does Goal Seek fail on SUMIFS or FLOOR formulas?</h3>
+  <p>Formulas like SUMIFS, FLOOR or tiered lookups change in steps, so often no
+  input hits the target exactly. Then only the closest reachable value can be
+  found. A good add-on detects the step and tells you, instead of reporting a
+  general error.</p>
+  <h3>Can Goal Seek change more than one cell at once?</h3>
+  <p>In Excel and in Google's add-on, Goal Seek changes one cell per run. Goal
+  Seek – Fast &amp; Private can also solve <a href="#rows">up to 500 rows in one
+  run</a>, each with its own input cell. If several inputs together should lead
+  to one result, you need a solver with constraints instead.</p>
   <h3>Is my data safe with a Goal Seek add-on?</h3>
   <p>Check the permissions at install time. Google's own add-on asks for access
-  to all your spreadsheets; Goal Seek – Fast &amp; Private deliberately uses
-  the restricted <code>spreadsheets.currentonly</code> permission, which covers
-  only the file you run it in, and sends nothing to external servers — see the
-  <a href="../privacy.html">privacy policy</a>.</p>
+  to all your spreadsheets. Goal Seek – Fast &amp; Private deliberately uses
+  the narrow <code>spreadsheets.currentonly</code> permission, which covers
+  only the file you use it in, and sends nothing to external servers. Details are
+  in the <a href="../privacy.html">privacy policy</a>.</p>
 
   <p class="meta" style="margin-top:36px">
     <a href="../index.html">← Goal Seek – Fast &amp; Private for Google Sheets</a>
@@ -273,7 +348,7 @@
 </main>
 <footer>
   Written by Fabian Hönes · <a href="https://arbeitstyp.de/impressum.html">Impressum</a> ·
-  <a href="../support/">Support</a> ·
+  <a href="https://arbeitstyp.de/datenschutz.html">Website privacy (Datenschutz)</a> · <a href="../support/">Support</a> ·
   Google Sheets™, Google Workspace Marketplace™ and Excel are trademarks of
   their respective owners. This site is not affiliated with or endorsed by
   Google or Microsoft.
