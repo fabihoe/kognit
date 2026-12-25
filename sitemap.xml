@@ -102,4 +102,26 @@
     <loc>https://arbeitstyp.de/apps/group-audit/security/</loc>
     <lastmod>2026-08-27</lastmod>
   </url>
+  <url>
+    <loc>https://arbeitstyp.de/apps/group-export/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://arbeitstyp.de/apps/group-export/export-jira-group-members/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://arbeitstyp.de/apps/group-export/support/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://arbeitstyp.de/apps/group-export/privacy/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://arbeitstyp.de/apps/group-export/security/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
 </urlset>

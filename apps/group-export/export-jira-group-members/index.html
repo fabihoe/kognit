@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Export Jira Group Members to Excel or CSV (Cloud)</title>
+<meta name="description" content="Three ways to export Jira Cloud groups and their members to Excel or CSV: Atlassian Administration, a short REST API script, or a free app. With steps.">
+<link rel="canonical" href="https://arbeitstyp.de/apps/group-export/export-jira-group-members/">
+<link rel="icon" type="image/png" href="../img/logo.png">
+<meta property="og:title" content="How to Export Jira Group Members to Excel or CSV (Cloud)">
+<meta property="og:description" content="Three ways to export Jira Cloud groups and their members to Excel or CSV: Atlassian Administration, a short REST API script, or a free app. With steps.">
+<meta property="og:url" content="https://arbeitstyp.de/apps/group-export/export-jira-group-members/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://arbeitstyp.de/apps/group-export/img/groups.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to export Jira group members to Excel or CSV",
+  "description": "Three ways to export Jira Cloud groups and their members to Excel or CSV, with steps and a script.",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "author": {
+    "@type": "Organization",
+    "name": "Arbeitstyp",
+    "url": "https://arbeitstyp.de/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Arbeitstyp",
+    "url": "https://arbeitstyp.de/"
+  },
+  "mainEntityOfPage": "https://arbeitstyp.de/apps/group-export/export-jira-group-members/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I export all Jira groups with their members at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. In Atlassian Administration, export all users with “Group membership” and “Pivot to column”: the CSV has one row for each user and group. A script with the REST API or an app gives you the same list by group, including the groups that are empty."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a Jira administrator export users without being an organization admin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not in Atlassian Administration: that export is for organization admins, unit admins, site admins and user access admins. A Jira administrator with the global permission “Browse users and groups” can use the REST API or an app inside Jira."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are email addresses missing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Jira’s REST API only returns an email address when the profile settings of the user allow it. The export of Atlassian Administration has a column with the email address. An app needs a permission of its own for it, which the administrator approves when installing the app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find empty groups in Jira?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An export of users cannot show them, because an empty group has no user. Read the list of groups instead: with the REST API (group/bulk, then group/member for each group), or in an app that lists groups with their number of members."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are deactivated users included?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In Atlassian Administration you choose between all users and only active users. In the REST API, group/member leaves deactivated accounts out unless you add includeInactiveUsers=true."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  :root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#1868db; --btn-text:#ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#669df1; --btn-text:#101214; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
+  main { max-width:760px; margin:0 auto; padding:48px 20px 64px; }
+  h1 { font-size:1.85rem; line-height:1.25; margin:0 0 8px; }
+  .tagline { color:var(--muted); font-size:1.08rem; margin:0 0 20px; }
+  .head { display:flex; gap:16px; align-items:center; margin-bottom:12px; }
+  .head img { flex:none; border-radius:12px; }
+  .head h1 { margin:0 0 2px; } .head .tagline { margin:0; }
+  .meta { color:var(--muted); font-size:.9rem; margin:0 0 26px; }
+  h2 { font-size:1.22rem; margin:38px 0 8px; }
+  h3 { font-size:1.02rem; margin:24px 0 6px; }
+  ul, ol { padding-left:22px; margin:8px 0; }
+  li { margin:5px 0; }
+  p { margin:10px 0; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  main p a, main li a, footer a { text-decoration:underline; text-underline-offset:2px; }
+  main p a.btn { text-decoration:none; }
+  .btn { display:inline-block; background:var(--accent); color:var(--btn-text); padding:12px 22px; border-radius:6px; font-weight:600; }
+  .btn:hover { opacity:.92; }
+  .btn-note { color:var(--muted); font-size:.9rem; margin:8px 0 0; }
+  .badge { display:inline-block; background:var(--panel); border:1px solid var(--border); border-radius:100px; padding:2px 12px; font-size:.8rem; color:var(--muted); margin:0 4px 6px 0; }
+  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:20px 0; }
+  .panel p:first-child { margin-top:0; } .panel p:last-child { margin-bottom:0; }
+  figure { margin:26px 0; }
+  figure img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:8px; }
+  figcaption { color:var(--muted); font-size:.88rem; margin-top:8px; }
+  .tablewrap { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--border); }
+  th { color:var(--muted); font-weight:600; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.86em; background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; overflow-wrap:anywhere; }
+  pre { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:.82rem; line-height:1.5; }
+  pre code { background:none; border:0; padding:0; font-size:1em; overflow-wrap:normal; }
+  footer { max-width:760px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:.85rem; border-top:1px solid var(--border); }
+</style>
+</head>
+<body>
+<main>
+<h1>How to export Jira group members to Excel or CSV</h1>
+  <p class="meta">Jira Cloud · Updated 25 December 2026 · Written by the developer of <a href="../">Group Export for Jira</a>. Two of the three ways need no app.</p>
+
+  <p>
+    You want a list of who is in which Jira group, for an access review, a cleanup or your auditor. In Jira itself there is no button for it.
+    These are the three ways that work in Jira Cloud:
+  </p>
+  <div class="tablewrap">
+  <table>
+    <tr><th>Way</th><th>Who can do it</th><th>What you get</th></tr>
+    <tr><td><a href="#atlassian-administration">Atlassian Administration</a></td><td>Organization admins, unit admins, site admins, user access admins</td><td>A CSV of users with their groups, by email. Also has email addresses and when somebody was last seen</td></tr>
+    <tr><td><a href="#script">REST API and a script</a></td><td>Everybody with an API token and the permission “Browse users and groups”</td><td>Whatever you program. Good for exports that run every month</td></tr>
+    <tr><td><a href="#app">An app in Jira</a></td><td>Jira administrators</td><td>Excel or CSV by group, also with the empty groups</td></tr>
+  </table>
+  </div>
+
+  <h2 id="atlassian-administration">1. Export users with their groups in Atlassian Administration</h2>
+  <ol>
+    <li>Open <a href="https://admin.atlassian.com" rel="noopener">admin.atlassian.com</a> and choose your organization.</li>
+    <li>Go to <em>Directory → Users</em>. In some organizations, <em>Users</em> is still inside the site that you select first.</li>
+    <li>At the top, open the menu with the three dots and choose <em>Export users</em>.</li>
+    <li>Choose the site or unit. One export covers one of them.</li>
+    <li>Choose <em>All users</em>, or <em>Only users in selected groups</em> if you need just a few groups.</li>
+    <li>Choose whether deactivated and suspended users are in the file.</li>
+    <li>Tick <em>Group membership</em>. Tick <em>Pivot to column</em> as well: you get one row for each user and group, with the ID of the group.
+      Without it, all groups of a user are in one cell, separated by commas.</li>
+    <li>Click <em>Export</em>, and wait for the email with the download link.</li>
+  </ol>
+  <p>
+    The steps are also in <a href="https://support.atlassian.com/organization-administration/docs/export-users-from-a-site/" rel="noopener">Atlassian’s documentation</a>.
+    Good to know:
+  </p>
+  <ul>
+    <li>Being a Jira administrator is not enough. You need one of the four admin roles in the table above.</li>
+    <li>It is a list of users. A group without members has no row, so you cannot find empty groups with it.</li>
+    <li>It has something that the other two ways do not have: when somebody was last seen in each app.</li>
+  </ul>
+
+  <h2 id="script">2. Export all groups and members with the REST API</h2>
+  <p>
+    Two requests are enough: <code>group/bulk</code> lists the groups, and <code>group/member</code> lists who is in one of them, 50 at a time.
+    This script needs Python 3 and nothing else. Create an API token in your
+    <a href="https://id.atlassian.com/manage-profile/security/api-tokens" rel="noopener">Atlassian account</a>, fill in the first lines, and run it.
+    It writes <code>jira-group-members.csv</code> with one row for each member of each group.
+  </p>
+<pre tabindex="0" role="region" aria-label="Python script"><code>import base64, csv, json, time, urllib.error, urllib.parse, urllib.request
+
+SITE = "https://your-site.atlassian.net"
+EMAIL, API_TOKEN = "you@example.com", "your-api-token"
+
+LOGIN = "Basic " + base64.b64encode(f"{EMAIL}:{API_TOKEN}".encode()).decode()
+
+def get(path, **query):
+    url = f"{SITE}/rest/api/3/{path}?{urllib.parse.urlencode(query)}"
+    request = urllib.request.Request(url, headers={"Authorization": LOGIN})
+    while True:
+        try:
+            with urllib.request.urlopen(request) as answer:
+                return json.load(answer)
+        except urllib.error.HTTPError as error:
+            if error.code != 429:
+                raise
+            time.sleep(int(error.headers.get("Retry-After") or 5))
+
+def pages(path, **query):
+    start = 0
+    while True:
+        page = get(path, startAt=start, maxResults=50, **query)
+        yield from page["values"]
+        start += page["maxResults"]
+        if page.get("isLast", True):
+            return
+
+with open("jira-group-members.csv", "w", newline="", encoding="utf-8-sig") as file:
+    out = csv.writer(file)
+    out.writerow(["Group", "Name", "Status", "Account type", "Account ID"])
+    for group in pages("group/bulk"):
+        name, is_empty = group["name"], True
+        for user in pages("group/member", groupId=group["groupId"],
+                          includeInactiveUsers="true"):
+            is_empty = False
+            status = "Active" if user["active"] else "Deactivated"
+            out.writerow([name, user["displayName"], status,
+                          user["accountType"], user["accountId"]])
+        if is_empty:
+            out.writerow([name, "(empty group)"])</code></pre>
+  <p>What such scripts often get wrong:</p>
+  <ul>
+    <li>Without <code>includeInactiveUsers=true</code>, deactivated accounts are missing. For an access review, those are the ones you want to see.</li>
+    <li>Use the ID of a group, not its name. Names can change.</li>
+    <li>Jira answers with status 429 when there are too many requests. Wait as long as it says, then go on.</li>
+    <li>People who are in no group do not turn up. <code>GET /rest/api/3/users/search</code> lists every account.</li>
+    <li>An API token works like a password. Don’t save it in a script that others can read.</li>
+  </ul>
+  <p>
+    The account needs the global permission <em>Browse users and groups</em>. Atlassian describes both requests in its
+    <a href="https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-groups/" rel="noopener">REST API documentation</a>.
+  </p>
+
+  <h2 id="app">3. Export groups with an app in Jira</h2>
+  <p>
+    Our app <a href="../">Group Export for Jira</a> is free and does what the script does, without a token and with a page to look at first. It is coming to the Atlassian Marketplace soon. After the installation:
+  </p>
+  <ol>
+    <li>In Jira, open <em>Settings (⚙) → Marketplace apps</em> and choose <em>Group Export</em> on the left. The app lists all groups with their members.</li>
+    <li>Click <em>Export all groups</em>. Or tick some groups first.</li>
+    <li>Choose Excel or CSV and click <em>Download</em>.</li>
+  </ol>
+  <figure>
+    <img src="../img/groups.png" width="1840" height="900" loading="lazy" alt="Group Export in Jira: all groups with the number of members, active and deactivated users, and the button “Export all groups”.">
+  </figure>
+  <p>
+    The Excel file has a sheet for members, one for groups and one for people. The app also finds empty groups and groups with the same members.
+    It only reads, and it stores nothing. There are other apps for this on the Marketplace, some of which can change users and groups as well.
+  </p>
+
+  <h2 id="excel">When Excel shows everything in one column</h2>
+  <p>
+    Then your Excel expects semicolons, and the CSV file has commas. This is usual in German, French and many other languages.
+    In Excel, open an empty workbook, choose <em>Data → From Text/CSV</em>, select the file, and set the delimiter to comma and the file origin to UTF-8.
+    Names with accents are right then, too.
+  </p>
+
+  <h2 id="review">From the list to an access review</h2>
+  <ol>
+    <li>Add three columns: keep in group, reviewed by, comment.</li>
+    <li>Send each group owner the rows of their groups. Start with groups for administrators and with those that have external people in them.</li>
+    <li>Look at deactivated users first. They cannot log in, but they are still members when somebody activates the account again.</li>
+    <li>Make the changes, export again, and keep both files with their dates.</li>
+  </ol>
+  <p>
+    A list of members says who is in a group, not what the group can do. For that you need to know
+    <a href="/apps/group-audit/where-is-a-group-used-in-jira-cloud/">where the group is used in Jira</a>: permission schemes, roles, filters,
+    workflows and more. Check that as well before you delete a group, even an empty one.
+  </p>
+
+  <h2 id="questions">Questions</h2>
+  <h3>Can I export all Jira groups with their members at once?</h3>
+  <p>Yes. In Atlassian Administration, export all users with “Group membership” and “Pivot to column”: the CSV has one row for each user and group. A script with the REST API or an app gives you the same list by group, including the groups that are empty.</p>
+  <h3>Can a Jira administrator export users without being an organization admin?</h3>
+  <p>Not in Atlassian Administration: that export is for organization admins, unit admins, site admins and user access admins. A Jira administrator with the global permission “Browse users and groups” can use the REST API or an app inside Jira.</p>
+  <h3>Why are email addresses missing?</h3>
+  <p>Jira’s REST API only returns an email address when the profile settings of the user allow it. The export of Atlassian Administration has a column with the email address. An app needs a permission of its own for it, which the administrator approves when installing the app.</p>
+  <h3>How do I find empty groups in Jira?</h3>
+  <p>An export of users cannot show them, because an empty group has no user. Read the list of groups instead: with the REST API (group/bulk, then group/member for each group), or in an app that lists groups with their number of members.</p>
+  <h3>Are deactivated users included?</h3>
+  <p>In Atlassian Administration you choose between all users and only active users. In the REST API, group/member leaves deactivated accounts out unless you add includeInactiveUsers=true.</p>
+
+  <p>Something is wrong or has changed? Write to <a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a>, and we correct it.</p>
+</main>
+<footer>
+  <a href="../">Group Export for Jira</a> · <a href="../support/">Support</a> · <a href="../security/">Security</a> · <a href="../privacy/">Privacy policy</a> · <a href="https://arbeitstyp.de/impressum.html">Impressum</a> · <a href="https://arbeitstyp.de/datenschutz.html">Website privacy (Datenschutz)</a><br>
+  Operated by Arbeitstyp. Jira is a trademark of Atlassian Pty Ltd. This app is not affiliated with or endorsed by Atlassian.
+</footer>
+<script>
+'use strict';
+(function () {
+  var GC = 'https://arbeitstyp.goatcounter.com/count';
+  if (location.hostname !== 'arbeitstyp.de' && location.hostname !== 'www.arbeitstyp.de') return;
+  var links = document.querySelectorAll('a[data-track]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function () {
+      try {
+        var u = new URL(GC);
+        u.searchParams.set('p', '/' + this.getAttribute('data-track'));
+        u.searchParams.set('t', this.getAttribute('data-track'));
+        u.searchParams.set('rnd', String(Date.now()));
+        new Image().src = u.toString();
+      } catch (e) {}
+    });
+  }
+})();
+</script>
+<script src="/apps/group-audit/pageview.js" defer></script>
+</body>
+</html>

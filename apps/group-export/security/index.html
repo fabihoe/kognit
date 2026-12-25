@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security of Group Export for Jira</title>
+<meta name="description" content="How Group Export for Jira is built: read-only Forge app, no storage, no egress, no own servers, administrators only. Permissions explained one by one.">
+<link rel="canonical" href="https://arbeitstyp.de/apps/group-export/security/">
+<link rel="icon" type="image/png" href="../img/logo.png">
+<meta property="og:title" content="Security of Group Export for Jira">
+<meta property="og:description" content="How Group Export for Jira is built: read-only Forge app, no storage, no egress, no own servers, administrators only. Permissions explained one by one.">
+<meta property="og:url" content="https://arbeitstyp.de/apps/group-export/security/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://arbeitstyp.de/apps/group-export/img/groups.png">
+<style>
+  :root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#1868db; --btn-text:#ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#669df1; --btn-text:#101214; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
+  main { max-width:760px; margin:0 auto; padding:48px 20px 64px; }
+  h1 { font-size:1.85rem; line-height:1.25; margin:0 0 8px; }
+  .tagline { color:var(--muted); font-size:1.08rem; margin:0 0 20px; }
+  .head { display:flex; gap:16px; align-items:center; margin-bottom:12px; }
+  .head img { flex:none; border-radius:12px; }
+  .head h1 { margin:0 0 2px; } .head .tagline { margin:0; }
+  .meta { color:var(--muted); font-size:.9rem; margin:0 0 26px; }
+  h2 { font-size:1.22rem; margin:38px 0 8px; }
+  h3 { font-size:1.02rem; margin:24px 0 6px; }
+  ul, ol { padding-left:22px; margin:8px 0; }
+  li { margin:5px 0; }
+  p { margin:10px 0; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  main p a, main li a, footer a { text-decoration:underline; text-underline-offset:2px; }
+  main p a.btn { text-decoration:none; }
+  .btn { display:inline-block; background:var(--accent); color:var(--btn-text); padding:12px 22px; border-radius:6px; font-weight:600; }
+  .btn:hover { opacity:.92; }
+  .btn-note { color:var(--muted); font-size:.9rem; margin:8px 0 0; }
+  .badge { display:inline-block; background:var(--panel); border:1px solid var(--border); border-radius:100px; padding:2px 12px; font-size:.8rem; color:var(--muted); margin:0 4px 6px 0; }
+  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:20px 0; }
+  .panel p:first-child { margin-top:0; } .panel p:last-child { margin-bottom:0; }
+  figure { margin:26px 0; }
+  figure img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:8px; }
+  figcaption { color:var(--muted); font-size:.88rem; margin-top:8px; }
+  .tablewrap { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--border); }
+  th { color:var(--muted); font-weight:600; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.86em; background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; overflow-wrap:anywhere; }
+  pre { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:.82rem; line-height:1.5; }
+  pre code { background:none; border:0; padding:0; font-size:1em; overflow-wrap:normal; }
+  footer { max-width:760px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:.85rem; border-top:1px solid var(--border); }
+</style>
+</head>
+<body>
+<main>
+<h1>Security of Group Export for Jira</h1>
+  <p class="meta">App version 1.0 · 25 December 2026</p>
+
+  <div class="panel">
+    <p><strong>Report a security problem:</strong> <a href="mailto:kontakt@arbeitstyp.de?subject=SECURITY%20Group%20Export">kontakt@arbeitstyp.de</a>
+    with “SECURITY” in the subject. We read those first and reply within two business days.</p>
+  </div>
+
+  <h2>1. How the app is built</h2>
+  <ul>
+    <li><strong>Runs on Atlassian.</strong> It is a Forge app. There is no server of ours, no web trigger, and no permission to connect to anything outside Atlassian.</li>
+    <li><strong>Read-only.</strong> It only has permissions to read. It cannot change, create or delete anything, and it does not have the broad permission “Administer Jira”.</li>
+    <li><strong>For administrators only.</strong> The app is a page in the administration of Jira. Every request of the page runs with the rights of the administrator who has it open.</li>
+    <li><strong>Stores nothing.</strong> No database, no Forge storage, no browser storage. What was read is gone when the page is closed.</li>
+    <li><strong>The file is made in the browser.</strong> It is not uploaded anywhere. Names that look like a formula are written as text, so they cannot run anything in Excel.</li>
+    <li><strong>No secrets.</strong> The app asks for no password and no token, and holds no key.</li>
+  </ul>
+
+  <h2>2. The function for email addresses</h2>
+  <p>
+    The page of an app only gets the email addresses that people have made visible, and this one does not use them. If an administrator ticks
+    <em>Email addresses</em> for an export, the only function of the app reads all of them on Atlassian’s platform. Because it does that as the app, it
+    checks each time that the person asking is a Jira administrator. Everybody else gets no answer. It keeps nothing. If it fails, it logs the kind of error and the status code, never a name, an account ID
+    or an address. Leave the option off and the function is never called.
+  </p>
+
+  <h2>3. Permissions, one by one</h2>
+  <div class="tablewrap">
+  <table>
+    <tr><th>Permission</th><th>What for</th></tr>
+    <tr><td><code>read:group:jira</code></td><td>The list of groups and who is in them</td></tr>
+    <tr><td><code>read:user:jira</code></td><td>Names, type and status of the accounts, also of those in no group</td></tr>
+    <tr><td><code>read:application-role:jira</code></td><td>Jira requires it for the list of accounts. The app does not use such data</td></tr>
+    <tr><td><code>read:avatar:jira</code></td><td>Jira requires it for the members of a group. The app shows initials, no pictures</td></tr>
+    <tr><td><code>read:email-address:jira</code></td><td>Email addresses in the file, only if you tick that option</td></tr>
+    <tr><td><code>read:permission:jira</code></td><td>The check that a Jira administrator is asking for email addresses</td></tr>
+  </table>
+  </div>
+
+  <h2>4. If something goes wrong</h2>
+  <ol>
+    <li>We look at every report on the next business day at the latest, and find out who is affected.</li>
+    <li>We fix the problem and test the fix. If necessary, we take the app off the Marketplace until then.</li>
+    <li>We tell Atlassian within 24 hours of learning about an incident, and affected customers within 72 hours.</li>
+    <li>Afterwards we write down the cause and what we have changed.</li>
+  </ol>
+
+  <h2>5. How we work</h2>
+  <ul>
+    <li>Every version goes through automatic tests, also of what happens when Jira refuses, is slow or sends something unexpected.</li>
+    <li>The few libraries it uses have fixed versions and are checked for known vulnerabilities before each release.</li>
+    <li>All data in tests and pictures is invented.</li>
+  </ul>
+  <p>What the app does with personal data is in the <a href="../privacy/">privacy policy</a>.</p>
+</main>
+<footer>
+  <a href="../">Group Export for Jira</a> · <a href="../export-jira-group-members/">Guide</a> · <a href="../support/">Support</a> · <a href="../privacy/">Privacy policy</a> · <a href="https://arbeitstyp.de/impressum.html">Impressum</a> · <a href="https://arbeitstyp.de/datenschutz.html">Website privacy (Datenschutz)</a><br>
+  Operated by Arbeitstyp. Jira is a trademark of Atlassian Pty Ltd. This app is not affiliated with or endorsed by Atlassian.
+</footer>
+<script src="/apps/group-audit/pageview.js" defer></script>
+</body>
+</html>
