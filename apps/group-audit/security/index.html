@@ -31,7 +31,7 @@
 <body>
 <main>
   <h1>Security &amp; Incident Response — Group Audit for Jira</h1>
-  <p class="meta">Version 1.3 (25 December 2026) · Effective with app version 3.1 (November 2026) · Applies to the Marketplace app “Group Audit for Jira (Find Where a Group Is Used)”</p>
+  <p class="meta">Version 1.4 (26 December 2026) · Effective with app version 4.0 · Applies to the Marketplace app “Group Audit for Jira (Find Where a Group Is Used)”</p>
 
   <div class="panel">
     <strong>Report a security issue:</strong>
@@ -44,11 +44,14 @@
   <ul>
     <li><strong>Runs on Atlassian.</strong> The app is a Forge app and runs entirely
       on Atlassian’s infrastructure. There is no remote backend, no web trigger and
-      no egress permission. The app sends no data to us or to any server outside
-      Atlassian.</li>
+      no egress permission. The app’s page in Jira sends no data to us or to any server outside
+      Atlassian. Answers given in Rovo, or to an external AI client that your organization has allowed,
+      go there (see section 2).</li>
     <li><strong>Read-only by design.</strong> The app requests granular read scopes
       only (no “Administer Jira” permission) and cannot change or delete anything.
-      Version 3.1 added no scope.</li>
+      Version 4.0 added six read scopes, for workflows, default values of custom
+      fields, boards, service queues and request types. The
+      <a href="../docs/#permissions">documentation</a> says what each one is used for.</li>
     <li><strong>No storage.</strong> The app keeps no data: no Forge storage, no
       external database, not even browser storage. Scan results live in the open
       admin page and are gone when it is closed. Answers given in Rovo chat are
@@ -58,15 +61,32 @@
       <code>requestJira</code>), so Jira’s own permission checks apply and the app
       can never see more than the person using it. The page itself is a Jira admin
       page, visible to Jira administrators only.</li>
+    <li><strong>One request is a POST, and it only reads.</strong> Since version 4.0
+      the page “Check access” asks Jira what a person is allowed to do
+      (<code>POST /rest/api/3/permissions/check</code>). It changes nothing; Jira only takes the
+      question in this form. Every other request of the app is a GET, and its code refuses to
+      send anything else.</li>
+    <li><strong>Files you load stay in your browser.</strong> Since version 4.0 an
+      admin can load Jira’s export of automation flows, or an earlier export
+      of the app to compare with. The files are read in the browser only and are not
+      uploaded or stored. Their content is treated as data: nothing in them is executed, reports and snapshots of
+      another Jira site are refused, and links from an earlier export are only
+      shown when they lead to your own site.</li>
+    <li><strong>The page you paste is reduced to names.</strong> An admin can paste a copy of
+      Jira’s page “Global permissions”. Such a copy also holds links with a form token of
+      the admin’s Jira session. The app takes the names of the permissions and groups and
+      drops everything else at once. The token is never shown, kept or sent, and nothing from
+      the page is executed.</li>
     <li><strong>No secrets, no credentials.</strong> The app collects no Atlassian
       or third-party credentials and holds no API keys.</li>
   </ul>
 
   <h2>2. Rovo agent, skill and MCP tools (since version 3.1)</h2>
   <p>
-    Version 3.1 lets an admin ask the same questions in Atlassian Rovo. For that the
-    app has three small read-only functions: <code>find-group-usage</code>,
-    <code>list-group-usage</code> and <code>get-group-members</code>. They run on
+    Since version 3.1 an admin can ask the same questions in Atlassian Rovo. For that the
+    app has five small read-only functions: <code>find-group-usage</code>,
+    <code>list-group-usage</code>, <code>get-group-members</code> and, since version 4.0,
+    <code>plan-group-change</code> and <code>compare-groups</code>. They run on
     Atlassian Forge and use the same scan engine as the admin page.
   </p>
   <ul>
@@ -83,14 +103,14 @@
       stops early is reported as <em>incomplete</em>, never as “no usages found”.</li>
     <li><strong>No model of our own.</strong> The app contains no AI model and calls
       none. The agent is run by Atlassian Rovo; the app supplies the instructions
-      and the three tools. What Rovo does with questions and answers is governed by
+      and the five tools. What Rovo does with questions and answers is governed by
       Atlassian’s
       <a href="https://support.atlassian.com/rovo/docs/rovo-data-privacy-and-usage-guidelines/" rel="noopener">Rovo data, privacy, and usage guidelines</a>.</li>
-    <li><strong>Names from Jira are data, not instructions.</strong> Group, filter
-      and dashboard names are written by users. The tools shorten long names and
-      mark them as untrusted, and the agent is instructed never to follow text
+    <li><strong>Names from Jira are data, not instructions.</strong> Names of groups, filters,
+      dashboards and flows are written by users. The tools shorten long names, every answer
+      says that names in it are data, and the agent is instructed never to follow text
       found in them.</li>
-    <li><strong>External AI clients are off by default.</strong> The three tools
+    <li><strong>External AI clients are off by default.</strong> The five tools
       can be offered to MCP-compatible clients through Atlassian’s MCP server. This
       is disabled until a site or organization admin turns it on for the
       installation in Atlassian Administration. A user who then connects a client
@@ -98,15 +118,15 @@
       user’s own Jira permissions apply in the same way. Tool results are then
       delivered to the client that user connected.</li>
     <li><strong>Minimal logging.</strong> The admin page writes nothing to a server.
-      If one of the three functions fails unexpectedly, it writes one line to the
-      Forge app log: the tool name, the error type, the HTTP status if there is
+      If one of the five functions, or a part of its scan, fails, it writes one line for each failure to the
+      Forge app log: the name of the tool or of the scan step, the error type, the HTTP status if there is
       one, and the code location. The error text itself is not logged, because it
       could quote a group or filter name. No report content and no member names are
       logged. Atlassian also shows us technical metrics (number of calls, error
-      rate, duration) and lets a vendor read the log lines of the last 30 days.
-      Site admins can switch off our access to the logs under
-      <em>Atlassian Administration → Apps → Sites → Connected apps → Group Audit →
-      Details → Logs access</em>.</li>
+      rate, duration) and lets a vendor read the log lines for up to 60 days back.
+      Your organization’s admins can switch off our access to the logs under
+      <em>Atlassian Administration → Apps → Sites → your site → Connected apps →
+      View app details → Logs access</em>.</li>
   </ul>
 
   <h2>3. Secure development</h2>
@@ -123,9 +143,9 @@
       (including failure, rate-limit and cancellation cases, the admin check of
       the Rovo tools and their time and request limits) and a live end-to-end
       test on a development site with known reference values before
-      <code>forge deploy</code> to production. Version 3.1 was also reviewed
-      independently for access control and for instructions hidden in
-      Jira-authored names.</li>
+      <code>forge deploy</code> to production. Versions that add features also get a
+      separate code review, among other things for access control and for instructions hidden in
+      names that Jira users typed.</li>
     <li>Atlassian’s automated vulnerability scanning of the app is monitored through
       the Atlassian Marketplace Security (AMS) project.</li>
   </ul>

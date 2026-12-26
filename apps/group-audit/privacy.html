@@ -25,15 +25,16 @@
 <body>
 <main>
   <h1>Privacy Policy — Group Audit for Jira</h1>
-  <p class="meta">Effective with app version 3.1 (November 2026) · Previous version: 7 August 2026</p>
+  <p class="meta">Effective with app version 4.0 (26 December 2026) · Previous version: app version 3.1, November 2026</p>
 
   <div class="panel">
     <strong>Summary:</strong> Group Audit runs entirely on Atlassian Forge
     infrastructure. It is read-only, stores no data, uses no external servers, no
-    analytics and no cookies. The app transmits no report data to us or to any
-    third party. Since version 3.1 an admin can also ask the app’s questions in
-    Atlassian Rovo; those answers are then processed by Rovo under Atlassian’s
-    terms (section 4).
+    analytics and no cookies. The app’s page in Jira sends no report data to us or to any
+    third party. An admin can also ask the app’s questions in
+    Atlassian Rovo, and your organization can allow external AI clients; those answers are then
+    processed there (section 4). As the vendor we see the license and sales records of our
+    customers in the Atlassian Marketplace (section 5).
   </div>
 
   <h2>1. Who we are</h2>
@@ -43,29 +44,62 @@
     For the data the app reads inside your Jira instance we are
     <strong>neither a data controller nor a data processor</strong> — that data
     is processed on Atlassian’s platform and does not reach us (sections 2–5).
-    We act as a data controller only for support correspondence you choose to
+    We act as a data controller only for the license and sales records that Atlassian
+    shows us as the vendor (section 5) and for support correspondence you choose to
     send us directly (section 6).
   </p>
 
   <h2>2. What the app does with data</h2>
   <p>
     When a Jira administrator runs a scan, the app reads Jira configuration data
-    through the official Jira Cloud REST API: permission schemes, notification
-    schemes, project roles, issue security schemes, filter and dashboard sharing
-    settings, application role groups, and the member list of the selected group
-    (display names and active/inactive status).
+    through Atlassian’s official REST APIs:
+  </p>
+  <ul>
+    <li>the list of all groups, and the groups of the administrator who scans</li>
+    <li>the list of all spaces (projects), including archived and deleted ones</li>
+    <li>permission schemes, notification schemes, space (project) roles, work item (issue) security schemes and app access</li>
+    <li>filters and dashboards: name, owner, sharing settings, subscriptions and queries (JQL)</li>
+    <li>since version 4.0 also the rules and status properties of workflows, default values and user filters of custom fields,
+      board administrators and board filters, and, in Jira Service Management, queues, the names of restricted request types and
+      the values that request forms fill in.</li>
+  </ul>
+  <p>
+    <strong>About people,</strong> the app reads:
+  </p>
+  <ul>
+    <li>the members of the groups that the administrator looks up, counts or exports: display name, account ID,
+      account type (person, customer or app) and whether the account is active</li>
+    <li>the people who own a filter or dashboard and, since version 4.0, the lead of each space and the people with a role or a
+      permission of their own: display name, account ID, account type and whether the account is active. The page “Check access”
+      shows them, and the plan for a deletion uses them to say where nobody would be left without the group</li>
+    <li>the people who match when the administrator searches by name, email address or account ID on the page “Check access”
+      (since version 4.0, up to 20 for each search): display name, account ID and the email address if Jira shows it to the
+      administrator; and, for the person the administrator then chooses, the groups that person is in and what Jira
+      allows that person to do</li>
+    <li>when the administrator opens the people of a space on that page: the members of the groups that have rights there,
+      and what Jira allows each of them to do (since version 4.0).</li>
+  </ul>
+  <p>
+    Jira’s answers can hold more than that, for example the time zone of an account; the app does not use it.
+    The app does not read the content of work items.
   </p>
   <p>
-    This data is processed <strong>only on Atlassian’s platform</strong> and only
-    for the moment of the scan, to display the audit report in the administrator's
-    browser. The app has <strong>no database and no storage</strong>: results exist
+    This data is processed <strong>only on Atlassian’s platform and in the administrator’s browser</strong> and only
+    for the moment of the scan, to display the audit report. The app has <strong>no database and no storage</strong>: results exist
     only in the administrator's browser session and, if the administrator chooses
     to export them, in a CSV or JSON file saved locally on their own device. When
     the page is closed, the results are gone.
   </p>
   <p>
-    Since version 3.1 an administrator can ask the same questions in Atlassian
-    Rovo. In that case three read-only functions of the app, running on Atlassian
+    <strong>Files you load, and the page you paste.</strong> Since version 4.0 an administrator can load files on the app’s page:
+    Jira’s own export of automation flows, and earlier exports of the app to compare with (a JSON file, or a CSV file with members).
+    An administrator can also paste a copy of Jira’s page “Global permissions”. The app takes only the names of the permissions and
+    groups from it and drops the rest at once. All of this is read in the browser only. It is not uploaded, not stored and not
+    sent to us, and it is forgotten when the page is closed.
+  </p>
+  <p>
+    An administrator can ask the same questions in Atlassian
+    Rovo. In that case five read-only functions of the app, running on Atlassian
     Forge, read the same data on behalf of the administrator who asks and hand the
     answer to Rovo. Section 4 describes this.
   </p>
@@ -80,31 +114,35 @@
     cannot access your Jira instance.
   </p>
   <p>
-    What we can see is technical only. Atlassian shows every Forge vendor metrics
+    What we can see of your use of the app is technical only. Atlassian shows every Forge vendor metrics
     for its app (number of calls, error rate, duration, per site). If one of the
-    three Rovo functions fails unexpectedly, it writes one line to the app log on
-    Atlassian’s side: the name of the function, the error type, the HTTP status
+    five Rovo functions, or a part of its scan, fails, it writes one line for each failure to the app log on
+    Atlassian’s side: the name of the function or of the scan step, the error type, the HTTP status
     code if there is one, and the code location. The error text itself is not
     logged, because it could quote a group or filter name. Atlassian lets a
-    vendor read the log lines of the last 30 days. A site administrator can
-    switch off our access to these logs under <em>Atlassian Administration →
-    Apps → Sites → Connected apps → Group Audit → Details → Logs access</em>.
+    vendor read these log lines for up to 60 days back. Your organization’s administrators can
+    download the logs, and switch off our access to them, under <em>Atlassian Administration →
+    Apps → Sites → your site → Connected apps → View app details → Logs access</em>.
   </p>
 
-  <h2>4. Rovo and external AI clients (since version 3.1)</h2>
+  <h2>4. Rovo and external AI clients</h2>
   <p>
-    <strong>Rovo.</strong> When an administrator uses the “Ask Rovo” button or the
-    Group Audit Agent, the question (which usually contains a group name) and the
+    <strong>Rovo.</strong> When an administrator uses the “Ask Rovo” button, the
+    Group Audit Agent or another Rovo agent that uses the app’s tools, the question (which usually contains a group name) and the
     app’s answer become part of a Rovo chat. The answer can contain group names,
-    the places where a group is used, project names, links, counts and — if the
+    the places where a group is used, names of spaces (projects), names of the owners of filters and dashboards,
+    queries (JQL) that name the group, links, counts and — if the
     administrator asks who is in a group — display names of members and whether
     an account is deactivated. Rovo is operated by Atlassian, not by us. Atlassian
     processes chat content with AI models, including models of third-party
-    providers, and keeps chat inputs and outputs for a limited time. The details
+    providers. According to Atlassian (December 2026) it stores a conversation for 12 months after the last message,
+    unless you delete it earlier, and keeps inputs and outputs for 30 days in a security system. The details
     are in Atlassian’s
     <a href="https://support.atlassian.com/rovo/docs/rovo-data-privacy-and-usage-guidelines/" rel="noopener">Rovo data, privacy, and usage guidelines</a>.
     The app itself contains no AI model and sends nothing to any AI provider. If
-    you do not use Rovo with the app, none of this happens.
+    you do not use Rovo with the app, none of this happens. If you ask from an open work item, Rovo may read that
+    work item to find the group names in it; the app receives only the names. What you
+    load or paste on the app’s page never reaches Rovo.
   </p>
   <p>
     <strong>Who can ask.</strong> The functions act on behalf of the person in the
@@ -112,7 +150,7 @@
     administrators only. Everyone else receives a refusal and no data.
   </p>
   <p>
-    <strong>External AI clients (MCP).</strong> Atlassian can offer the app’s three
+    <strong>External AI clients (MCP).</strong> Atlassian can offer the app’s five
     functions to external, MCP-compatible AI clients. This is switched off by
     default. Only a site or organization administrator can switch it on for your
     installation in Atlassian Administration, and each user who then connects a
@@ -129,7 +167,14 @@
     <a href="https://www.atlassian.com/legal/privacy-policy" rel="noopener">Atlassian Privacy Policy</a>
     and your agreements with Atlassian. Purchases and billing for the app are
     handled entirely by Atlassian through the Atlassian Marketplace; we receive
-    aggregated sales reporting from Atlassian, not your payment data.
+    no payment data.
+  </p>
+  <p>
+    As the vendor of a paid app we can see the license and sales records of our customers in the
+    Marketplace: the name and location of the company, the kind, size and period of the license, the price, and the
+    names and email addresses of its billing and technical contacts. We use these records only to manage licenses, to answer
+    questions about them and for our accounts (legal basis: Art. 6(1)(f) GDPR — managing the licenses of our app).
+    They show nothing about the groups, people or content in your Jira.
   </p>
 
   <h2>6. Support requests</h2>
@@ -145,7 +190,7 @@
   <p>
     Under the GDPR you have the rights of access, rectification, erasure,
     restriction, data portability and objection regarding personal data we process
-    (which, per the above, is limited to support correspondence). You also have the
+    (which, per the above, is limited to license and sales records and to support correspondence). You also have the
     right to lodge a complaint with a supervisory authority. For any request,
     contact <a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a>.
   </p>

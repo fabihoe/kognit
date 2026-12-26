@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Group Audit for Jira — Find Where a Group Is Used</title>
-<meta name="description" content="Group Audit for Jira shows every place a Jira Cloud group is used — permission schemes, project roles, notification and issue security schemes, filters, dashboards, product access — before you change or delete it. Read-only, runs on Atlassian, CSV export, Rovo agent. Free for sites up to 10 users.">
+<meta name="description" content="Group Audit for Jira shows where a Jira Cloud group is used — permission schemes, project roles, workflows, issue security, notifications, filters, boards, queues, dashboards — before you rename, merge or delete it. Read-only, runs on Atlassian, CSV export, Rovo agent. Free for sites up to 10 users.">
 <link rel="canonical" href="https://arbeitstyp.de/apps/group-audit/">
 <meta property="og:title" content="Group Audit for Jira — Find Where a Group Is Used">
-<meta property="og:description" content="See every place a group is used in Jira Cloud before you change or delete it. Read-only admin page with CSV export. Free up to 10 users.">
+<meta property="og:description" content="See where a group is used in Jira Cloud before you rename, merge or delete it. Read-only, with exports and before/after comparison. Free up to 10 users.">
 <meta property="og:url" content="https://arbeitstyp.de/apps/group-audit/">
 <meta property="og:type" content="website">
 <script type="application/ld+json">
@@ -19,7 +19,7 @@
   "operatingSystem": "Jira Cloud",
   "url": "https://arbeitstyp.de/apps/group-audit/",
   "installUrl": "https://marketplace.atlassian.com/apps/1133367000",
-  "description": "Read-only Jira Cloud admin page that lists every place a group is used — permission schemes, project roles, notification and issue security schemes, filters (sharing, JQL, subscriptions), dashboards and product access — with deep links and a CSV export.",
+  "description": "Read-only Jira Cloud admin page that shows where a group is used: permission schemes, space (project) roles, workflows, work item (issue) security, notification schemes, filters (sharing, JQL, subscriptions), boards, service queues and request forms, custom fields, dashboards and app (product) access. Plans a rename, merge or deletion step by step, shows who can get into each space, and compares before and after.",
   "author": { "@type": "Person", "name": "Fabian Hönes" },
   "publisher": { "@type": "Organization", "name": "Arbeitstyp", "url": "https://arbeitstyp.de/" },
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free for Jira Cloud sites with up to 10 users; per-user pricing above that." }
@@ -53,11 +53,11 @@
 <body>
 <main>
   <h1>Group Audit for Jira</h1>
-  <p class="tagline">See every place a group is used in Jira Cloud — before you change or delete it.</p>
+  <p class="tagline">See where a group is used in Jira Cloud — before you rename, merge or delete it.</p>
   <p>
     <span class="badge">Read-only</span>
     <span class="badge">Runs on Atlassian</span>
-    <span class="badge">CSV export</span>
+    <span class="badge">CSV, JSON, PDF</span>
     <span class="badge">Rovo agent</span>
     <span class="badge">Free up to 10 users</span>
   </p>
@@ -71,36 +71,72 @@
   <p>
     Jira can't tell you where a group is used
     (<a href="https://jira.atlassian.com/browse/JRACLOUD-71967" rel="noopener">JRACLOUD-71967</a>,
-    1,000+ votes, open since 2019). So admins delete groups blind, break permissions,
-    and rebuild access by support ticket. Group Audit answers the question in seconds:
-    open <em>Jira settings → Apps → Group Audit</em>, type a group name, click Scan.
+    1,000+ votes, open since 2019). It refuses to rename a group that a saved filter names, but does not say which filter, and a deleted group
+    takes permissions, notifications and shared filters with it. Group Audit answers the question in one scan:
+    open <em>Settings (⚙) → Marketplace apps → Group Audit</em>, pick a group, click <em>Scan site</em>.
+    After that, every other group can be looked up at once.
   </p>
 
   <h2>What it scans</h2>
   <ul>
-    <li>Permission schemes — with the projects that use them</li>
-    <li>Notification schemes, incl. group-custom-field notifications flagged for manual review</li>
-    <li>Project roles in every project, plus default role actors</li>
-    <li>Issue security scheme levels</li>
-    <li>Filter sharing &amp; editing grants, filter JQL using <code>membersOf(…)</code>, and filter subscriptions sent to the group</li>
-    <li>Dashboard sharing &amp; editing grants</li>
-    <li>Product access (application role groups)</li>
-    <li>Member counts — including deactivated accounts still in the group</li>
+    <li><strong>Permission schemes</strong>, with the spaces (projects) that use them</li>
+    <li><strong>Space roles</strong> in every space, with what the role allows there, and the roles the group gets in new spaces</li>
+    <li><strong>Workflows</strong>: conditions, validators and other rules of transitions, and status properties that name the group</li>
+    <li><strong>Work item (issue) security</strong> levels and <strong>notification schemes</strong></li>
+    <li><strong>Filters</strong>: sharing, editors, subscriptions, and JQL that names the group, for example <code>membersOf(…)</code></li>
+    <li><strong>Boards</strong>: administrators, custom filters (formerly quick filters) and Kanban sub-filters</li>
+    <li><strong>Jira Service Management</strong>: the JQL of queues, and groups that request forms fill in, for example as approvers.
+      After a rename or a deletion, customers cannot send such a form until somebody changes it. Group Audit shows which forms these are</li>
+    <li><strong>Custom fields</strong>: default groups, and user pickers limited to a group</li>
+    <li><strong>Dashboards</strong> and <strong>app access</strong> (product access)</li>
+    <li><strong>Automation flows</strong> (automation rules), from Jira’s own export file, and
+      <strong>global permissions</strong>, from the page you copy in Jira and paste. No app can read these two</li>
+    <li><strong>Members</strong>, including deactivated accounts that are still in the group</li>
   </ul>
   <p>
-    Every row has a deep link to the place it was found, and the CSV export carries
-    the group, site, scan time and a status per row — built for ISO 27001, SOC 2 and
-    SOX user access reviews.
+    Every row links to the place it was found. The CSV export carries
+    the group, site, scan time and a status per row, for user access reviews under ISO 27001, SOC 2 or SOX.
   </p>
+
+  <h2>Rename, merge or delete: a plan, not just a list</h2>
+  <ul>
+    <li><strong>The steps in the right order.</strong> What stops a rename, what fails afterwards, what follows by itself,
+      and what to replace before a group is deleted. Each place has a link, and filters and dashboards show their owner.</li>
+    <li><strong>JQL to paste.</strong> For a rename, <code>membersOf(…)</code> with the ID of the group in place of its name: it survives this rename
+      and the next one. For a merge, the query with the other group.</li>
+    <li><strong>Where nobody is left.</strong> Before a deletion, the plan names the spaces and security levels that only this group can see.</li>
+    <li><strong>A work list.</strong> As a checklist for a ticket, or as CSV with columns to tick off. Group Audit itself changes nothing.</li>
+  </ul>
+
+  <h2>Who can get into this space?</h2>
+  <ul>
+    <li><strong>By space.</strong> Which spaces are open to every logged-in user or to the public, and which groups and people can do what
+      in each of them. Person by person, if you like, with everybody behind the groups.</li>
+    <li><strong>By person.</strong> The spaces one person can see, what they can do there, and through which group or role.</li>
+    <li><strong>By permission.</strong> Every group, and every person added directly, that can administer spaces or delete work items, and where.</li>
+    <li><strong>Checked with Jira.</strong> What is set is not always in effect. Group Audit asks Jira what a person can really do,
+      and says where each right comes from, as far as the scan shows it.</li>
+  </ul>
+
+  <h2>Clean up, and prove it</h2>
+  <ul>
+    <li><strong>All groups at once.</strong> The same scan lists every group with its usage count. Groups with no usages found
+      are the starting point for a cleanup. It also shows filters, workflows and flows that still name a group that was deleted or renamed.</li>
+    <li><strong>Before and after.</strong> Save a report or a snapshot of all groups as a JSON file and load it later: you see what is new,
+      removed or changed since then.</li>
+    <li><strong>Who joined, who left.</strong> Jira does not tell. Save the members today, compare them at the next access review,
+      for one group or for all.</li>
+    <li><strong>Merging two groups.</strong> See what each group has and the other one does not, and which queries name both, before you move people.</li>
+  </ul>
 
   <h2>Ask in Rovo</h2>
   <p>
-    New in version 3.1: on sites with Atlassian Rovo, ask the
-    <em>Group Audit Agent</em> in chat — “Where is the group finance-approvers
-    used, and what do I have to change before I delete it?” It runs the same scan,
-    answers with a verdict, the findings with links and a checklist, and marks an
-    unfinished scan as incomplete instead of guessing. It answers Jira
-    administrators only and cannot change anything. The same three read-only tools
+    On sites with Atlassian Rovo, ask the
+    <em>Group Audit Agent</em> in chat: “Where is the group finance-approvers
+    used, and can I delete it?” It runs the same scan and
+    answers with a verdict and the findings with links. Ask it for the steps, and it gives them in the right order.
+    It marks an unfinished scan as incomplete instead of guessing, answers Jira
+    administrators only and cannot change anything. The same five read-only tools
     are available as a skill for your own Rovo agents and, if an admin switches it
     on, to external AI clients over MCP. See the
     <a href="docs/">documentation</a>.
@@ -108,27 +144,26 @@
 
   <div class="panel">
     <strong>Honest by design.</strong> If any check cannot finish, the report is marked
-    <em>incomplete</em> — in the UI and in the CSV export — because an audit tool must
-    never silently omit. Every report also carries <em>coverage notes</em> that spell
-    out what this version cannot scan (workflow conditions, comment visibility
-    restrictions, automation rules, global permission grants and more) instead of
-    hiding it. See the <a href="docs/">documentation</a> for the full list.
+    <em>incomplete</em>, on the page and in every export. Every report also lists
+    what the scan cannot see (sharing of plans, comment
+    restrictions and more), and links to the places on your site that need a look by hand.
+    See the <a href="docs/#coverage">documentation</a> for the full list.
   </div>
 
   <h2>Permissions and data</h2>
   <p>
-    All scopes are granular read scopes, deliberately not "Administer Jira". The app
-    cannot change or delete anything, stores nothing, and sends nothing to us or to
-    any server outside Atlassian — it runs entirely on Atlassian infrastructure
-    ("Runs on Atlassian"). The <a href="security/">security page</a> explains how
+    All scopes are granular read scopes, deliberately not “Administer Jira”. The app
+    cannot change or delete anything and stores nothing. Its page in Jira sends nothing from your Jira to us or to
+    any server outside Atlassian. It runs entirely on Atlassian infrastructure
+    (“Runs on Atlassian”). The <a href="security/">security page</a> explains how
     it is built, including the Rovo tools.
   </p>
 
   <h2>Guide</h2>
   <p>
     <a href="where-is-a-group-used-in-jira-cloud/">Where is this group used in Jira Cloud?</a>
-    — every place a group can be used, what the UI and the REST API can tell you
-    without any app, and a checklist before you delete a group.
+    The places where a group can be used, what the UI and the REST API can tell you
+    without any app, and a checklist before you rename or delete a group.
   </p>
 
   <h2>Documentation &amp; support</h2>
@@ -142,8 +177,8 @@
 
   <h2>Privacy in one sentence</h2>
   <p>
-    The app is read-only, stores nothing and sends nothing to us; if you ask it
-    in Rovo, the answer is processed by Atlassian Rovo — see the
+    The app is read-only, stores nothing and sends nothing from your Jira to us; if you ask it
+    in Rovo, Rovo processes the question and the answer — see the
     <a href="privacy.html">privacy policy</a>.
   </p>
 

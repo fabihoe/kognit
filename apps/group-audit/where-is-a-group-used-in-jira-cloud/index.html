@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Where Is This Group Used in Jira Cloud? Every Place to Check Before You Delete a Group</title>
-<meta name="description" content="Jira Cloud cannot show you where a group is used. Here is every place a group can sit — permission schemes, project roles, notification schemes, issue security, filters, dashboards, product access, workflows, automation — what the UI and the REST API can tell you, and a checklist before you delete a group.">
+<title>Where Is This Group Used in Jira Cloud? Every Place to Check Before You Rename or Delete a Group</title>
+<meta name="description" content="Jira Cloud cannot show you where a group is used, and refuses to rename a group that a saved filter names. Every place a group can sit: permission schemes, project roles, workflows, filters, boards, queues, dashboards, automation. What the UI and the REST API can tell you, and a checklist.">
 <link rel="canonical" href="https://arbeitstyp.de/apps/group-audit/where-is-a-group-used-in-jira-cloud/">
-<meta property="og:title" content="Where is this group used in Jira Cloud? Every place to check before you delete a group">
+<meta property="og:title" content="Where is this group used in Jira Cloud? Every place to check before you rename or delete a group">
 <meta property="og:description" content="Every place a Jira Cloud group can be used, what the UI and REST API can tell you without an app, and a checklist before deleting a group.">
 <meta property="og:url" content="https://arbeitstyp.de/apps/group-audit/where-is-a-group-used-in-jira-cloud/">
 <meta property="og:type" content="article">
@@ -14,10 +14,10 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Where is this group used in Jira Cloud? Every place to check before you delete a group",
+  "headline": "Where is this group used in Jira Cloud? Every place to check before you rename or delete a group",
   "description": "Every place a Jira Cloud group can be used, what the UI and the REST API can tell you without an app, and a checklist before deleting a group.",
   "datePublished": "2026-08-28",
-  "dateModified": "2026-08-28",
+  "dateModified": "2026-12-26",
   "author": { "@type": "Person", "name": "Fabian Hönes" },
   "publisher": { "@type": "Organization", "name": "Arbeitstyp", "url": "https://arbeitstyp.de/" },
   "mainEntityOfPage": "https://arbeitstyp.de/apps/group-audit/where-is-a-group-used-in-jira-cloud/"
@@ -31,12 +31,17 @@
     {
       "@type": "Question",
       "name": "How do I find where a group is used in Jira Cloud?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Jira Cloud has no per-group usage page (JRACLOUD-71967). You can check object by object in the UI (each permission scheme, notification scheme, project role page, issue security scheme, Global permissions), script it with the REST API (permissionscheme, project role, notificationscheme, issuesecurityschemes, filter/search with overrideSharePermissions=true, dashboard/search, applicationrole), or use a Marketplace app such as Group Audit for Jira that runs those checks for one group and exports a CSV." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Jira Cloud has no per-group usage page (JRACLOUD-71967). You can check object by object in the UI (each permission scheme, notification scheme, space role page, security scheme, workflow, Global permissions), script it with the REST API (permissionscheme, project role, notificationscheme, issuesecurityschemes, workflows/search, board, filter/search with overrideSharePermissions=true, dashboard/search, applicationrole), or use a Marketplace app such as Group Audit for Jira that runs those checks for every group and exports a CSV." }
     },
     {
       "@type": "Question",
       "name": "What breaks if I delete a Jira group that is still in use?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Nothing throws an error. People silently stop receiving notifications, filters and dashboards shared only with that group disappear for everyone else, issues behind an issue security level become invisible, new users stop getting product access if the group was a default group, and workflow conditions referencing the group start blocking transitions." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Mostly it breaks in silence. People stop receiving notifications, filters and dashboards shared only with that group disappear for everyone else, work items behind a security level become invisible, workflow conditions that name the group start blocking transitions, and automation flows that name it stop working. Only filters that name the group in their JQL show an error." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why can't I rename a group in Jira Cloud?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Atlassian Administration refuses the new name while some Jira settings name the group, above all JQL with membersOf(\"name\") in filters, boards and queues: \"We're unable to edit the group name\". In that JQL, write the ID of the group in place of its name, membersOf(\"id:...\"). Groups synced from an identity provider are renamed there. Automation flows do not block the rename, but flows that name the group can stop working afterwards." }
     },
     {
       "@type": "Question",
@@ -81,12 +86,13 @@
 </head>
 <body>
 <main>
-  <h1>Where is this group used in Jira Cloud? Every place to check before you delete a group</h1>
-  <p class="meta">Jira Cloud · REST API v3 · Updated 28 August 2026 · Written by the developer of <a href="../">Group Audit for Jira</a>; nothing in this guide needs the app.</p>
+  <h1>Where is this group used in Jira Cloud? Every place to check before you rename or delete a group</h1>
+  <p class="meta">Jira Cloud · REST API v3 · Updated 26 December 2026 · Written by the developer of <a href="../">Group Audit for Jira</a>; nothing in this guide needs the app.</p>
+  <p class="meta">Jira now calls projects “spaces”, issues “work items” and automation rules “flows”. The API still uses the old words.</p>
 
   <h2>Why this keeps coming up</h2>
   <p>
-    Jira Cloud shows you where a project role is used, but not where a group is used.
+    Jira Cloud shows you where a space role is used, but not where a group is used.
     <a href="https://jira.atlassian.com/browse/JRACLOUD-71967" rel="noopener">JRACLOUD-71967</a>
     has asked for that since 2019 and has about a thousand votes; Atlassian's last update
     (November 2024) said it would not be built in the following 12–18 months, and that window
@@ -98,35 +104,81 @@
   <p>
     So before you delete or empty a group, you are on your own, and the damage from a wrong
     guess is quiet: people stop receiving notifications, a filter or dashboard that was shared
-    only with that group disappears for everyone else, issues behind a security level become
-    invisible, a workflow transition starts failing its condition, or new users stop getting
-    product access because the group was a default group. None of that throws an error.
+    only with that group disappears for everyone else, work items behind a security level become
+    invisible, or a workflow transition starts failing its condition. Nobody gets a message about it.
+    Only a filter that names the group in its JQL shows an error, to the next person who opens it.
   </p>
+
+  <h2 id="rename">“We’re unable to edit the group name”</h2>
+  <p>
+    Renaming can fail the other way round: loudly, but without telling you where. As long as a group is used in some
+    Jira settings, Atlassian Administration refuses the new name with
+    “We’re unable to edit the group name …, as it is used in Jira administration settings”. The message
+    names the kind of setting, not the filter.
+  </p>
+  <p>
+    What stops a rename has become much shorter. According to
+    <a href="https://jira.atlassian.com/browse/ID-8092" rel="noopener">Atlassian’s ticket</a> (read in December 2026), permission,
+    notification and security schemes, space roles, sharing, workflows, board administrators and group fields follow a new name by themselves now.
+    (In our test they did, also the administrators of a board, although Jira’s REST API only returns the name of the group there.)
+    What is left is mostly <strong>JQL with <code>membersOf("name")</code></strong>, and in Jira Service Management approver groups and Assets.
+    When we tried it in December 2026, such JQL stopped the rename in saved filters, in the custom filters, sub-filters, swimlanes and card colors of boards,
+    and in service queues.
+    <a href="https://support.atlassian.com/jira/kb/unable-to-edit-group-name-error-in-jira-cloud/" rel="noopener">Atlassian’s article on the error</a>
+    says there is no way in the UI to search filters by their JQL and suggests the REST API.
+  </p>
+  <ul>
+    <li>The API call in that article only returns filters you can see. Add
+      <code>overrideSharePermissions=true</code> (Jira admins only) to get everybody’s, private ones included.</li>
+    <li>In that JQL, write the ID of the group in place of its name: <code>membersOf("id:…")</code> with the group ID
+      <a href="https://support.atlassian.com/jira-software-cloud/docs/jql-functions/" rel="noopener">is documented</a> and does not depend on the name.
+      The group ID is in the address of the group’s page in Atlassian Administration.</li>
+    <li>JQL with the name in a group field, such as <code>"Approver groups" = "name"</code>, does not stop the rename, but it keeps the old
+      name and finds nothing afterwards.</li>
+    <li><strong>Request forms in Jira Service Management</strong> that fill in the group, for example as approvers, hold its name too. The rename
+      goes through without a warning, but in our test Jira then refused every request that customers sent with such a form.
+      The form does not show the old name, the field just looks empty. Choose the group again there right after the rename, and save.
+      The same happens when a group is deleted.</li>
+    <li>Atlassian also refuses a new name that differs from the old one only in capital letters. In our test it worked in two steps: first another
+      name, then the one you want.</li>
+    <li>Automation flows do not stop the new name either, but
+      <a href="https://support.atlassian.com/user-management/docs/edit-a-group/" rel="noopener">Atlassian warns</a> that a flow with the group stops working after it.
+      In our test, flows built today held the ID of the group, and only JQL in them kept the old name.</li>
+    <li>Groups synced from an identity provider are renamed there, not in Atlassian Administration.</li>
+  </ul>
 
   <h2>Where a group can be used in Jira Cloud</h2>
   <p>Inside Jira, a group can sit in any of these places:</p>
   <ol>
-    <li><strong>Permission schemes</strong> (as a permission holder), which reach every project using the scheme</li>
-    <li><strong>Project roles</strong> — as a role actor per project, and as a default actor that gets added to every future project</li>
+    <li><strong>Permission schemes</strong> (as a permission holder), which reach every space using the scheme</li>
+    <li><strong>Space roles</strong> (project roles) — as a role actor per space, and as a default actor that gets added to future spaces (team-managed spaces have roles of their own)</li>
     <li><strong>Notification schemes</strong> (as a recipient)</li>
-    <li><strong>Issue security levels</strong></li>
-    <li><strong>Filters</strong> — shared with the group, editable by the group, referenced in JQL via <code>membersOf("group")</code>, or with a subscription that mails the group</li>
+    <li><strong>Work item security levels</strong> (issue security)</li>
+    <li><strong>Filters</strong> — shared with the group, editable by the group, referenced in JQL via <code>membersOf("group")</code> or a group field, or with a subscription that mails the group</li>
     <li><strong>Dashboards</strong> — shared with or editable by the group</li>
-    <li><strong>Product access</strong> — application-role groups and the default group for new users (this lives in admin.atlassian.com, not in Jira settings)</li>
-    <li><strong>Global permissions</strong> (Jira settings → System → Global permissions)</li>
-    <li><strong>Workflow conditions and validators</strong> ("user is in group"), including conditions provided by apps such as ScriptRunner or JSU</li>
-    <li><strong>Automation rule conditions</strong></li>
-    <li><strong>Board administrators</strong>, comment and worklog visibility restrictions, group-picker custom fields on issues</li>
+    <li><strong>App access</strong> (formerly product access) — application-role groups and the default group for new users (this lives in admin.atlassian.com, not in Jira settings)</li>
+    <li><strong>Workflows</strong> — conditions and validators of transitions ("user is in group"), including rules provided by apps such as ScriptRunner or JSU, and
+      <a href="https://support.atlassian.com/jira-cloud-administration/docs/use-workflow-properties/" rel="noopener">properties of statuses</a> such as <code>jira.permission.edit.group</code></li>
+    <li><strong>Boards</strong> — as a board administrator, and in the JQL of custom filters (formerly quick filters), Kanban sub-filters, swimlanes and card colors</li>
+    <li><strong>Custom fields</strong> — group pickers that are filled with the group by default, and user pickers that only offer its members</li>
+    <li><strong>Jira Service Management</strong> — in the JQL of queues and SLAs, in request types that only certain groups may raise, and in request forms that
+      <a href="https://support.atlassian.com/jira-service-management-cloud/docs/set-up-a-pre-set-list-of-approvers/" rel="noopener">fill in the approvers</a></li>
+    <li><strong>Automation flows</strong> (automation rules)</li>
+    <li><strong>Global permissions</strong> (Settings → System → Global permissions)</li>
+    <li>The rest, all without a list you could search: permissions for plans, links in the app navigator, private status pages, change approvers of services,
+      roles and group attributes in Assets, forms and Product Discovery views limited to groups, comment and worklog restrictions, webhooks, and the values of group fields on work items</li>
   </ol>
   <p>
-    And outside Jira: Confluence space permissions and page restrictions, and other products in
-    the same organization. A group that looks unused in Jira can still be load-bearing elsewhere.
+    And outside Jira: Confluence space permissions and page restrictions, other apps in
+    the same organization, and a team that is
+    <a href="https://support.atlassian.com/platform-experiences/docs/create-a-managed-team-from-a-connected-group/" rel="noopener">filled by the group</a>.
+    A group that looks unused in Jira can still be load-bearing elsewhere.
   </p>
 
   <h2>What the UI gives you</h2>
   <p>
     Object by object, yes; per group, no. You can open each permission scheme, each notification
-    scheme, each project's role page and look for the group. For a handful of projects that is
+    scheme, each space's role page and look for the group. For a handful of spaces that is
     fine. For fifty, it is not, and filters and dashboards are not browsable that way at all.
   </p>
   <p>
@@ -146,16 +198,20 @@
   <div class="tablewrap">
   <table>
     <tr><th>Place</th><th>Call</th><th>What to look for</th></tr>
-    <tr><td>Permission schemes</td><td><code>GET /rest/api/3/permissionscheme?expand=permissions</code>, then <code>GET /rest/api/3/project/{key}/permissionscheme</code> per project</td><td><code>permissions[].holder.type == "group"</code>; <code>holder.parameter</code> is the group name, <code>holder.value</code> the group ID</td></tr>
-    <tr><td>Project roles</td><td><code>GET /rest/api/3/role</code>, then <code>GET /rest/api/3/project/{id}/role/{roleId}</code> per project; default actors: <code>GET /rest/api/3/role/{id}/actors</code></td><td>actors with type <code>atlassian-group-role-actor</code></td></tr>
-    <tr><td>Notification schemes</td><td><code>GET /rest/api/3/notificationscheme?expand=all</code>; projects per scheme: <code>GET /rest/api/3/notificationscheme/project?notificationSchemeId=…</code></td><td>recipients with <code>notificationType == "Group"</code></td></tr>
-    <tr><td>Issue security</td><td><code>GET /rest/api/3/issuesecurityschemes</code>, then <code>GET /rest/api/3/issuesecurityschemes/level/member?schemeId=…&amp;expand=group</code></td><td>returns members for company-managed schemes only; team-managed projects do not expose their security members here</td></tr>
+    <tr><td>Permission schemes</td><td><code>GET /rest/api/3/permissionscheme?expand=permissions</code>, then <code>GET /rest/api/3/project/{key}/permissionscheme</code> per space</td><td><code>permissions[].holder.type == "group"</code>; <code>holder.parameter</code> is the group name, <code>holder.value</code> the group ID</td></tr>
+    <tr><td>Space roles</td><td><code>GET /rest/api/3/project/{id}/role</code>, then <code>GET /rest/api/3/project/{id}/role/{roleId}</code> for each role; default actors: <code>GET /rest/api/3/role</code></td><td>actors with type <code>atlassian-group-role-actor</code></td></tr>
+    <tr><td>Notification schemes</td><td><code>GET /rest/api/3/notificationscheme</code>, then <code>GET /rest/api/3/notificationscheme/{id}?expand=all</code> for each scheme; spaces per scheme: <code>GET /rest/api/3/notificationscheme/project</code></td><td>recipients with <code>notificationType == "Group"</code>. Do not rely on <code>expand</code> in the list: in our tests it was minutes behind recent changes</td></tr>
+    <tr><td>Work item security</td><td><code>GET /rest/api/3/issuesecurityschemes</code>, then <code>GET /rest/api/3/issuesecurityschemes/level/member?schemeId=…&amp;expand=group</code></td><td>returns members for company-managed schemes only; team-managed spaces do not expose their security members here</td></tr>
     <tr><td>Filters</td><td><code>GET /rest/api/3/filter/search?expand=sharePermissions,editPermissions,owner,jql,subscriptions&amp;overrideSharePermissions=true</code></td><td><code>overrideSharePermissions</code> is the important bit: without it you only see filters shared with you. Check <code>sharePermissions[]</code> and <code>editPermissions[]</code> for type <code>group</code>, search <code>jql</code> for <code>membersOf</code>, and look at <code>subscriptions[]</code>. Subscriptions created by other users may still not be visible to you.</td></tr>
     <tr><td>Dashboards</td><td><code>GET /rest/api/3/dashboard/search?groupId=…&amp;expand=sharePermissions,editPermissions</code></td><td>no admin override here; you only see dashboards visible to your account. If you are not in the group, you will miss dashboards shared only with it.</td></tr>
-    <tr><td>Product access</td><td><code>GET /rest/api/3/applicationrole</code></td><td><code>groups</code> and <code>defaultGroups</code> per application role</td></tr>
+    <tr><td>App access</td><td><code>GET /rest/api/3/applicationrole</code></td><td><code>groups</code> and <code>defaultGroups</code> per application role</td></tr>
     <tr><td>Members</td><td><code>GET /rest/api/3/group/member?groupId=…&amp;includeInactiveUsers=true</code></td><td>how many people, and how many deactivated accounts, a change affects</td></tr>
-    <tr><td>Workflow conditions</td><td><code>GET /rest/api/3/workflows/search?expand=values.transitions</code> (the older <code>/workflow/search?expand=transitions.rules</code> is deprecated)</td><td>each transition carries its conditions as rules with a <code>ruleKey</code> and <code>parameters</code>; group conditions carry the group in the parameters. App-provided conditions (ScriptRunner, JSU) have their own rule keys and formats.</td></tr>
-    <tr><td>Automation</td><td>no API that searches rules by group</td><td>what works in bulk: Jira settings → System → Automation rules → … → <a href="https://support.atlassian.com/cloud-automation/docs/import-and-export-jira-automation-rules/" rel="noopener">Export rules</a>, one JSON file with all global and project rules; search it for the group name</td></tr>
+    <tr><td>Workflows</td><td><code>GET /rest/api/3/workflows/search?expand=values.transitions</code> (the older <code>/workflow/search?expand=transitions.rules</code> is deprecated)</td><td>each transition carries its conditions and validators as rules with a <code>ruleKey</code> and <code>parameters</code>; the group is in the parameters. Each status has its <code>properties</code>; look for keys that start with <code>jira.permission</code> and end with <code>group</code>. Rules from apps (ScriptRunner, JSU) have their own keys and formats, and an app can keep its settings where the API does not show them.</td></tr>
+    <tr><td>Boards</td><td><code>GET /rest/agile/1.0/board?expand=admins&amp;includePrivate=true&amp;projectTypeLocation=software</code>, once more with <code>service_desk</code>; then <code>/board/{id}/quickfilter</code> and <code>/board/{id}/configuration</code></td><td><code>admins.groups</code>, the <code>jql</code> of each custom (quick) filter, and <code>subQuery.query</code> of Kanban boards. Without the type, boards of service spaces are missing from the list.</td></tr>
+    <tr><td>Custom fields</td><td><code>GET /rest/api/3/field/{fieldId}/context/defaultValue</code> for group pickers and user pickers (sites in Atlassian’s early access program for default values also need <code>…/context/defaultValues</code>)</td><td><code>groupId</code> or <code>groupIds</code> (the default group), and <code>userFilter.groups</code> (who can be picked). Atlassian marks this call as deprecated; its successor, <code>/context/defaultValues</code>, was still in early access in December 2026</td></tr>
+    <tr><td>Service queues</td><td><code>GET /rest/servicedeskapi/servicedesk/{key}/queue</code></td><td>search <code>jql</code>. Only agents of the space get an answer.</td></tr>
+    <tr><td>Request forms</td><td><code>GET /rest/servicedeskapi/servicedesk/{key}/requesttype</code>, then <code>…/requesttype/{id}/field?expand=hiddenFields</code> for each type</td><td><code>presetValues</code> of group fields. They hold names, not IDs, and several groups are one text, separated by commas. If you are not an admin of the space, Jira silently leaves out hidden fields and restricted types.</td></tr>
+    <tr><td>Automation flows</td><td>no API that searches flows by group</td><td>what works in bulk: Settings → System → Automation flows → More actions (•••) → <a href="https://support.atlassian.com/cloud-automation/docs/import-and-export-jira-automation-rules/" rel="noopener">Export flows</a>, one JSON file with all flows of the site; search it for the group name <em>and</em> the group ID</td></tr>
     <tr><td>Global permissions</td><td>no public API that returns the grantees</td><td>the Global permissions page in Jira settings is the only place to check, by hand</td></tr>
   </table>
   </div>
@@ -166,13 +222,22 @@
   <h2>Before you delete a group, a short checklist</h2>
   <ul>
     <li>Export the member list first (you cannot undo a deletion, and membership is the one thing you can restore by hand).</li>
-    <li>Check whether the group is a default group for product access; if it is, new users will stop getting the product.</li>
+    <li>Check whether the group is a default group for app access. Atlassian does not let you delete it while it is.</li>
     <li>Look for filters and dashboards shared only with this group — their owners will not be warned.</li>
     <li>Look at notification schemes; lost notifications are the failure nobody notices for weeks.</li>
-    <li>Look at issue security levels; issues do not disappear, they become invisible.</li>
+    <li>Look at work item security levels; work items do not disappear, they become invisible. Is this the only group in a level, or the only one
+      that can see a space? Then let somebody else in first.</li>
+    <li>Look for request forms in Jira Service Management that fill in the group. In our test, customers could not send them any more within
+      seconds after the deletion. Choose another group there first, or leave the field empty.</li>
     <li>Open Global permissions by hand.</li>
-    <li>Search the workflow conditions and the automation export for the group name.</li>
-    <li>If your organization also uses Confluence, check space permissions and page restrictions there; a deleted group can leave a restriction that only Atlassian support can remove.</li>
+    <li>Search the workflows and the automation export for the group name.</li>
+    <li>Remove the permissions before you delete the group. Atlassian warns that a new group with the same name can otherwise get them automatically.</li>
+    <li>Think of comments and work logs that only this group can see. After the deletion
+      <a href="https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-groups/#api-rest-api-3-group-delete" rel="noopener">nobody can open them</a>.
+      To hand them to another group, delete the group with Jira’s REST API and the parameter <code>swapGroupId</code>.</li>
+    <li>If your organization also uses Confluence, check space permissions and page restrictions there. A deleted group can leave
+      <a href="https://jira.atlassian.com/browse/CONFCLOUD-82568" rel="noopener">a restriction</a> that you can only remove with the admin key (Premium and Enterprise) or through Atlassian support.</li>
+    <li>Take the members out first and keep the empty group for two weeks. For access this has the same effect as deleting it, and you can undo it.</li>
     <li>Keep what you found, with a date, as the evidence for your next access review.</li>
   </ul>
 
@@ -180,17 +245,18 @@
   <div class="panel">
     <p>
       I built <a href="../">Group Audit for Jira</a> because I got tired of the script. It is a
-      read-only admin page that runs items 1–7 of the list above for one group and exports the
-      result as CSV with a completeness status per row; it does not cover 8–11 or anything
-      outside Jira, and every report says so. If you are happy with your script, keep it — the
-      calls above are exactly what it runs. If you want to try it, it is on the
+      read-only admin page that runs items 1–10 of the list above, the service queues and the request forms for every group in one scan. It reads
+      automation flows from Jira’s export file and global permissions from the page you copy in Jira and paste, turns the result into a plan for a rename, a merge or a deletion, and compares two scans or two groups. It does not cover
+      SLAs, swimlanes, card colors, the last item of the list or anything
+      outside Jira, and every report says so. If you are happy with your script, keep it: it reads
+      the same API. If you want to try the app, it is on the
       <a href="https://marketplace.atlassian.com/apps/1133367000" rel="noopener" data-track="ga-install-app-guide">Atlassian Marketplace</a>,
       free for sites up to 10 users.
     </p>
   </div>
   <p>
-    If you have a cleaner way to get global permission grantees or automation conditions than
-    the ones above, write to <a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a>;
+    If you have a cleaner way to get the grantees of global permissions than
+    the one above, write to <a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a>;
     I will update the article.
   </p>
 </main>

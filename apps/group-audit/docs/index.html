@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Documentation — Group Audit for Jira</title>
-<meta name="description" content="Documentation for Group Audit for Jira: setup, running a scan, reading the report, asking in Rovo, CSV column reference, coverage notes and troubleshooting.">
+<meta name="description" content="How to use Group Audit for Jira: scan, find every use of a group, plan a rename, merge or deletion, check who can get into a space, compare two scans or two groups, add automation flows, ask in Rovo, CSV columns, troubleshooting.">
 <style>
   :root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#1868db; }
   @media (prefers-color-scheme: dark) {
@@ -33,125 +33,349 @@
 <body>
 <main>
   <h1>Documentation — Group Audit for Jira</h1>
-  <p class="meta">Setup, usage, Rovo, CSV reference and troubleshooting. Covers app version 3.1.</p>
+  <p class="meta">Setup, looking up groups, planning a change, checking access, comparisons, Rovo, CSV reference and troubleshooting. Covers app version 4.0.</p>
+  <p>
+    Jira now calls projects <em>spaces</em>, issues <em>work items</em> and automation rules
+    <em>automation flows</em>. The app and this page use the new words.
+  </p>
 
   <h2>1. Setup</h2>
   <ol>
-    <li>Install <strong>Group Audit for Jira</strong> from the
-      <a href="https://marketplace.atlassian.com/apps/1133367000" rel="noopener">Atlassian Marketplace</a>
-      (as a Jira admin: <em>Apps → Explore more apps</em>, search for
-      “Group Audit”, then <em>Install</em>; or use the “Try it free” button on the listing).</li>
-    <li>Open it under <em>Jira Settings (⚙) → Apps → Group Audit</em>.
-      The page is visible to Jira administrators only, and every request runs with
-      your own Jira permissions.</li>
+    <li>Open <strong>Group Audit for Jira</strong> in the
+      <a href="https://marketplace.atlassian.com/apps/1133367000" rel="noopener">Atlassian Marketplace</a>,
+      click <em>Try it free</em>, choose your site and confirm. Only an admin of the site can install apps.</li>
+    <li>In Jira, open <em>Settings (⚙) → Marketplace apps</em> and choose <em>Group Audit</em> in the menu on the left.
+      <em>Get started</em> and <em>Configure</em> in the list of connected apps lead to the same page.
+      It is visible to Jira administrators only, and every request runs with your own Jira permissions.</li>
     <li>No configuration is needed. The app stores nothing and writes nothing.</li>
   </ol>
+  <h3>Updating from version 3</h3>
+  <p>
+    Version 4 reads more places, so it asks for six more <strong>read</strong> permissions
+    (listed in <a href="#permissions">section 8</a>). Atlassian installs such an update only after an
+    admin has approved it: <em>Atlassian Administration → Apps → Sites → your site → Connected apps</em>,
+    then <em>View app details</em> next to Group Audit and <em>Update</em>. Until then your site keeps
+    the version it has.
+  </p>
 
   <h2>2. Looking up a group</h2>
   <ol>
     <li>Start typing a group name and pick the group from the suggestion list
-      (keyboard: arrow keys + Enter).</li>
+      (keyboard: arrow keys + Enter). You can also paste a group ID.</li>
     <li>Click <strong>Scan site</strong>. Group Audit reads every area listed below
       once — several requests at a time, with a progress bar and a checklist — and
       you can cancel at any time. Small sites take seconds, sites with hundreds of
-      projects a few minutes.</li>
-    <li>Read the summary (usages, places, projects affected, members), the results
-      <strong>by area</strong> or <strong>by project</strong>, and — always — the
-      <strong>coverage notes</strong> at the bottom.</li>
+      spaces a few minutes. If the connection breaks, the scan waits up to five minutes
+      for Jira and then goes on where it stopped.</li>
+    <li>Read the summary (places, usages, spaces affected, members) and the results. They can be shown in three ways:
+      <strong>By area</strong>, <strong>By space</strong>, and <strong>What members can do</strong>, which puts
+      spaces with the same rights together. Always read the part <strong>What this scan cannot see</strong> below them.</li>
     <li>After one scan, every other group can be looked up <strong>instantly</strong>
       without scanning again. <em>Rescan site</em> refreshes the data.</li>
   </ol>
+  <p>
+    A <em>place</em> is one scheme, space, workflow, field, filter, board or similar. A <em>usage</em>
+    is one thing the group gets there, such as a permission or a role. One place can have several usages.
+    A scheme or workflow that no active space uses has no effect on your active spaces. The report says so and still counts
+    these usages, because the scheme can be put to use at any time. If your site has archived spaces or spaces in the trash,
+    the report names those that Jira still connects with a place: work items in an archived space can still be opened
+    through a link, and a space in the trash can be restored.
+  </p>
 
   <h3>All groups</h3>
   <p>
     The <strong>All groups</strong> tab lists every group of your site with its usage
-    count, from the same scan — sortable, filterable and exportable, with optional member
-    counts. Groups with <em>no usages found</em> are the starting point for a cleanup;
-    groups created by Atlassian (product access, admin groups) are marked, because they
-    are usually used in global permissions, which no API exposes. Places that still
-    reference a group which no longer exists — typically <code>membersOf()</code> in a
-    filter — are listed separately.
+    count, from the same scan: sortable, filterable and exportable. <em>Count members</em> adds the
+    number of members, so you can find empty and very small groups. <em>No usages found</em> shows
+    the groups to start a cleanup with, and the members of all groups on the list can be saved in one file.
+    Groups named like those Atlassian creates for app access and administration are marked, because they
+    usually hold <a href="#global">global permissions</a> as well, which no API exposes. Two more lists show
+    <strong>missing groups that are still named somewhere</strong>, for example in the JQL of a filter,
+    and <strong>Atlassian Teams and unknown IDs in JQL</strong>, which are usually fine. A group is only called missing when Jira
+    was asked for it once more and did not know it. Without an answer the list says <em>Could not verify</em>: the group may well exist.
+    If several deleted groups had the same name, the list shows their IDs, and each of them has a report of its own.
+  </p>
+  <p>
+    Was a group deleted and created again under the same name? Then settings can still hold the ID of the old one. Atlassian
+    <a href="https://support.atlassian.com/user-management/docs/delete-a-group/" rel="noopener">warns</a> that a new group can get the
+    rights that were left behind. Group Audit does not count such places for the new group, but its report names them, with a way to
+    the report of the old one. To find out what happens on your site, choose a member of the new group: Jira itself is asked what
+    this person can do, and a right that only the old group has is marked.
   </p>
 
   <h3>What is scanned</h3>
-  <ul>
-    <li><strong>Permission schemes</strong> — the group as a permission holder, attributed to the projects using the scheme</li>
-    <li><strong>Notification schemes</strong> — the group as a notification recipient, attributed to projects</li>
-    <li><strong>Project roles</strong> — the group as a role actor in every project, plus default role actors for future projects</li>
-    <li><strong>Issue security schemes</strong> — the group as a security-level member</li>
-    <li><strong>Filters</strong> — sharing and editing grants (all filters, via admin override), JQL that references the group via <code>membersOf(…)</code>, and filter subscriptions emailed to the group</li>
-    <li><strong>Dashboards</strong> — sharing and editing grants, as visible to your account (see coverage notes below)</li>
-    <li><strong>Product access</strong> — application-role access groups, incl. the default-for-new-users flag</li>
-    <li><strong>Group members</strong> — total, active and deactivated counts, and the full member list (Members tab)</li>
-  </ul>
+  <div class="tablewrap">
+  <table>
+    <tr><th>Area</th><th>What Group Audit finds</th></tr>
+    <tr><td>App access</td><td>Formerly product access: groups that give access to Jira or another Jira app, with a mark for the default group of new users</td></tr>
+    <tr><td>Permission schemes</td><td>Every permission granted to the group, with the spaces that use the scheme</td></tr>
+    <tr><td>Space roles</td><td>The roles the group has in each space, company-managed and team-managed, and what each role allows there: permissions, security levels, and other settings that name the role, such as transitions, emails and shared filters</td></tr>
+    <tr><td>Roles in new spaces</td><td>Roles the group gets in new spaces (Jira’s default members of a role). Team-managed spaces have roles of their own.</td></tr>
+    <tr><td>Work item security</td><td>Security levels that are open to the group</td></tr>
+    <tr><td>Workflows <em>(new)</em></td><td>Conditions, validators and other rules of transitions that name the group, also rules that set or check a group field, and status properties that reserve a permission for the group. The settings of rules from Marketplace apps are searched for group names and IDs</td></tr>
+    <tr><td>Custom fields <em>(new)</em></td><td>Group fields that are filled with the group by default, and user pickers that only offer its members</td></tr>
+    <tr><td>Notification schemes</td><td>Events the group is notified about</td></tr>
+    <tr><td>Filters</td><td>Sharing and editing (all filters, via admin override), JQL that names the group in <code>membersOf(…)</code>, in a group field or in an Assets query, and subscriptions emailed to the group</td></tr>
+    <tr><td>Boards <em>(new)</em></td><td>Board administrators, and the JQL of custom filters (formerly quick filters) and Kanban sub-filters</td></tr>
+    <tr><td>Service queues and request types <em>(new)</em></td><td>Queues in Jira Service Management whose JQL names the group, and request forms that fill a field with the group, for example the approvers. A form holds the name of the group: when no group has this name any more, customers cannot send the form. The All groups tab says so at the top</td></tr>
+    <tr><td>Dashboards</td><td>Sharing and editing, as visible to your account</td></tr>
+    <tr><td>Automation flows <em>(new)</em></td><td>Only if you load Jira’s export file, see <a href="#automation">below</a></td></tr>
+    <tr><td>Global permissions <em>(new)</em></td><td>Only if you paste the page that shows them, see <a href="#global">below</a></td></tr>
+    <tr><td>Members</td><td>Total, active and deactivated accounts, and the full member list (Members tab)</td></tr>
+    <tr><td>Access <em>(new)</em></td><td>For <a href="#access">Check access</a>: who holds which permission in each space, also “any logged-in user”, “public” and single people</td></tr>
+  </table>
+  </div>
+
+  <h3 id="automation">Automation flows <em>(new)</em></h3>
   <p>
-    Grants to “the group in a custom field” (permission schemes, notification schemes,
-    issue security levels) are listed under <em>Manual check required</em> — which group
-    that is depends on issue data, so the app never guesses.
+    Atlassian does not let apps read automation flows. You can add them to the report with Jira’s own export file:
+  </p>
+  <ol>
+    <li>In Jira, open <em>Settings → System → Automation flows</em> and choose
+      <em>More actions (•••) → Export flows</em>. Jira saves one JSON file with all flows of the site.</li>
+    <li>In Group Audit, click <strong>Load automation export</strong>, below the results of a group or on the All groups tab.</li>
+    <li>Every flow that uses the group now appears as one more area of the report, in the exports, in plans and in comparisons.
+      If a setting of a flow holds the same text as the name, for example a chat channel, the report asks you to check it: the text can
+      mean something else. Names in the plain text of emails and comments are ignored.</li>
+  </ol>
+  <p>
+    The file is read in your browser only. It is not uploaded, and it is forgotten when you close the page.
+    Flows you change after the export are not included, so export again before you decide.
   </p>
 
-  <h3>What is not scanned (coverage notes)</h3>
-  <p>Every report discloses its limits — in the app and in every export:</p>
+  <h3 id="global">Global permissions <em>(new)</em></h3>
+  <p>
+    Global permissions such as <em>Administer Jira</em> or <em>Make bulk changes</em> apply to the whole site.
+    No app can read which groups have them. You can add them by copying the page that shows them:
+  </p>
+  <ol>
+    <li>In Jira, open <em>Settings → System → Global permissions</em>. Click into the page, select everything
+      (<kbd>Ctrl</kbd>+<kbd>A</kbd> or <kbd>⌘</kbd>+<kbd>A</kbd>) and copy it.</li>
+    <li>In Group Audit, click the field under <strong>Global permissions</strong> and paste. You find it below the results of a
+      group, on the All groups tab, in a plan once you have chosen what to do, and under Check access when a space, a person or a permission is open.</li>
+    <li>The global permissions of a group now appear in its report, in the exports, in plans and comparisons, and under
+      <a href="#access">Check access</a>.</li>
+  </ol>
+  <p>
+    Group Audit takes only the names of the permissions and groups from the page and forgets everything else at once. Nothing is uploaded, and
+    the names are gone when you close the page. If a part of the page is missing in your copy, Group Audit says which one. Copy the page again after you changed something there.
+  </p>
+
+  <h3 id="coverage">What this scan cannot see</h3>
+  <p>Every report names its limits, on the page and in every export. There are two kinds:</p>
+  <p><strong>On your site: check these yourself.</strong> Things Group Audit found but cannot resolve, each with a link. For example:</p>
   <ul>
-    <li>Global permission grants (Jira Cloud exposes no API that lists their holders)</li>
-    <li>Automation rules, workflow conditions and validators, and Jira Service Management approval steps that name a group</li>
-    <li>Board and sprint permissions, comment and worklog visibility restrictions</li>
-    <li>Values of group-picker custom fields on issues</li>
-    <li>Archived projects and archived dashboards, JSM organizations and portal access</li>
-    <li>Issue security schemes of team-managed projects (the Jira API only exposes
-      members for company-managed schemes; affected schemes are named in a coverage
-      note when present)</li>
-    <li>Projects whose app access has been revoked (cannot be scanned for roles)</li>
-    <li><strong>Dashboards:</strong> Jira’s dashboard search has no admin override, so
-      it returns only dashboards visible to <em>your</em> account. If you are a member
-      of the audited group, that covers everything shared with it; if not, the report
-      says so in a coverage note.</li>
-    <li><strong>Filter subscriptions:</strong> subscriptions are per-user schedules and
-      are checked as visible to your account — subscriptions created by other users may
-      not be visible to you. Every report says so in a coverage note.</li>
+    <li>Permissions, notifications, security levels or transitions for “the group chosen in a field”. Which group that is depends on the work item.</li>
+    <li>Approval steps that take their approver groups from a field.</li>
+    <li>Rules of Marketplace apps in workflows. An app can keep its settings where Jira does not show them.</li>
+    <li>User pickers for several people. Jira does not show apps whether they are limited to a group.</li>
+    <li>Request types that are limited to certain groups. Jira shows that there is a limit, but not which groups.</li>
+    <li>Service spaces where you are not an agent (queues) or not an admin (hidden fields of request forms), and the filters of other people’s private boards.
+      Without a Jira license of your own, Jira may not show you any boards.</li>
+    <li>Archived and deleted spaces.</li>
+  </ul>
+  <p><strong>Limits of every scan.</strong> What this app does not read:</p>
+  <ul>
+    <li>Global permissions, unless you paste the page that shows them (Jira Cloud has no API that lists who holds them)</li>
+    <li>Automation flows, unless you load the export file</li>
+    <li>Jira’s settings: permissions for plans, who may manage automation flows, who may use custom space templates,
+      custom links in the app navigator, webhooks, and the settings of Marketplace apps</li>
+    <li>Spaces and shared views: JQL in swimlanes, card colors and reports, Product Discovery views, sharing of plans,
+      forms limited to groups, comment and worklog restrictions, values of group fields on work items,
+      dashboards of the new type and archived dashboards</li>
+    <li>What a space role is needed for in automation flows, in restricted comments and work logs, and in JQL</li>
+    <li>Jira Service Management and Assets: JQL in service level agreements, change approvers of services, private status pages,
+      organizations and customer access, roles and permissions in Assets, and Assets attributes that hold a group</li>
+    <li>Security schemes of team-managed spaces, and spaces whose app access has been revoked</li>
+    <li>Everything outside Jira. The same group can give access to Confluence or other Atlassian apps, fill a team, or be named in
+      goals, Rovo access and other settings of Atlassian Administration</li>
+    <li><strong>Dashboards</strong> that are shared only with a group you are not in. Jira does not show them to you, and the report says so</li>
+    <li><strong>Filter subscriptions</strong> of other people, as far as Jira does not show them to you</li>
   </ul>
 
   <div class="panel">
     <strong>Rule of thumb:</strong> a report is a decision aid, not a green light.
-    Read the coverage notes, and never delete a group based on an
+    Read what the scan cannot see, and never delete a group based on an
     <em>incomplete</em> report.
   </div>
 
-  <h2>3. Exports</h2>
+  <h2 id="plan">3. Plan a change <em>(new)</em></h2>
   <p>
-    The <strong>Export</strong> menu of a group report offers <strong>Download CSV</strong>
-    (audit evidence), <strong>Download JSON</strong> (for scripts), <strong>Copy summary</strong>
-    (plain text for a change ticket or an email), <strong>Copy CSV</strong> and
-    <strong>Print or save as PDF</strong>. The Members tab exports the member list, the
-    All groups tab the overview. CSV files are UTF-8 with BOM (they open correctly in
-    Excel, Google Sheets and Numbers); values that could be interpreted as spreadsheet
-    formulas are prefixed with an apostrophe on purpose (formula-injection protection).
+    The tab <strong>Plan a change</strong> of a group turns the report into a work list. Choose what you want to do:
+    <em>Rename it</em>, <em>Merge it into another group</em> or <em>Delete it</em>. Group Audit then lists the steps
+    in the right order, with every place, a link, what to do there, and who owns the filter or dashboard.
+    Group Audit does not change anything itself.
   </p>
+  <ul>
+    <li><strong>Rename.</strong> Most places follow a new name by themselves, because Jira keeps the ID of the group there.
+      The plan lists the others: filters, boards and queues with the name of the group in <code>membersOf(…)</code> (Atlassian refuses the new name because of them),
+      what would fail after the rename, such as JQL in automation flows, and what has to be fixed afterwards. For JQL with <code>membersOf(…)</code> it gives you the finished text with the
+      ID of the group in place of its name. JQL with the ID works before and after the rename, and also after the next one.
+      Group fields and Assets queries in JQL need the new name, so the plan changes them after the rename.
+      Request forms that fill in the group come right after it, because until then customers cannot send them.
+      Should Atlassian still refuse the new name, a place that the scan cannot see holds the old one, for example a swimlane of a board. The message says what kind of setting it is.</li>
+    <li><strong>Merge.</strong> What the members gain, who is not in the other group yet, and the finished JQL with the other group.</li>
+    <li><strong>Delete.</strong> What depends on the group, which app the members lose without it, where it gives rights that not everybody has,
+      and where nobody else is left: a space or a security level that only this group can see, a space that only it administers,
+      or a role that a transition waits for. A sentence that begins with “Maybe” is a question for you: the scan could not
+      settle it, and the plan says why.
+      Then a pause of two weeks with an empty group before the deletion, because that can still be undone. What a query should say
+      without the group is your decision, so the plan shows its JQL but proposes no new one.</li>
+  </ul>
+  <p>
+    When a group is deleted, nobody can open the comments and work logs that only this group could see. The plan for a merge or
+    a deletion says so, and shows the request to Jira’s REST API that hands them to another group.
+  </p>
+  <p>
+    <em>Copy as checklist</em> puts the plan as text on the clipboard, for a ticket. <em>Work list (CSV)</em> has one line for
+    each thing to do, with columns to tick off. A plan can only be as complete as the scan: it tells you when the scan had errors,
+    when automation flows or global permissions are not part of it, and what you still have to check by hand.
+  </p>
+
+  <h2 id="access">4. Check access <em>(new)</em></h2>
+  <p>The tab <strong>Check access</strong> starts from the other side. It uses the same scan and answers three questions.</p>
+  <ul>
+    <li><strong>Who can get into a space?</strong> The list shows for every space whether only certain groups and people can
+      see it, everybody with access to an app, every logged-in user or anyone on the web, and how many groups and single people
+      have rights of their own there. Open a space to see each of them, what they can do and through which role.
+      <strong>Person by person</strong> also lists the people behind the groups, one line for each, with what they can do and why.
+      <em>Status unknown</em> means that Jira did not say whether an account is still active. The account may have been deleted.</li>
+    <li><strong>What can a person do?</strong> Search a person by name, email address or account ID. If somebody hides their email
+      address, Jira only finds it when you type it in full. You see their groups, the
+      spaces they can see, what they can do there and why: through which group, which role, or because every logged-in user can.</li>
+    <li><strong>Who has a permission?</strong> Choose a permission, for example to administer spaces or to delete work items. You see every
+      group and person that has it, in which spaces, and through which role.</li>
+  </ul>
+  <p>
+    What is set is not always in effect: somebody without access to the app, for example, cannot use most rights. That is why Group Audit
+    asks Jira itself what a person can do. Rights without effect are listed separately. In a space with many people, click
+    <em>Ask Jira about … people</em> to start that. When Jira gives no answer, the page shows what is set and says that Jira did
+    not confirm it. <em>Ask again</em> repeats the question.
+  </p>
+  <p>
+    All lists can be saved as CSV. Some things are not part of them. Security levels can restrict single work items further.
+    Jira administrators can administer every space, also when they are not on its list. Apps have a role of their own in every space, which is left out. Customers of a service space
+    see their own requests in its portal or on its support website; that does not count as access here.
+  </p>
+
+  <h2 id="compare">5. Compare <em>(new)</em></h2>
+  <h3>What changed since an earlier scan</h3>
+  <p>
+    Group Audit stores nothing, so you keep the earlier state yourself: in the group report choose
+    <em>Export → Download JSON</em>. Later, scan again, open the <strong>Compare</strong> tab of the same group and load
+    the file. You see what is new, removed and changed, and how many usages are the same. Changed also means: a scheme is used by other
+    spaces now, or a role allows something else than before. This helps after a cleanup and at the
+    next access review. JSON files saved by version 3 work too. They hold no workflows, boards, queues and custom fields, and not what
+    a role allows, so these are left out of the comparison.
+  </p>
+  <p>
+    For the whole site, use <em>All groups → Export → Snapshot (JSON)</em> and later <em>Compare with a snapshot</em>.
+    That also shows new, deleted and renamed groups, spaces that have become open to all or were closed,
+    and what every logged-in user, or anyone on the web, can do in a space now and could not do before.
+  </p>
+  <p>
+    New rights that let people change a space or other people’s work stand at the top of the comparison with a snapshot. When you compare
+    one group, they are marked in the list.
+  </p>
+  <h3 id="members-then">Who joined and who left</h3>
+  <p>
+    Jira does not tell when somebody joined a group. If you save the members today, you can see the changes next time:
+    in the tab <strong>Members</strong> of a group, choose <em>Members (CSV)</em>, and later <em>Compare with an earlier list</em> with that file.
+    You see who joined, who left, and whose account was deactivated or is active again. For many groups at once, use
+    <em>All groups → Save the members of … groups (CSV)</em> and later <em>Compare with an earlier list</em> on the same page. That also shows
+    which groups are gone and which are not in the file. Files saved by version 3 work too.
+  </p>
+  <p>
+    The page first loads up to 1,000 members of a group. If there are more, the button is called <em>All … members (CSV)</em> and reads the rest before it
+    saves. With a filter you save only the people it finds, and the file says so. When one of the two lists is not complete, the result
+    says <em>No change was found, but …</em>: that does not mean that nothing changed.
+  </p>
+  <h3>What one group has and another one does not</h3>
+  <p>
+    Open <em>Compare → With another group</em>. The page lists what only the first group has,
+    what only the second one has, and what both have in a different way. Queries and flows that name both groups are listed
+    separately: they have to be edited before one of the groups is deleted or renamed.
+  </p>
+  <h3>How careful the comparison is</h3>
+  <ul>
+    <li>Areas that only one of the two scans covered are left out, and the page names them.</li>
+    <li>An entry is marked <strong>Uncertain</strong> when one of the scans had errors there, or when Jira did not show the place
+      to one of the two admins. It may not be a real change.</li>
+    <li>Places are recognised by their ID. A renamed filter, space or scheme is not a change. Groups and people are recognised
+      by their ID as well. A group that was deleted and created again under the same name has a new ID, and the page says so.
+      When a group was renamed and its old name now belongs to another one, the old list stays with the renamed group.</li>
+    <li>A file of another Jira site is refused. Lists of members are the exception if this site has one of the groups in them, because
+      the sites of one organization can share groups.</li>
+  </ul>
+
+  <h2 id="exports">6. Exports</h2>
   <div class="tablewrap">
   <table>
-    <tr><th>Column</th><th>Meaning</th></tr>
-    <tr><td>Surface</td><td>Where the group is used (e.g. “Permission scheme”, “Filter JQL”) — plus the special rows “Group members”, “Manual check required”, “Scan error” and “Coverage note”</td></tr>
-    <tr><td>Location</td><td>The scheme, project, filter or dashboard name</td></tr>
-    <tr><td>Detail</td><td>The specific grant, event, role or note</td></tr>
-    <tr><td>Projects</td><td>Affected projects; “unknown (lookup failed)” or “(list may be incomplete)” when attribution data could not be fully read — never silently empty</td></tr>
-    <tr><td>Link</td><td>Deep link to the place in Jira (or admin.atlassian.com for product access)</td></tr>
-    <tr><td>Group / Group ID</td><td>The audited group (audit metadata on every row)</td></tr>
-    <tr><td>Scanned at (UTC)</td><td>ISO timestamp of the scan</td></tr>
-    <tr><td>Site</td><td>Your Jira site URL</td></tr>
-    <tr><td>Scan status</td><td><code>Complete (see coverage notes)</code> — every report carries at least the standing coverage notes — or <code>INCOMPLETE — n checks failed</code></td></tr>
+    <tr><th>Where</th><th>Export</th><th>For</th></tr>
+    <tr><td>Group report</td><td>Download CSV, Copy CSV</td><td>Spreadsheets and audit evidence</td></tr>
+    <tr><td>Group report</td><td>Download JSON</td><td>Scripts, and a later comparison</td></tr>
+    <tr><td>Group report</td><td>Copy summary</td><td>Plain text for a change ticket or an email</td></tr>
+    <tr><td>Group report, All groups, Check access</td><td>Print or save as PDF</td><td>The view that is open. What is folded is printed in full. Of very many groups or members, you get as many as you have opened or loaded, and the page says so</td></tr>
+    <tr><td>Members</td><td>Members (CSV), All … members (CSV)</td><td>User access reviews, and a later comparison</td></tr>
+    <tr><td>Members, All groups</td><td>Changes (CSV), after a comparison with an earlier list</td><td>Who joined, who left, who was deactivated</td></tr>
+    <tr><td>Plan a change</td><td>Work list (CSV), Copy as checklist</td><td>Working through a change, or handing it over</td></tr>
+    <tr><td>Plan a change</td><td>Missing members (CSV)</td><td>Who still has to be added before a merge</td></tr>
+    <tr><td>Plan a change</td><td>Save the members (CSV)</td><td>Who to add again if something goes wrong. Atlassian cannot import the file, so this is done by hand or with a script</td></tr>
+    <tr><td>Compare</td><td>Changes (CSV), Comparison (CSV)</td><td>Proof of a cleanup, and what two groups have in common</td></tr>
+    <tr><td>Check access</td><td>Access list (CSV)</td><td>Who can do what, for one space or for all on the list</td></tr>
+    <tr><td>Check access</td><td>These people (CSV)</td><td>Every person behind the groups of a space, and what they can do there</td></tr>
+    <tr><td>Check access</td><td>Access of this person (CSV)</td><td>What one person can do in each space, and why</td></tr>
+    <tr><td>Check access</td><td>This list (CSV)</td><td>Every group, and every person added directly, that has a certain permission, and where</td></tr>
+    <tr><td>All groups</td><td>Overview (CSV)</td><td>One line per group with its counts</td></tr>
+    <tr><td>All groups</td><td>All usages (CSV)</td><td>Every usage of every group in one file</td></tr>
+    <tr><td>All groups</td><td>Save the members of … groups (CSV)</td><td>One file for the access review of many groups</td></tr>
+    <tr><td>All groups</td><td>Snapshot (JSON)</td><td>A later comparison of the whole site</td></tr>
   </table>
   </div>
   <p>
-    If any check failed, the filename carries an <code>-INCOMPLETE</code> suffix and
+    CSV files are UTF-8 with BOM. The values are separated by commas, or by semicolons if your browser is set to a language that
+    writes 1,5 instead of 1.5, such as German or French, because Excel expects them there. If Excel still shows everything in
+    one column, open the file with <em>Data → From Text/CSV</em>. A script should accept both, or use the JSON files.
+  </p>
+  <p>
+    Values that a spreadsheet could read as a
+    formula get an apostrophe in front, on purpose (protection against formula injection). A cell holds up to 32,000 characters,
+    which is about 1,000 names of spaces. Of a longer list the file says how many are left out.
+    In the JSON files, keys such as <code>projects</code> keep Jira’s old words, so existing scripts go on working.
+  </p>
+  <h3>Columns of the report CSV</h3>
+  <div class="tablewrap">
+  <table>
+    <tr><th>Column</th><th>Meaning</th></tr>
+    <tr><td>Area</td><td>How the group is used, for example “Permission scheme”, “Filter JQL” or “Workflow condition”. Special rows: “Group members”, “Manual check required”, “Scan error” and “Coverage note”</td></tr>
+    <tr><td>Place</td><td>The name of the scheme, space, workflow, field, filter, board, queue or dashboard</td></tr>
+    <tr><td>Details</td><td>The permission, event, role, transition or note</td></tr>
+    <tr><td>Spaces</td><td>Affected spaces, or a note such as “All spaces”, “Not used by any space” or “Not used by any active space”. It says “unknown (lookup failed)” or “(list may be incomplete)” when the spaces could not be fully read, and is never silently empty in that case</td></tr>
+    <tr><td>Link</td><td>Link to the place in Jira (admin.atlassian.com for app access)</td></tr>
+    <tr><td>Group, Group ID</td><td>The audited group, on every row</td></tr>
+    <tr><td>Scanned at (UTC)</td><td>ISO timestamp of the scan</td></tr>
+    <tr><td>Site</td><td>Your Jira site URL</td></tr>
+    <tr><td>Scan status</td><td><code>Complete (see coverage notes)</code>, <code>INCOMPLETE — n checks failed</code> (with one failure: <code>1 check failed</code>), <code>Complete, but Jira did not send everything (see coverage notes)</code> when Jira counted more than it sent, for example 40 of 160 filters (those places are the first of the manual checks), or <code>Group not in the scan (see coverage notes)</code> when the group was not in Jira’s list during the scan</td></tr>
+    <tr><td>What the role allows</td><td>For space roles: the permissions the role has in that space, and what else it is needed for, such as security levels, transitions and emails. If a part of that could not be read, the cell says which (new in version 4)</td></tr>
+  </table>
+  </div>
+  <p>
+    Before version 4, the first four columns were called <em>Surface</em>, <em>Location</em>, <em>Detail</em> and
+    <em>Projects</em>. Their order has not changed, and the new column is the last one. If a script reads the columns by
+    their names, change these four names there.
+  </p>
+  <p>
+    If any check failed, the file name ends in <code>-INCOMPLETE</code> and
     each failure appears as a “Scan error” row. If the member count could not be read,
     the “Group members” row says so instead of being left out.
   </p>
 
-  <h2>4. Asking in Rovo (version 3.1)</h2>
+  <h2 id="rovo">7. Asking in Rovo</h2>
   <p>
     If your site has Atlassian Rovo, you can ask Group Audit in chat instead of
     opening the admin page. The answers come from the same scan engine and carry
-    the same links, coverage notes and “incomplete” warnings.
+    the same links, coverage notes and “incomplete” warnings. Automation export files, global permissions,
+    comparisons with an earlier scan and <em>Check access</em> are only available on the admin page.
   </p>
   <ol>
     <li>In a group report, click <strong>Ask Rovo</strong> (next to Export). Rovo
@@ -161,49 +385,58 @@
       <ul>
         <li><em>Where is the group jira-software-users used?</em></li>
         <li><em>Which groups have no usages and could be cleaned up?</em></li>
+        <li><em>Can I delete sales-emea, sales-old and contractors-2024?</em></li>
+        <li><em>What do I have to change before I rename the group jira-users-old?</em></li>
+        <li><em>What would people lose if I merge sales-emea into sales?</em></li>
         <li><em>Who is in the group finance-approvers?</em></li>
       </ul></li>
     <li>The first time, Atlassian asks you to allow the app to act on your behalf.
-      After that the agent answers with a one-line verdict, the findings by area
-      with links, and a checklist of what to change before you delete or rename
-      the group.</li>
+      After that the agent answers with a one-line verdict and the findings by area
+      with links. Ask it for the steps, and it gives you those of the tab <a href="#plan">Plan a change</a>
+      (up to 40 places, without automation flows and global permissions).</li>
   </ol>
   <h3>What to know</h3>
   <ul>
     <li><strong>Jira administrators only.</strong> Anyone else gets a refusal and
       no data, even if they can open the agent.</li>
     <li><strong>Exact group names.</strong> The agent answers only for an exact
-      name. For a near match it asks <em>“Did you mean …?”</em> and waits for you;
-      it never picks a similar group on its own.</li>
+      name or a group ID. For a near match it asks <em>“Did you mean …?”</em> and waits for you;
+      it never picks a similar group on its own. When several groups fit, for example because they only differ in upper and lower case, it lists them.</li>
     <li><strong>Read-only.</strong> The agent cannot change, delete or create
       anything, and it says so when asked.</li>
-    <li><strong>Time limit.</strong> One answer may scan for at most 35 seconds and
-      1,500 Jira requests. On very large sites that may not be enough; the answer
-      is then marked <em>incomplete</em> and tells you to run the scan on the admin
-      page, which has no such limit.</li>
+    <li><strong>Limits.</strong> One answer has about 40 seconds, 1,500 Jira requests and a part of
+      the hourly request limit that Atlassian gives the app and that all its customers share. On large sites that may not be enough; the answer
+      is then marked <em>incomplete</em>, says why, and tells you to run the scan on the admin
+      page, which has no time limit. An answer lists up to 40 places, 40 groups without usages or 60 names of members of a kind, and says how
+      many it leaves out.</li>
+    <li><strong>Several groups.</strong> Name all of them in one question, for example from a clean-up ticket. One scan then
+      answers for up to 25 groups. The admin page shows all groups of the site after one scan.</li>
     <li><strong>“No usages found” is not “safe to delete”.</strong> The agent uses
       the same wording as the report and lists what still has to be checked by
       hand.</li>
   </ul>
-  <h3>The three tools</h3>
+  <h3>The five tools</h3>
   <div class="tablewrap">
   <table>
     <tr><th>Tool</th><th>What it returns</th></tr>
-    <tr><td><code>find-group-usage</code></td><td>Every place one group is used, by area, with links, affected projects, member counts and the coverage notes</td></tr>
-    <tr><td><code>list-group-usage</code></td><td>All groups of the site: groups with no usages found, the most used groups, and places that still reference a group that no longer exists</td></tr>
+    <tr><td><code>find-group-usage</code></td><td>Where one group is used, by area, with links, affected spaces, member counts, what the members lose without it, and the coverage notes</td></tr>
+    <tr><td><code>plan-group-change</code> <em>(new)</em></td><td>The steps to rename, merge or delete a group, in the right order, with the finished JQL for a rename or a merge</td></tr>
+    <tr><td><code>list-group-usage</code></td><td>All groups of the site: groups with no usages found, the most used groups, and places that still name a group that was deleted or renamed. Or the usage of several named groups (new)</td></tr>
+    <tr><td><code>compare-groups</code> <em>(new)</em></td><td>What people lose and gain when they move from one group to another, for example before a merge, and which queries name both groups</td></tr>
     <tr><td><code>get-group-members</code></td><td>Who is in a group: people, app and bot accounts, and deactivated accounts that are still members</td></tr>
   </table>
   </div>
   <p>
+    Every scan result also says what the scan could not see and what to check by hand.
     The same tools are packaged as a skill (<code>group-usage-audit</code>) for
     your own agents in Rovo Studio.
   </p>
   <h3>External AI clients (MCP)</h3>
   <p>
-    The three tools can also be offered to MCP-compatible AI clients through
+    The five tools can also be offered to MCP-compatible AI clients through
     Atlassian’s MCP server. This is <strong>off by default</strong>. A site or
     organization admin turns it on per installation: <em>Atlassian Administration →
-    Apps → Sites → your site → Connected apps → Group Audit → Details</em>, then
+    Apps → Sites → your site → Connected apps</em>, then <em>View app details</em> next to Group Audit, and
     enable the tools. Each user then connects their client to
     <code>https://mcp.atlassian.com/forge/aa56989c-0930-4df2-8892-72849d776a22</code>
     and approves access in Atlassian’s consent screen. Read that screen before
@@ -215,50 +448,89 @@
     then delivered to the client the user connected.
   </p>
 
-  <h2>5. Permissions &amp; security</h2>
+  <h2 id="permissions">8. Permissions &amp; security</h2>
   <ul>
-    <li>All scopes are granular <strong>read-only</strong> scopes — deliberately not
+    <li>All scopes are granular <strong>read-only</strong> scopes, deliberately not
       the broad “Administer Jira” permission. The app cannot change or delete anything.</li>
     <li>No storage, no egress, no analytics: the app runs entirely on Atlassian
-      infrastructure (<em>Runs on Atlassian</em>) and sends nothing to us or to any
-      server outside Atlassian. Details: <a href="../privacy.html">privacy policy</a>.</li>
+      infrastructure (<em>Runs on Atlassian</em>), and its page in Jira sends nothing from your Jira to us or to any
+      server outside Atlassian. If you ask in Rovo, or your organization allows an external AI client, the answers go there:
+      see section 4 of the <a href="../privacy.html">privacy policy</a>.</li>
     <li>Your permissions, always: on the admin page every Jira request is made from
       the page with <em>your</em> permissions (Forge <code>requestJira</code>). The
       Rovo tools run on Atlassian Forge on behalf of the person asking and answer
       Jira administrators only. Either way the app can never see more than you can.
       Details: <a href="../security/">security page</a>.</li>
   </ul>
+  <h3>New in version 4: six read permissions</h3>
+  <div class="tablewrap">
+  <table>
+    <tr><th>Scope</th><th>What it is used for</th></tr>
+    <tr><td><code>read:workflow:jira</code></td><td>Rules of transitions and properties of statuses that name a group, and the spaces that use the workflow</td></tr>
+    <tr><td><code>read:field.default-value:jira</code></td><td>Groups filled in by default, and user pickers limited to a group</td></tr>
+    <tr><td><code>read:board-scope:jira-software</code></td><td>The list of boards, and the groups that administer them</td></tr>
+    <tr><td><code>read:board-scope.admin:jira-software</code></td><td>The JQL of custom filters and Kanban sub-filters</td></tr>
+    <tr><td><code>read:queue:jira-service-management</code></td><td>The JQL of service queues</td></tr>
+    <tr><td><code>read:requesttype:jira-service-management</code></td><td>Which request types are restricted, and groups that request forms fill in</td></tr>
+  </table>
+  </div>
 
-  <h2>6. Troubleshooting</h2>
+  <h2 id="troubleshooting">9. Troubleshooting</h2>
   <h3>“Incomplete scan” banner</h3>
   <p>
-    One or more checks could not finish — usually Jira rate limiting on very large
-    instances or a transient Jira error. The failed checks are listed in the banner
+    One or more checks could not finish, usually because Jira limits the number of requests on very large
+    sites or had a short problem. The failed checks are listed in the banner
     and as “Scan error” rows in the CSV. <strong>Fix:</strong> run the scan again
     (off-peak hours help on big sites). Never act on an incomplete report alone.
   </p>
+  <h3>“Jira could not be read”</h3>
+  <p>
+    Nothing could be read at all, for example because the connection was lost. Check it and click <em>Try again</em>.
+    Results of an earlier scan stay on the page until then. When the connection only breaks during a scan, the
+    scan waits up to five minutes and goes on by itself.
+  </p>
+  <h3>“The file could not be saved”</h3>
+  <p>The file is probably larger than your browser can handle. Choose fewer groups or spaces with the filter, or save the report of a single group.</p>
+  <h3>“Jira did not let Group Audit read on your behalf”</h3>
+  <p>Reload the page and choose <em>Allow access</em> when Jira asks. The app reads Jira with your own permissions and needs that approval once.</p>
+  <h3>“This file could not be used”</h3>
+  <p>
+    The text below the headline says why. For automation flows, choose the JSON file that <em>Export flows</em> in Jira saved.
+    For a comparison with an earlier scan, choose a JSON file from <em>Download JSON</em> or <em>Snapshot (JSON)</em>; the CSV of a report cannot be compared.
+    For <em>Compare with an earlier list</em>, choose the CSV file with the members. A spreadsheet program can damage account IDs
+    and letters such as “é” or “ł” when it saves the file again; use the file as Group Audit saved it.
+    Files of another Jira site are refused, see <a href="#compare">section 5</a>.
+  </p>
+  <h3>“This could not be used” after pasting</h3>
+  <p>
+    The text below the headline says why. Copy the page <em>Global permissions</em> in the browser itself, not from a document or a chat, because
+    Group Audit needs the table with its links. If the page of another Jira site was copied, open the one of this site.
+  </p>
   <h3>“No active license”</h3>
-  <p>The trial or subscription is inactive. A Jira admin can manage it under <em>Apps → Manage your apps</em>.</p>
+  <p>The trial or subscription has ended. A site or organization admin can renew it in
+    <em>Atlassian Administration → Apps → Sites → your site → Connected apps</em>, next to Group Audit. The message has a link to that list.</p>
   <h3>“The site address could not be determined”</h3>
   <p>Reload the page. Result links and the CSV link column need the site address; everything else works without it.</p>
   <h3>“You need permission to browse users and groups”</h3>
-  <p>The group search uses your own Jira permissions. Jira administrators normally have them; check the <em>Browse users and groups</em> global permission.</p>
+  <p>The search for groups and people uses your own Jira permissions. Jira administrators normally have them; check the <em>Browse users and groups</em> global permission.</p>
   <h3>Scan takes a while on a large site</h3>
   <p>
-    The app reads at most eight things at once and backs off whenever Jira asks it to,
-    so it never degrades your instance. Sites with hundreds of projects take a few
+    The app reads up to sixteen things at once, and fewer as soon as Jira asks it to slow down.
+    Sites with hundreds of spaces take a few
     minutes; the progress bar shows where it is, and you can cancel at any time.
   </p>
-
   <h3>The agent says the scan is incomplete</h3>
   <p>
-    The answer says why. If the site is too large for one chat answer, run the
-    scan on the admin page (<em>Jira settings → Apps → Group Audit</em>), which has
-    no time limit. If the app paused to stay inside Jira’s rate limit, try again in
-    an hour or use the admin page, which is not affected.
+    The answer says why. If the site is too large for one chat answer, or there was not enough time, run the
+    scan on the admin page (<em>Settings (⚙) → Marketplace apps → Group Audit</em>), which has
+    no time limit. If the app paused to stay inside Jira’s rate limit, try again in an hour at the latest,
+    or try the admin page, which reads Jira with your own browser. If Jira stopped answering, try again in a few minutes.
   </p>
   <h3>The agent says it is for Jira administrators only</h3>
-  <p>The Rovo tools answer only people with the <em>Administer Jira</em> global permission. This cannot be changed.</p>
+  <p>
+    The Rovo tools answer only people with the <em>Administer Jira</em> global permission. This cannot be changed.
+    If the agent says that Jira did not tell whether you are an administrator, Jira was busy: try again in a few minutes.
+  </p>
   <h3>There is no “Ask Rovo” button</h3>
   <p>The button appears only on sites where Rovo is enabled. The admin page works the same without it.</p>
 
