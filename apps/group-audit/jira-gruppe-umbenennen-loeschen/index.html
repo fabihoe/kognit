@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jira-Gruppe umbenennen oder löschen: Wo wird sie verwendet?</title>
+<meta name="description" content="Jira Cloud zeigt nicht, wo eine Gruppe verwendet wird, und lehnt beim Umbenennen den neuen Namen oft ab. Alle Fundstellen, die Lösung und eine Checkliste.">
+<link rel="canonical" href="https://arbeitstyp.de/apps/group-audit/jira-gruppe-umbenennen-loeschen/">
+<link rel="alternate" hreflang="de" href="https://arbeitstyp.de/apps/group-audit/jira-gruppe-umbenennen-loeschen/">
+<link rel="alternate" hreflang="en" href="https://arbeitstyp.de/apps/group-audit/where-is-a-group-used-in-jira-cloud/">
+<link rel="alternate" hreflang="x-default" href="https://arbeitstyp.de/apps/group-audit/where-is-a-group-used-in-jira-cloud/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Jira-Gruppe umbenennen oder löschen: Wo wird sie verwendet?">
+<meta property="og:description" content="Alle Stellen, an denen eine Jira-Gruppe stecken kann, die Lösung für den Fehler beim Umbenennen und eine Checkliste vor dem Löschen.">
+<meta property="og:url" content="https://arbeitstyp.de/apps/group-audit/jira-gruppe-umbenennen-loeschen/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Jira-Gruppe umbenennen oder löschen: Wo wird sie verwendet?",
+  "description": "Alle Stellen, an denen eine Jira-Gruppe stecken kann, die Lösung für den Fehler beim Umbenennen und eine Checkliste vor dem Löschen.",
+  "inLanguage": "de",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "author": { "@type": "Person", "name": "Fabian Hönes" },
+  "publisher": { "@type": "Organization", "name": "Arbeitstyp", "url": "https://arbeitstyp.de/" },
+  "mainEntityOfPage": "https://arbeitstyp.de/apps/group-audit/jira-gruppe-umbenennen-loeschen/"
+}
+</script>
+<style>
+  :root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#1868db; }
+  @media (prefers-color-scheme: dark) {
+    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#669df1; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
+  main { max-width:720px; margin:0 auto; padding:48px 20px 64px; }
+  h1 { font-size:1.75rem; line-height:1.25; margin:0 0 8px; }
+  .meta { color:var(--muted); font-size:0.9rem; margin:0 0 28px; }
+  h2 { font-size:1.25rem; margin:38px 0 8px; }
+  h3 { font-size:1.05rem; margin:24px 0 6px; }
+  ul, ol { padding-left:22px; margin:8px 0; }
+  li { margin:6px 0; }
+  p { margin:10px 0; }
+  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:20px 0; }
+  .panel p:first-child { margin-top:0; }
+  .panel p:last-child { margin-bottom:0; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.86em; background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; overflow-wrap:anywhere; }
+  .panel code { background:var(--bg); }
+  pre { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:0.85em; line-height:1.5; }
+  pre code { background:none; border:0; padding:0; white-space:pre-wrap; }
+  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:0.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:7px 8px; border-bottom:1px solid var(--border); }
+  th { color:var(--muted); font-weight:600; }
+  .tablewrap { overflow-x:auto; }
+  @media (max-width:560px) {
+    table, tbody, tr, td { display:block; }
+    tr:first-child { display:none; }
+    tr { border-bottom:1px solid var(--border); padding:8px 0; }
+    td { border:0; padding:2px 0; }
+    td:first-child { font-weight:600; }
+  }
+  footer { max-width:720px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Jira-Gruppe umbenennen oder löschen: Finde zuerst heraus, wo sie verwendet wird</h1>
+  <p class="meta">Jira Cloud · Stand Dezember 2026 · Geschrieben vom Entwickler von <a href="../" hreflang="en">Group Audit for Jira</a>. Für diese Anleitung brauchst du die App nicht.<br><a href="../where-is-a-group-used-in-jira-cloud/" lang="en" hreflang="en">English</a></p>
+
+  <p>
+    Jira Cloud zeigt dir nicht, wo eine Gruppe verwendet wird. Beim Umbenennen lehnt Atlassian den neuen Namen oft ab,
+    ohne den Filter zu nennen, an dem es liegt. Beim Löschen fallen Fehler meist erst später auf, zum Beispiel weil
+    jemand keine Benachrichtigungen mehr bekommt oder ein Dashboard nicht mehr sieht. Hier steht, wo du nachsehen
+    musst und in welcher Reihenfolge du vorgehst.
+  </p>
+
+  <div class="panel">
+    <p><strong>Kurz gesagt</strong></p>
+    <ul>
+      <li><strong>Umbenennen:</strong> Ersetze in Filtern, Boards und Warteschlangen den Namen der Gruppe durch ihre ID:
+        <code>membersOf("id:…")</code>. In unserem Test ließ sich die Gruppe danach umbenennen.</li>
+      <li><strong>Löschen:</strong> Nimm zuerst alle Mitglieder heraus und lass die leere Gruppe zwei Wochen stehen.
+        Für den Zugriff wirkt das wie Löschen, du kannst es aber zurücknehmen.</li>
+      <li><strong>Bei beidem:</strong> Prüfe Anfrageformulare in Jira Service Management, die die Gruppe vorausfüllen.
+        In unserem Test konnten Kunden sie danach nicht mehr abschicken.</li>
+    </ul>
+  </div>
+
+  <h2 id="umbenennen">Jira-Gruppe umbenennen</h2>
+  <p>
+    Das geht in der <a href="https://support.atlassian.com/user-management/docs/edit-a-group/" rel="noopener" hreflang="en">Atlassian-Administration</a>
+    unter admin.atlassian.com: Öffne im Verzeichnis („Directory“) die Gruppe und wähle im Menü mit den drei Punkten
+    „Edit group name“.
+  </p>
+
+  <h3 id="fehler">Fehler „We’re unable to edit the group name“</h3>
+  <p>
+    Solange bestimmte Einstellungen in Jira den Namen der Gruppe enthalten, lehnt Atlassian den neuen Namen ab. Auf
+    Englisch lautet die Meldung: „We’re unable to edit the group name …, as it is used in Jira administration
+    settings“. Sie nennt nur die Art der Einstellung, nicht den einzelnen Filter. Dazu gibt es ein
+    <a href="https://jira.atlassian.com/browse/ID-8534" rel="noopener" hreflang="en">offenes Ticket</a>.
+  </p>
+  <p>
+    Schemata, Rollen, Freigaben, Workflows und die Administratoren von Boards übernehmen den neuen Namen
+    <a href="https://jira.atlassian.com/browse/ID-8092" rel="noopener" hreflang="en">inzwischen von selbst</a>. Übrig
+    bleibt vor allem JQL mit <code>membersOf("Name")</code>. In unserem Test im Dezember 2026 verhinderte es das
+    Umbenennen an diesen Stellen:
+  </p>
+  <ul>
+    <li>gespeicherte Filter (laut dem Ticket auch private Filter anderer Personen)</li>
+    <li>Boards: eigene Filter (früher Schnellfilter), Unterfilter von Kanban-Boards, Swimlanes und Kartenfarben</li>
+    <li>Warteschlangen in Jira Service Management</li>
+  </ul>
+  <p>Laut Atlassian können auch Genehmiger-Gruppen in Jira Service Management und Assets das Umbenennen verhindern.</p>
+
+  <h3>So findest du die Filter</h3>
+  <ol>
+    <li>Melde dich als Jira-Administrator an und öffne diese Adresse im Browser. Setze vorne den Namen deiner Seite ein:
+<pre><code>https://deine-seite.atlassian.net/rest/api/3/filter/search?expand=jql,owner&amp;overrideSharePermissions=true&amp;maxResults=100</code></pre></li>
+    <li>Suche im Ergebnis mit Strg+F (Mac: Cmd+F) nach dem Namen der Gruppe. Hast du mehr als 100 Filter, hänge
+      <code>&amp;startAt=100</code> an, dann <code>&amp;startAt=200</code> und so weiter.</li>
+    <li>Öffne jeden Treffer und ersetze den Namen durch die ID: Aus <code>membersOf("vertrieb")</code> wird
+      <code>membersOf("id:…")</code>. Die ID steht in der Adresszeile, wenn du die Gruppe in der
+      Atlassian-Administration öffnest. Ändern kannst du einen Filter nur, wenn er dir gehört oder du ihn bearbeiten darfst.</li>
+    <li>Sieh danach die Boards und Warteschlangen durch.</li>
+  </ol>
+  <p>
+    Der Zusatz <code>overrideSharePermissions=true</code> ist wichtig: Ohne ihn siehst du nur deine eigenen Filter und
+    die, die mit dir geteilt sind. In <a href="https://support.atlassian.com/jira/kb/unable-to-edit-group-name-error-in-jira-cloud/" rel="noopener" hreflang="en">Atlassians Hilfeartikel zum Fehler</a>
+    fehlt er. JQL mit der ID funktioniert vor und nach dem Umbenennen, du musst es also nur einmal ändern.
+  </p>
+
+  <h3>Was nach dem Umbenennen nicht mehr stimmt</h3>
+  <ul>
+    <li><strong>Anfrageformulare</strong> in Jira Service Management, die die Gruppe vorausfüllen, zum Beispiel als
+      Genehmiger: Das Umbenennen klappt ohne Warnung, danach lehnte Jira in unserem Test jede Anfrage über das Formular ab.
+      Wähle die Gruppe dort gleich neu aus und speichere.</li>
+    <li><strong>JQL mit Gruppenfeldern</strong> wie <code>"Approver groups" = "vertrieb"</code> findet nichts mehr.</li>
+    <li><strong>Automation:</strong> Atlassian warnt, dass Regeln mit der Gruppe nicht mehr laufen. In unserem Test
+      behielten neue Regeln die ID, nur JQL darin behielt den alten Namen. Prüfe sie trotzdem.</li>
+    <li><strong>Nur Groß- und Kleinschreibung ändern</strong> lehnt Atlassian ab. Über einen Zwischennamen klappt es.</li>
+  </ul>
+
+  <h3 id="entra-okta">Die Gruppe kommt aus Entra ID oder Okta</h3>
+  <p>
+    Solche Gruppen kannst du in Atlassian nicht bearbeiten. Die
+    <a href="https://support.atlassian.com/user-management/docs/edit-a-group/" rel="noopener" hreflang="en">Hilfe</a>
+    schickt dich dafür zu deinem Identitätsanbieter. Laut einem
+    <a href="https://jira.atlassian.com/browse/ACCESS-800" rel="noopener" hreflang="en">Ticket mit rund 850 Stimmen</a>
+    kommt ein neuer Name von dort aber nicht an: Die Gruppe heißt in Atlassian weiter wie vorher.
+  </p>
+  <p>
+    Als Ausweg nennt das Ticket eine neue Gruppe mit dem neuen Namen. Dann musst du jede Stelle, an der die alte Gruppe
+    steht, auf die neue umstellen, bevor du die alte entfernst. Geh dafür die <a href="#stellen">Tabelle unten</a> durch.
+  </p>
+
+  <h2 id="loeschen">Jira-Gruppe löschen</h2>
+  <p>Gelöschte Gruppen lassen sich nicht wiederherstellen. Das passiert, wenn die Gruppe noch verwendet wird:</p>
+  <div class="tablewrap">
+  <table>
+    <tr><th>Stelle</th><th>Folge</th></tr>
+    <tr><td>Benachrichtigungen</td><td>Die Mitglieder bekommen keine Mails mehr.</td></tr>
+    <tr><td>Filter und Dashboards, die nur für diese Gruppe freigegeben sind</td><td>Für alle außer dem Eigentümer verschwinden sie.</td></tr>
+    <tr><td>Vorgangssicherheit</td><td>Vorgänge werden unsichtbar. Gelöscht sind sie nicht.</td></tr>
+    <tr><td>Workflows</td><td>Übergänge mit der Bedingung „Benutzer ist in der Gruppe“ sind gesperrt.</td></tr>
+    <tr><td>JQL mit dem Namen der Gruppe</td><td>Der Filter zeigt einen Fehler.</td></tr>
+    <tr><td>Anfrageformulare, die die Gruppe vorausfüllen</td><td>Kunden können sie nicht mehr abschicken (unser Test).</td></tr>
+    <tr><td>Kommentare und Zeiteinträge nur für diese Gruppe</td><td><a href="https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-groups/#api-rest-api-3-group-delete" rel="noopener" hreflang="en">Niemand kann sie mehr öffnen.</a></td></tr>
+  </table>
+  </div>
+
+  <h3>Checkliste vor dem Löschen</h3>
+  <ol>
+    <li>Exportiere die Mitgliederliste. Nur sie kannst du später von Hand wiederherstellen.</li>
+    <li>Prüfe, ob die Gruppe eine Standardgruppe für den App-Zugriff ist. Solange sie das ist,
+      <a href="https://support.atlassian.com/user-management/docs/delete-a-group/" rel="noopener" hreflang="en">lässt Atlassian das Löschen nicht zu</a>.</li>
+    <li>Geh die <a href="#stellen">Tabelle unten</a> durch und ersetze die Gruppe überall, wo sie noch gebraucht wird.</li>
+    <li>Ist sie die einzige Gruppe, die einen Bereich oder eine Sicherheitsstufe sehen darf? Dann lass zuerst jemand anderen hinein.</li>
+    <li>Sieh in Confluence nach: Bereichsberechtigungen und Seitenbeschränkungen.</li>
+    <li>Nimm alle Mitglieder heraus und warte zwei Wochen. Beschwert sich jemand, nimmst du sie wieder auf.</li>
+    <li>Entferne die Berechtigungen der Gruppe und lösche sie erst dann. Atlassian warnt, dass eine neue Gruppe mit
+      demselben Namen die Berechtigungen sonst automatisch bekommen kann.</li>
+  </ol>
+
+  <h2 id="stellen">Wo eine Gruppe in Jira stecken kann</h2>
+  <p>
+    Jira nennt Projekte inzwischen „Bereiche“. In den Aufrufen steht weiter das alte Wort. Alle Aufrufe sind
+    Lesezugriffe (GET), die du als Jira-Administrator machst.
+  </p>
+  <div class="tablewrap">
+  <table>
+    <tr><th>Stelle</th><th>Aufruf</th></tr>
+    <tr><td>Berechtigungsschemata</td><td><code>/rest/api/3/permissionscheme?expand=permissions</code></td></tr>
+    <tr><td>Rollen in Bereichen (Projektrollen)</td><td><code>/rest/api/3/project/{id}/role/{roleId}</code></td></tr>
+    <tr><td>Benachrichtigungsschemata</td><td><code>/rest/api/3/notificationscheme/{id}?expand=all</code></td></tr>
+    <tr><td>Vorgangssicherheit</td><td><code>/rest/api/3/issuesecurityschemes/level/member?schemeId=…&amp;expand=group</code></td></tr>
+    <tr><td>Filter: Freigabe, JQL und Abos</td><td><code>/rest/api/3/filter/search?expand=sharePermissions,editPermissions,jql,subscriptions&amp;overrideSharePermissions=true</code></td></tr>
+    <tr><td>Dashboards</td><td><code>/rest/api/3/dashboard/search?groupId=…</code><br>Zeigt nur Dashboards, die du selbst sehen darfst.</td></tr>
+    <tr><td>App-Zugriff (früher Produktzugriff)</td><td><code>/rest/api/3/applicationrole</code></td></tr>
+    <tr><td>Workflows</td><td><code>/rest/api/3/workflows/search?expand=values.transitions</code></td></tr>
+    <tr><td>Boards</td><td><code>/rest/agile/1.0/board?expand=admins&amp;includePrivate=true</code>, dann <code>/board/{id}/quickfilter</code> und <code>/board/{id}/configuration</code></td></tr>
+    <tr><td>Gruppen- und Personenfelder</td><td><code>/rest/api/3/field/{fieldId}/context/defaultValue</code></td></tr>
+    <tr><td>Warteschlangen</td><td><code>/rest/servicedeskapi/servicedesk/{key}/queue</code></td></tr>
+    <tr><td>Anfrageformulare</td><td><code>/rest/servicedeskapi/servicedesk/{key}/requesttype/{id}/field?expand=hiddenFields</code></td></tr>
+    <tr><td>Automation</td><td>Kein Aufruf. <a href="https://support.atlassian.com/cloud-automation/docs/import-and-export-jira-automation-rules/" rel="noopener" hreflang="en">Exportiere alle Regeln</a> und suche in der Datei nach Name und ID der Gruppe.</td></tr>
+    <tr><td>Globale Berechtigungen</td><td>Kein Aufruf. Sieh auf der Seite in den Jira-Einstellungen von Hand nach.</td></tr>
+  </table>
+  </div>
+  <p>
+    Worauf du bei jedem Aufruf achten musst und welche Stellen gar keine Liste haben, steht in der
+    <a href="../where-is-a-group-used-in-jira-cloud/" hreflang="en">ausführlichen englischen Anleitung</a>.
+  </p>
+
+  <h2>Schneller mit einer App</h2>
+  <div class="panel">
+    <p>
+      Ich habe <a href="../" hreflang="en">Group Audit for Jira</a> gebaut, weil mir das Skript zu mühsam wurde. Die App
+      prüft die Stellen aus der Tabelle für alle Gruppen in einem Durchlauf und macht daraus einen Plan für das
+      Umbenennen, Zusammenlegen oder Löschen: was du vorher ändern musst, was danach und wem der Filter gehört. Für
+      <code>membersOf</code> bekommst du das fertige JQL mit der ID.
+    </p>
+    <p>
+      Die App liest nur und ändert nichts. Automation liest sie aus der Exportdatei, globale Berechtigungen aus der Seite,
+      die du in Jira kopierst und einfügst. Swimlanes, Kartenfarben, SLAs und alles außerhalb von Jira prüft sie nicht. Die
+      Oberfläche ist auf Englisch. Bis 10 Nutzer ist sie kostenlos:
+      <a href="https://marketplace.atlassian.com/apps/1133367000" rel="noopener" data-track="ga-install-app-guide-de">Group Audit im Atlassian Marketplace</a>.
+    </p>
+  </div>
+  <p>
+    Fehlt hier eine Stelle? Schreib an <a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a>, dann ergänze ich sie.
+  </p>
+</main>
+<footer>
+  Geschrieben von Fabian Hönes · <a href="https://arbeitstyp.de/impressum.html">Impressum</a> ·
+  <a href="https://arbeitstyp.de/datenschutz.html">Datenschutz</a> · <a href="../support/" hreflang="en">Support</a> ·
+  Jira und Confluence sind Marken von Atlassian Pty Ltd. Diese Seite steht in keiner Verbindung zu Atlassian und wird
+  von Atlassian nicht unterstützt.
+</footer>
+<script>
+'use strict';
+(function () {
+  var GC = 'https://arbeitstyp.goatcounter.com/count';
+  var links = document.querySelectorAll('a[data-track]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function () {
+      try {
+        var u = new URL(GC);
+        u.searchParams.set('p', '/' + this.getAttribute('data-track'));
+        u.searchParams.set('t', this.getAttribute('data-track'));
+        u.searchParams.set('rnd', String(Date.now()));
+        new Image().src = u.toString();
+      } catch (e) {}
+    });
+  }
+})();
+</script>
+<script src="/apps/group-audit/pageview.js" defer></script>
+</body>
+</html>
