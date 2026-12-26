@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group Renamed in Entra ID or Okta, but Not in Jira Cloud? What to Do</title>
+<meta name="description" content="A new group name from Entra ID or Okta does not arrive in Atlassian. Three ways to deal with it, why deleting the group and syncing it again costs you its permissions, and how to move everything from the old group to a new one.">
+<link rel="canonical" href="https://arbeitstyp.de/apps/group-audit/rename-group-entra-id-okta-jira-cloud/">
+<meta property="og:title" content="Group renamed in Entra ID or Okta, but not in Jira Cloud? What to do">
+<meta property="og:description" content="A new group name from Entra ID or Okta does not arrive in Atlassian. Three ways to deal with it, why deleting the group and syncing it again costs you its permissions, and how to move everything from the old group to a new one.">
+<meta property="og:url" content="https://arbeitstyp.de/apps/group-audit/rename-group-entra-id-okta-jira-cloud/">
+<meta property="og:type" content="article">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Group renamed in Entra ID or Okta, but not in Jira Cloud? What to do",
+  "description": "A new group name from Entra ID or Okta does not arrive in Atlassian. Three ways to deal with it, why deleting the group and syncing it again costs you its permissions, and how to move everything from the old group to a new one.",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "author": {
+    "@type": "Organization",
+    "name": "Arbeitstyp",
+    "url": "https://arbeitstyp.de/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Arbeitstyp",
+    "url": "https://arbeitstyp.de/"
+  },
+  "mainEntityOfPage": "https://arbeitstyp.de/apps/group-audit/rename-group-entra-id-okta-jira-cloud/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does Jira still show the old name after I renamed the group in Entra ID or Okta?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Atlassian does not take over a new name for a group that is already synced (feature request ACCESS-800, open since 2020). The members stay up to date; only the name is old."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Atlassian Support rename a synced group?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, according to Atlassian's update of 21 May 2025 on ACCESS-800. Send them the current and the new name. For organizations with several sites on the original user management, something else may have to be solved first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I delete the synced group and sync it again to get the new name?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if nothing uses the group. Atlassian's help says that syncing a deleted group again, or creating one with the same name, does not restore access."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find where the old group is used in Jira Cloud?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Jira Cloud has no page that shows this. Go through permission schemes, space roles, notification and security schemes, filters, dashboards, app access, workflows, boards, queues, request forms, automation flows and global permissions by hand or with the REST API, or use an app such as Group Audit for Jira."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  :root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#1868db; }
+  @media (prefers-color-scheme: dark) {
+    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#669df1; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
+  main { max-width:720px; margin:0 auto; padding:48px 20px 64px; }
+  h1 { font-size:1.75rem; line-height:1.25; margin:0 0 8px; }
+  .meta { color:var(--muted); font-size:0.9rem; margin:0 0 28px; }
+  h2 { font-size:1.2rem; margin:36px 0 8px; }
+  h3 { font-size:1rem; margin:22px 0 6px; }
+  ul, ol { padding-left:22px; margin:8px 0; }
+  li { margin:5px 0; }
+  p { margin:10px 0; }
+  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:20px 0; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.86em; background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; word-break:break-all; }
+  pre { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:0.85em; line-height:1.5; }
+  pre code { background:none; border:0; padding:0; }
+  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:0.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:7px 8px; border-bottom:1px solid var(--border); }
+  th { color:var(--muted); font-weight:600; }
+  .tablewrap { overflow-x:auto; }
+  footer { max-width:720px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Group renamed in Entra ID or Okta, but not in Jira Cloud? What to do</h1>
+  <p class="meta">Jira Cloud · 26 December 2026 · Written by the developer of <a href="../">Group Audit for Jira</a>; nothing in this guide needs the app.</p>
+  <p class="meta">Jira now calls projects “spaces” and automation rules “flows”. The API still uses the old words.</p>
+
+  <p>
+    You renamed a group in Entra ID, Okta or another identity provider, and Jira still shows the old name. That is not a mistake in
+    your setup. Atlassian does not take over a new name for a group that is already synced. The request to change that,
+    <a href="https://jira.atlassian.com/browse/ACCESS-800" rel="noopener">ACCESS-800</a>, has been open since 2020 and has about 850 votes.
+    The members stay up to date; only the name is old.
+  </p>
+
+  <div class="panel">
+    <p><strong>In short</strong></p>
+    <ul>
+      <li><strong>Easiest:</strong> ask Atlassian Support to rename the group. You keep the group and its permissions stay where they are.</li>
+      <li><strong>On your own:</strong> create a new group, put it in every place where the old one is used, and only then remove the old one.</li>
+      <li><strong>Do not</strong> delete the group and sync it again while something still uses it. Its permissions do not come back.</li>
+    </ul>
+  </div>
+
+  <h2 id="support">Option 1: Let Atlassian Support rename it</h2>
+  <p>
+    Since May 2025, Atlassian Support can rename synced groups for you, says the update in
+    <a href="https://jira.atlassian.com/browse/ACCESS-800" rel="noopener">ACCESS-800</a>.
+    <a href="https://support.atlassian.com/contact/" rel="noopener">Contact them</a> with the current name and the new name of each group.
+  </p>
+  <ul>
+    <li>It works for organizations with the centralized user management, and for organizations with one site on the original one. With several
+      sites on the original user management, something else may have to be solved first.
+      <a href="https://confluence.atlassian.com/cloudkb/identify-your-organisations-user-management-ui-experience-1402667018.html" rel="noopener">Which one do I have?</a></li>
+    <li>Look for the old name in your JQL before you ask. In filters, boards and queues, replace <code>membersOf("old-name")</code> with
+      <code>membersOf("id:…")</code>. JQL with the ID does not depend on the name. For groups that are not synced, Atlassian refuses a new name
+      <a href="../where-is-a-group-used-in-jira-cloud/#rename">as long as such JQL uses the old one</a>.</li>
+    <li>After the rename, check request forms in Jira Service Management that fill in the group, for example as approvers, and flows that name it. When we
+      renamed a group that was not synced, Jira refused every request sent with such a form until we chose the group again.</li>
+  </ul>
+
+  <h2 id="new-group">Option 2: Move to a new group</h2>
+  <p>
+    This is also what <a href="https://support.atlassian.com/provisioning-users/docs/understand-user-provisioning/" rel="noopener">Atlassian’s help</a>
+    describes: a new group with the new name, the same members, and then the old group goes. The help does not mention the work in between.
+    To Jira the new group is a different group with a different ID. It starts without any permissions.
+  </p>
+  <ol>
+    <li><strong>Create the new group</strong> at your identity provider with the same members, and assign it to the Atlassian app there. If the
+      old group already has the new name at the provider, choose a slightly different name for the new one, so that you can tell the two apart.</li>
+    <li><strong>Wait until it is synced.</strong> Compare the number of members of both groups in Atlassian Administration.</li>
+    <li><strong>Give it app access.</strong> Without that, people can lose Jira itself later, when the old group is gone.</li>
+    <li><strong>Find every place where the old group is used</strong> and add the new one next to it. The <a href="#places">table below</a>
+      lists the places. While both groups are there, nobody loses anything.</li>
+    <li><strong>Change the JQL.</strong> Put the ID of the new group in place of the old name or ID: <code>membersOf("id:…")</code>. The ID is in
+      the address of the group’s page in Atlassian Administration.</li>
+    <li><strong>Look outside Jira</strong>, too: Confluence space permissions and page restrictions, other Atlassian apps, and teams that are
+      connected to the group.</li>
+    <li><strong>Test it.</strong> Take somebody who is only in the new group and check their spaces, filters and dashboards. Then remove the old
+      group from the places you found, one kind at a time.</li>
+    <li><strong>Remove the old group last.</strong> Once it is gone from every place, wait two weeks. If somebody is missing something, you can still
+      put the group back where it was. Then unassign it from the Atlassian app at the provider, which
+      <a href="https://jira.atlassian.com/browse/ACCESS-1832" rel="noopener">deletes it in Atlassian</a>. Do not empty or delete it at the provider
+      before you know that no other software uses it.</li>
+  </ol>
+  <p>
+    Comments and work logs that only the old group can see do not move with it. After a deletion
+    <a href="https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-groups/#api-rest-api-3-group-delete" rel="noopener">nobody can open them</a>.
+    If you use such restrictions, prefer option 1.
+  </p>
+
+  <h2 id="keep">Option 3: Keep the old name</h2>
+  <p>
+    Nothing is broken. ACCESS-800 itself names this as a way to live with it: the members are still synced. If the
+    name is only untidy, write down which group is which and leave it. If it is misleading, for example because a department has a new name
+    and somebody reviews access by group name, take option 1 or 2.
+  </p>
+
+  <h2 id="delete">Why not just delete the group and sync it again?</h2>
+  <p>
+    ACCESS-800 lists this as a workaround, and it does bring the new name. But look at what happens to the permissions.
+    <a href="https://support.atlassian.com/migration/docs/recommendations-for-scim-provisioning/" rel="noopener">Atlassian’s help</a> says that
+    the members lose the access that the group gave them, and that syncing the group again, or creating a new one with the same name, does not restore it.
+  </p>
+  <p>
+    The same can happen by accident. According to <a href="https://jira.atlassian.com/browse/ACCESS-1832" rel="noopener">ACCESS-1832</a>,
+    a group is also deleted in Atlassian when somebody only <em>unassigns</em> it from the Atlassian app at the identity provider, and there is no way
+    to restore it. So this is only a good way for a group that nothing uses yet.
+  </p>
+
+  <h2 id="places">Where the old group can be used in Jira</h2>
+  <p>
+    Jira Cloud has <a href="https://jira.atlassian.com/browse/JRACLOUD-71967" rel="noopener">no page that shows where a group is used</a>. These are the
+    places, with the call of the REST API that shows each one. They only read (GET). Run them as a Jira admin.
+  </p>
+  <div class="tablewrap">
+  <table>
+    <tr><th>Place</th><th>Call</th></tr>
+    <tr><td>Permission schemes</td><td><code>/rest/api/3/permissionscheme?expand=permissions</code></td></tr>
+    <tr><td>Space roles (project roles)</td><td><code>/rest/api/3/project/{id}/role/{roleId}</code></td></tr>
+    <tr><td>Notification schemes</td><td><code>/rest/api/3/notificationscheme/{id}?expand=all</code></td></tr>
+    <tr><td>Work item security</td><td><code>/rest/api/3/issuesecurityschemes/level/member?schemeId=…&amp;expand=group</code></td></tr>
+    <tr><td>Filters: sharing, JQL, subscriptions</td><td><code>/rest/api/3/filter/search?expand=sharePermissions,editPermissions,jql,subscriptions&amp;overrideSharePermissions=true</code></td></tr>
+    <tr><td>Dashboards</td><td><code>/rest/api/3/dashboard/search?groupId=…</code><br>Only shows dashboards that you can see yourself.</td></tr>
+    <tr><td>App access</td><td><code>/rest/api/3/applicationrole</code></td></tr>
+    <tr><td>Workflows</td><td><code>/rest/api/3/workflows/search?expand=values.transitions</code></td></tr>
+    <tr><td>Boards</td><td><code>/rest/agile/1.0/board?expand=admins&amp;includePrivate=true</code><br>Then <code>/board/{id}/quickfilter</code> and <code>/board/{id}/configuration</code>.</td></tr>
+    <tr><td>Group and user fields</td><td><code>/rest/api/3/field/{fieldId}/context/defaultValue</code></td></tr>
+    <tr><td>Service queues</td><td><code>/rest/servicedeskapi/servicedesk/{key}/queue</code></td></tr>
+    <tr><td>Request forms</td><td><code>/rest/servicedeskapi/servicedesk/{key}/requesttype/{id}/field?expand=hiddenFields</code></td></tr>
+    <tr><td>Automation flows</td><td>No call. <a href="https://support.atlassian.com/cloud-automation/docs/import-and-export-jira-automation-rules/" rel="noopener">Export all flows</a> and search the file for the name and the ID of the group.</td></tr>
+    <tr><td>Global permissions</td><td>No call. Check the page in Jira settings by hand.</td></tr>
+  </table>
+  </div>
+  <p>
+    What to look for in each answer, and the places without any list, are in the longer guide
+    <a href="../where-is-a-group-used-in-jira-cloud/">Where is this group used in Jira Cloud?</a>
+  </p>
+
+  <h2>With an app</h2>
+  <div class="panel">
+    <p>
+      I built <a href="../">Group Audit for Jira</a> for this search. It scans the places in the table for all groups at once. Choose
+      <em>Merge it into another group</em> with the new group, and you get a list of what to change, with links, the owner of each filter, the
+      finished JQL and the people who are missing in the new group.
+    </p>
+    <p>
+      It only reads; you make the changes. It reads flows from Jira’s export file and global permissions from the page that you copy and
+      paste. It does not check swimlanes, card colors, SLAs or anything outside Jira. It is free for sites up to 10 users:
+      <a href="https://marketplace.atlassian.com/apps/1133367000" rel="noopener" data-track="ga-install-app-guide-idp">Group Audit on the Atlassian Marketplace</a>.
+    </p>
+  </div>
+
+  <h2>What this guide is based on</h2>
+  <p>
+    The parts about synced groups come from Atlassian’s help and tickets, read on 26 December 2026. We have not tried them with a real identity
+    provider. The parts about JQL and request forms come from our own tests with groups that are not synced. If it went differently for you, write to
+    <a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a> and I will correct the guide.
+  </p>
+</main>
+<footer>
+  <a href="../">Group Audit for Jira</a> · <a href="../docs/">Documentation</a> · <a href="../support/">Support</a> ·
+  Operated by Fabian Hönes (Arbeitstyp) · <a href="https://arbeitstyp.de/impressum.html">Impressum</a> · <a href="https://arbeitstyp.de/datenschutz.html">Website privacy (Datenschutz)</a> ·
+  Jira is a trademark of Atlassian Pty Ltd. This site is not affiliated with or endorsed by Atlassian.
+</footer>
+<script>
+'use strict';
+(function () {
+  var GC = 'https://arbeitstyp.goatcounter.com/count';
+  var links = document.querySelectorAll('a[data-track]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function () {
+      try {
+        var u = new URL(GC);
+        u.searchParams.set('p', '/' + this.getAttribute('data-track'));
+        u.searchParams.set('t', this.getAttribute('data-track'));
+        u.searchParams.set('rnd', String(Date.now()));
+        new Image().src = u.toString();
+      } catch (e) {}
+    });
+  }
+})();
+</script>
+<script src="/apps/group-audit/pageview.js" defer></script>
+</body>
+</html>
