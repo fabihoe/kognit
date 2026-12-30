@@ -134,4 +134,17 @@
     <loc>https://arbeitstyp.de/apps/group-export/security/</loc>
     <lastmod>2026-12-25</lastmod>
   </url>
+  <url>
+    <loc>https://arbeitstyp.de/apps/literature-watch/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://arbeitstyp.de/apps/literature-watch/support/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://arbeitstyp.de/apps/literature-watch/security/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
 </urlset>

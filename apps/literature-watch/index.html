@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Literature Watch for Jira: PubMed Searches, Screening, Report</title>
+<meta name="description" content="Jira Cloud app for medical device and pharma teams: scheduled PubMed searches, one work item per new publication, recorded decisions, a Confluence report.">
+<link rel="canonical" href="https://arbeitstyp.de/apps/literature-watch/">
+<link rel="icon" type="image/png" href="img/logo.png">
+<meta property="og:title" content="Literature Watch for Jira: PubMed Searches, Screening, Report">
+<meta property="og:description" content="Jira Cloud app for medical device and pharma teams: scheduled PubMed searches, one work item per new publication, recorded decisions, a Confluence report.">
+<meta property="og:url" content="https://arbeitstyp.de/apps/literature-watch/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://arbeitstyp.de/apps/literature-watch/img/logo.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Literature Watch for Jira (Medical Literature Monitoring)",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Jira Cloud",
+  "url": "https://arbeitstyp.de/apps/literature-watch/",
+  "description": "Jira Cloud app for medical device and pharma teams: scheduled PubMed searches, one work item per new publication, recorded decisions, a Confluence report.",
+  "publisher": { "@type": "Organization", "name": "Arbeitstyp", "url": "https://arbeitstyp.de/" }
+}
+</script>
+<style>
+  :root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#1868db; --btn-text:#ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#669df1; --btn-text:#101214; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
+  main { max-width:760px; margin:0 auto; padding:48px 20px 64px; }
+  h1 { font-size:1.85rem; line-height:1.25; margin:0 0 8px; }
+  .tagline { color:var(--muted); font-size:1.08rem; margin:0 0 20px; }
+  .head { display:flex; gap:16px; align-items:center; margin-bottom:12px; }
+  .head img { flex:none; border-radius:12px; }
+  .head h1 { margin:0 0 2px; } .head .tagline { margin:0; }
+  .meta { color:var(--muted); font-size:.9rem; margin:0 0 26px; }
+  h2 { font-size:1.22rem; margin:38px 0 8px; }
+  h3 { font-size:1.02rem; margin:24px 0 6px; }
+  ul, ol { padding-left:22px; margin:8px 0; }
+  li { margin:5px 0; }
+  p { margin:10px 0; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  main p a, main li a, footer a { text-decoration:underline; text-underline-offset:2px; }
+  main p a.btn { text-decoration:none; }
+  .btn { display:inline-block; background:var(--accent); color:var(--btn-text); padding:12px 22px; border-radius:6px; font-weight:600; }
+  .btn.is-soon { background:none; color:var(--muted); border:1px solid var(--border); }
+  .btn-note { color:var(--muted); font-size:.9rem; margin:8px 0 0; }
+  .badge { display:inline-block; background:var(--panel); border:1px solid var(--border); border-radius:100px; padding:2px 12px; font-size:.8rem; color:var(--muted); margin:0 4px 6px 0; }
+  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:20px 0; }
+  .panel p:first-child { margin-top:0; } .panel p:last-child { margin-bottom:0; }
+  figure { margin:26px 0; }
+  figure img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:8px; }
+  figcaption { color:var(--muted); font-size:.88rem; margin-top:8px; }
+  .tablewrap { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--border); }
+  th { color:var(--muted); font-weight:600; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.86em; background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; overflow-wrap:anywhere; }
+  pre { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:.82rem; line-height:1.5; }
+  pre code { background:none; border:0; padding:0; font-size:1em; overflow-wrap:normal; }
+  footer { max-width:760px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:.85rem; border-top:1px solid var(--border); }
+</style>
+</head>
+<body>
+<main>
+<div class="head">
+    <img src="img/logo.png" width="64" height="64" alt="">
+    <div>
+      <h1>Literature Watch for Jira</h1>
+      <p class="tagline">Run your PubMed searches on a schedule, screen new publications in Jira, and report every decision in Confluence.</p>
+    </div>
+  </div>
+  <p>
+    <span class="badge">Jira Cloud</span>
+    <span class="badge">Report in Confluence</span>
+    <span class="badge">Connects only to PubMed</span>
+    <span class="badge">A person decides</span>
+  </p>
+  <p><span class="btn is-soon">Coming soon to the Atlassian Marketplace</span></p>
+  <p class="btn-note">Works in Jira alone. The report needs Confluence, the suggestions of the agent need Rovo.</p>
+
+  <p>
+    Teams that make medical devices or medicines have to follow the literature on their products. Later they have to show what they
+    searched, what they found, and who decided what. Literature Watch keeps this record while the work is done.
+  </p>
+  <ol>
+    <li><strong>It searches.</strong> You save a PubMed search with your criteria. It runs every day, week or month, or when you start it.</li>
+    <li><strong>It creates work items.</strong> Each new publication becomes one work item in Jira, with citation, abstract and links. None is created twice. Whoever you name gets a mail.</li>
+    <li><strong>You decide.</strong> A person includes the publication, or excludes it with a reason. The app keeps the name, the time and the version of your criteria.</li>
+    <li><strong>It keeps looking.</strong> If a publication is retracted later, the app says so, and somebody has to confirm or change the decision.</li>
+    <li><strong>It reports.</strong> For any period you get a page in Confluence with the searches, the numbers and every decision.</li>
+  </ol>
+
+  <h2 id="docs">Set up your first search</h2>
+  <ol>
+    <li>Install the app in Jira. If you want reports, connect it to Confluence as well.</li>
+    <li>Choose a Jira space for the publications, best one space for each product. You have to be an administrator of that space.</li>
+    <li>In Jira, open <em>Apps → Literature Watch</em> and click <em>New search</em>.</li>
+    <li>Fill in the form. While you type the search string, the app names common mistakes. <em>Try in PubMed</em> shows how many records the search finds, how PubMed understands it, phrases that PubMed does not find, and the first titles.</li>
+    <li>Click <em>Create search</em>. The first run starts right away, unless you switch that off. After that the search keeps to its schedule.</li>
+  </ol>
+  <div class="tablewrap">
+  <table>
+    <tr><th>Field</th><th>What it is for</th></tr>
+    <tr><td>PubMed search string</td><td>As you would type it in PubMed, with field tags and Boolean operators. Leave out dates, each run adds its own.</td></tr>
+    <tr><td>First day to cover</td><td>The first run searches from this day until today. To follow on from an earlier literature search, choose the last day it covered.</td></tr>
+    <tr><td>Jira space, work type</td><td>Where the work items are created. The space cannot be changed after the first run.</td></tr>
+    <tr><td>Schedule</td><td>Every day, every week, every month, or only when started by hand. For medicines in the EU, GVP Module VI expects a search at least once a week.</td></tr>
+    <tr><td>Copy the abstract into the work item</td><td>Abstracts may be protected by copyright. Without this option the work item has the citation and the links.</td></tr>
+    <tr><td>Move work items to Done</td><td>When a publication is excluded, after every decision, or never. With a safety flag a work item is never moved there.</td></tr>
+    <tr><td>Who gets a mail</td><td>Up to ten people. See <a href="#mails">who is told</a>.</td></tr>
+    <tr><td>Product and intended use</td><td>What the product is, who it is for and what it is used for.</td></tr>
+    <tr><td>Inclusion and exclusion criteria</td><td>One per line, up to 12 of each. The exclusion criteria are the reasons a reviewer picks from.</td></tr>
+    <tr><td>What counts as safety-relevant</td><td>For example loosening, fracture, revision, any death.</td></tr>
+  </table>
+  </div>
+  <p>
+    You can change the search string, the first day, the schedule, the product and the criteria at any time. Once the search has run, the app asks
+    for the reason. It saves a new version with name and time and keeps the old ones. Every run and every decision says which version applied.
+    For a new search string, <em>Try in PubMed</em> also shows which records it finds in addition and which it no longer finds. The next run then
+    searches the whole period again.
+  </p>
+
+  <h2 id="runs">How a search runs</h2>
+  <ul>
+    <li><strong>It looks for what is new in PubMed.</strong> What counts is the day a record was added to PubMed, not the date of the publication.</li>
+    <li><strong>It finds records that are indexed later.</strong> PubMed often adds subject headings (MeSH) weeks or months after a record. Every run
+      after the first one also looks for those.</li>
+    <li><strong>Periods overlap,</strong> so that nothing added late is missed. Each one begins two days before the last update of PubMed that the
+      search has covered. Records found again are counted as known.</li>
+    <li><strong>A day only counts as covered when PubMed had all of it.</strong> PubMed is updated about once a day and adds records to a day until it is
+      over. So a day counts once PubMed was updated on a later day and a complete run has searched it after that.</li>
+    <li><strong>A period only counts as covered when every record was handled.</strong> If a run fails or stops early, the same period is searched again.</li>
+    <li><strong>It looks again at what it has found.</strong> Every complete run asks PubMed whether earlier publications were retracted or questioned since.
+      The work item then gets a comment, and the overview, the mail and the report say so until somebody has looked at it.</li>
+    <li><strong>Every run is in the search log,</strong> also when it found nothing: the search string, the period, how PubMed understood it, and the numbers.</li>
+  </ul>
+  <p>
+    One run handles up to 1,000 records. If the first run would find more, narrow the search string or choose a later first day. If a search that
+    ran before finds more, for example after a long pause, the app splits the period and works through up to 5,000 records in parts.
+  </p>
+  <p>
+    If no work item can be created for a record, because Jira refuses it or PubMed sends no details, the app tries again. After three attempts the
+    record is listed as <em>to check by hand</em>. Open it in PubMed and note in the app what came of it. Reports print the note with your name and the time.
+  </p>
+
+  <h3 id="mails">Who is told</h3>
+  <p>
+    The people you name in a search get at most one mail per run, and only when there is something to do: new publications, open ones taken over from
+    an earlier search, a later retraction, records to check by hand, or a search that has failed several times in a row. When a reviewer flags a
+    publication as safety-relevant, the others get a mail at once. Jira sends the mails, so the app never learns an address. When Jira cannot send
+    one, the app tries again every hour for up to three days, and the mail about the next run includes what is still untold.
+  </p>
+
+  <h2 id="screening">Screen a publication</h2>
+  <ol>
+    <li>Open the tab <em>Screening</em> and click <em>Start screening</em>. The publications come one after the other, with the abstract on the left and your
+      criteria on the right.</li>
+    <li>Choose <em>Include</em> or one of your reasons to exclude. Any other reason needs a note.</li>
+    <li>Tick <em>Safety-relevant</em> if somebody should look at the publication for safety.</li>
+    <li>Click <em>Record and next</em>.</li>
+  </ol>
+  <p>
+    You can also decide on the work item itself, in the panel <em>Literature Watch</em>. Everybody who may edit the work item can decide.
+  </p>
+  <p>
+    If PubMed links a correction, or another version of the same work such as the preprint of an article, you see the link next to the abstract.
+  </p>
+  <p>
+    The decision is stored on the work item and in a log that only the app can write. It counts only once both have it. The work item also gets a
+    comment, in your name if you may comment there. If you change a decision later, you have to say why, and the old entry stays.
+  </p>
+  <p>
+    You decide on what you see. If the criteria or the decision changed while you were reading, if the publication was retracted, or if the agent
+    found possible safety information in the meantime, the app shows you that first and records nothing.
+  </p>
+  <p>
+    The tab also has lists of what was decided, what carries a safety flag, what was decided under earlier criteria, and what was retracted or
+    questioned after the decision.
+  </p>
+  <h3>For boards and filters</h3>
+  <p>You can use these fields in JQL, for example <code>lwStatus = included AND lwDecided &gt;= -30d</code>:</p>
+  <div class="tablewrap">
+  <table>
+    <tr><th>Field</th><th>Values</th></tr>
+    <tr><td><code>lwStatus</code></td><td><code>pending</code>, <code>included</code>, <code>excluded</code></td></tr>
+    <tr><td><code>lwSafety</code></td><td><code>none</code>, <code>suggested</code> by the agent, <code>confirmed</code> by a person. The label <code>lw-safety-flag</code> stands for both of the last two</td></tr>
+    <tr><td><code>lwSuggestion</code></td><td><code>none</code>, <code>include</code>, <code>exclude</code>, <code>unsure</code></td></tr>
+    <tr><td><code>lwNotice</code></td><td><code>retracted</code>, <code>concern</code> for an expression of concern, <code>notice</code> when the record is itself such a notice about another article</td></tr>
+    <tr><td><code>lwReview</code></td><td><code>needed</code> when a publication was retracted or questioned after the decision</td></tr>
+    <tr><td><code>lwDecided</code></td><td>the day of the decision that counts</td></tr>
+    <tr><td><code>lwVersion</code></td><td>the version of the criteria it was made under</td></tr>
+    <tr><td><code>lwPmid</code></td><td>the number in PubMed, for example <code>lwPmid = "12345678"</code></td></tr>
+  </table>
+  </div>
+  <h3 id="agent">With Rovo: ask the agent for a suggestion</h3>
+  <p>
+    If your site has Rovo, the panel has the button <em>Ask Rovo for a suggestion</em>. The agent reads title and abstract, goes through your
+    criteria and stores a suggestion: include, exclude or unsure, with its reasons, and whether there may be safety information. It cannot
+    record a decision.
+  </p>
+
+  <h2 id="report">Create a report</h2>
+  <p>
+    Open <em>Reports</em>, choose the searches, a period and a Confluence space. The app publishes a new page with:
+  </p>
+  <ul>
+    <li>what is still open, right at the top,</li>
+    <li>the search strings and criteria, in every version that was used, with the reason for each change,</li>
+    <li>the log of all runs, which days are covered, and the longest time without a run next to the planned schedule,</li>
+    <li>how many records were found, already known, screened, included and excluded, in the order of a PRISMA flow,</li>
+    <li>the included and the excluded publications with the reasons, and those that still wait,</li>
+    <li>the publications with a safety flag, and those that were retracted or questioned,</li>
+    <li>every decision with name and time, also on publications found earlier,</li>
+    <li>a table for the review and approval of the report.</li>
+  </ul>
+  <p>
+    A report never changes an existing page, each one is a new page. It has citations, but no abstracts.
+  </p>
+
+  <h2 id="limits">Good to know</h2>
+  <ul>
+    <li><strong>PubMed only.</strong> If your plan names Embase or local journals, you have to search them separately.</li>
+    <li><strong>Title and abstract only.</strong> Full texts are read and assessed outside the app.</li>
+    <li><strong>One work item for each publication and Jira space.</strong> If two searches in the same space find it, the criteria of the first one apply, and
+      the report on the other search lists it separately. That is why one space for each product works best.</li>
+    <li><strong>After a publication was found, only retractions and expressions of concern are looked up.</strong> Corrections and newer versions published later are not.</li>
+    <li><strong>A safety flag is a note to look at it.</strong> The app does not assess it and reports nothing to an authority.</li>
+    <li><strong>The app supports your procedure and does not replace it.</strong> It has not been validated for a regulatory purpose, and we do not claim that it
+      makes you compliant. Assess it under your own quality system before you rely on it.</li>
+  </ul>
+
+  <h2 id="lifecycle">When the license ends, or the app is removed</h2>
+  <h3>Without an active license</h3>
+  <p>
+    The app becomes read-only. No search runs, and nobody can record a decision or create a report. Everything recorded so far stays
+    readable. After a renewal, the next run also covers the time in between.
+  </p>
+  <h3>Removed and installed again</h3>
+  <p>
+    Removing the app deletes its searches, the search log and the decision log. The work items with their comments stay in Jira, and the
+    reports stay in Confluence. So create a report before you remove the app.
+  </p>
+  <p>
+    If you install it again, create the search again with the same first day and in the same space. The first run recognises the work items and creates none
+    twice. Publications that were still waiting for a decision then belong to the new search, and reports go on counting their waiting time from the day
+    they were first found. Until that run, the tab <em>Screening</em> says how many there are. Those with a decision keep it. Reports mark these older
+    decisions as not confirmed, because the log to compare them with is gone.
+  </p>
+
+  <h2 id="background">Why teams do this</h2>
+  <p>Pointers to the original texts, not legal advice:</p>
+  <ul>
+    <li>Regulation (EU) 2017/745 on medical devices: Article 83 asks for a post-market surveillance system. Annex III section 1.1(a) names relevant
+      specialist or technical literature as a source for its plan, and Annex XIV Part B section 6.2(a) names the screening of scientific literature as a
+      method of post-market clinical follow-up.</li>
+    <li>MEDDEV 2.7/1 revision 4 (guidance under the former medical device directives), section 8.2 and Appendix A5: literature searches follow a protocol and are
+      documented so that they can be appraised, verified and reproduced.</li>
+    <li>EMA guideline on good pharmacovigilance practices, Module VI (Rev 2), section VI.B.1.1.2 and Appendix 2: review of widely used
+      reference databases at least once a week, with a record of the search, the database and the date.</li>
+  </ul>
+
+  <h2>Permissions and data</h2>
+  <p>
+    The records are kept in your Jira, your Confluence and the storage of the app on Atlassian. The only thing that leaves Atlassian is
+    the search string with the numbers of PubMed records, and it goes to PubMed. Details are on the <a href="security/">security page</a> and in the
+    <a href="privacy.html">privacy policy</a>.
+  </p>
+
+  <h2>Questions</h2>
+  <p>
+    Write to <a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a>, or see the <a href="support/">support page</a>.
+    We usually reply within two business days.
+  </p>
+</main>
+<footer>
+  <a href="support/">Support</a> · <a href="security/">Security</a> · <a href="privacy.html">Privacy policy</a> · <a href="https://arbeitstyp.de/impressum.html">Impressum</a> · <a href="https://arbeitstyp.de/datenschutz.html">Website privacy (Datenschutz)</a><br>
+  Operated by Arbeitstyp. Jira, Confluence and Rovo are trademarks of Atlassian Pty Ltd. PubMed is a registered trademark of the U.S. National Library of Medicine. This app is not affiliated with or endorsed by Atlassian or the National Library of Medicine.
+</footer>
+<script src="/apps/literature-watch/pageview.js" defer></script>
+</body>
+</html>
