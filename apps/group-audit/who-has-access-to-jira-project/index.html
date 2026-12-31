@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to See Who Has Access to a Jira Project (Space)</title>
+<meta name="description" content="Jira Cloud has no list of everybody who can see a project. How to check one space by hand, how to check one person, and how to get all people as a CSV file.">
+<link rel="canonical" href="https://arbeitstyp.de/apps/group-audit/who-has-access-to-jira-project/">
+<meta property="og:title" content="How to see who has access to a Jira project (space)">
+<meta property="og:description" content="Jira Cloud has no list of everybody who can see a project. How to check one space by hand, how to check one person, and how to get all people as a CSV file.">
+<meta property="og:url" content="https://arbeitstyp.de/apps/group-audit/who-has-access-to-jira-project/">
+<meta property="og:type" content="article">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to see who has access to a Jira project (space)",
+  "description": "Jira Cloud has no list of everybody who can see a project. How to check one space by hand, how to check one person, and how to get all people as a CSV file.",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "author": {
+    "@type": "Organization",
+    "name": "Arbeitstyp",
+    "url": "https://arbeitstyp.de/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Arbeitstyp",
+    "url": "https://arbeitstyp.de/"
+  },
+  "mainEntityOfPage": "https://arbeitstyp.de/apps/group-audit/who-has-access-to-jira-project/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why can somebody see a project although they are not listed under People?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the permission “Browse projects” can also be given to a group, to everybody with access to the app, to any logged in user or to the public. Look at Space settings → Permissions. In a team-managed space, the usual reason is that the space is Open or Limited."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export the users of a Jira project?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no button for it. Atlassian’s help says that exports of users for one project are not supported. You can use the address or the script in section 3, or an app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have to be a Jira admin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For the Permission Helper and the script, yes. The address in section 3 also works for a space admin, for their own space."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I see who has access to Jira at all?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Export all users in Atlassian Administration: Directory → Users → More actions → Export users. Tick “App access and role”. You need to be an organization admin, unit admin, site admin or user access admin."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  :root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#1868db; }
+  @media (prefers-color-scheme: dark) {
+    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#669df1; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
+  main { max-width:720px; margin:0 auto; padding:48px 20px 64px; }
+  h1 { font-size:1.75rem; line-height:1.25; margin:0 0 8px; }
+  .meta { color:var(--muted); font-size:0.9rem; margin:0 0 28px; }
+  h2 { font-size:1.2rem; margin:36px 0 8px; }
+  h3 { font-size:1rem; margin:22px 0 6px; }
+  ul, ol { padding-left:22px; margin:8px 0; }
+  li { margin:5px 0; }
+  p { margin:10px 0; }
+  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:20px 0; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.86em; background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; word-break:break-all; }
+  pre { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:0.85em; line-height:1.5; }
+  pre code { background:none; border:0; padding:0; }
+  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:0.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:7px 8px; border-bottom:1px solid var(--border); }
+  th { color:var(--muted); font-weight:600; }
+  .tablewrap { overflow-x:auto; }
+  footer { max-width:720px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
+</style>
+<style>code { word-break: normal; overflow-wrap: anywhere; } .address, .address code { white-space: pre-wrap; }</style>
+</head>
+<body>
+<main>
+  <h1>How to see who has access to a Jira project (space)</h1>
+  <p class="meta">Jira Cloud · 31 December 2026 · Written by the developer of <a href="../">Group Audit for Jira</a>; nothing in this guide needs the app.</p>
+  <p class="meta">Jira now calls projects “spaces” and issues “work items”. Some pages and the API still use the old words.</p>
+
+  <p>
+    Jira Cloud has no page that lists everybody who can get into a project. A
+    <a href="https://jira.atlassian.com/browse/JRACLOUD-75929" rel="noopener">request for one</a> is open at Atlassian, and
+    <a href="https://support.atlassian.com/atlassian-cloud/kb/export-all-members-of-a-group-for-atlassian-cloud-products/" rel="noopener">its help</a>
+    says that you cannot export the users of a project. You can still find out. Just do not stop at the list under <em>People</em>:
+    a space can be open to your whole company although hardly anybody is listed there.
+  </p>
+
+  <div class="panel">
+    <p><strong>In short</strong></p>
+    <ul>
+      <li><strong>One space:</strong> look at <em>People</em>, and then at who has the permission <em>Browse projects</em>. In a team-managed space,
+        both are on the page <em>Access</em>.</li>
+      <li><strong>One person:</strong> use the Permission Helper.</li>
+      <li><strong>Everybody, as a list:</strong> on a small site, one address in your browser is enough. For a larger one, or for all spaces at once,
+        use the <a href="#script">script below</a>.</li>
+    </ul>
+  </div>
+
+  <h2 id="space">1. Check one space by hand</h2>
+  <h3>Company-managed space</h3>
+  <ol>
+    <li>Next to the name of the space in the sidebar, open <strong>More actions (•••)</strong> and choose <strong>Space settings</strong>.</li>
+    <li>Open <strong>People</strong>. You see the people and groups that have a role in this space.</li>
+    <li>Open <strong>Permissions</strong> and look for <strong>Browse projects</strong>. Atlassian’s help calls it <em>Browse spaces</em>.
+      <a href="https://support.atlassian.com/jira-cloud-administration/docs/permissions-for-company-managed-projects/" rel="noopener">This permission</a>
+      decides who can see the space and its work items.</li>
+    <li>Read who has it. This is what the entries mean:</li>
+  </ol>
+  <div class="tablewrap">
+  <table>
+    <tr><th>Entry</th><th>Who can see the space</th></tr>
+    <tr><td>Space role</td><td>Everybody who has this role under <em>People</em>, also through a group</td></tr>
+    <tr><td>Group</td><td>All members of the group, even if the group is not listed under <em>People</em></td></tr>
+    <tr><td>Application access</td><td>Everybody with access to the app. With <em>Any logged in user</em> behind it: to any Jira app</td></tr>
+    <tr><td>Any logged in user</td><td>Everybody who can log in to your site, and
+      <a href="https://support.atlassian.com/jira-cloud-administration/docs/what-are-permission-schemes-in-jira/" rel="noopener">AI agents with an account of their own</a></td></tr>
+    <tr><td>Public</td><td>Anybody on the web, without logging in</td></tr>
+    <tr><td>Single user, space lead</td><td>This one person</td></tr>
+    <tr><td>Reporter, assignee, or a field with users or groups</td><td>Whoever is named in a work item, for that work item. All others still
+      <a href="https://jira.atlassian.com/browse/JRACLOUD-71397" rel="noopener">see the name of the space</a></td></tr>
+    <tr><td>Service project customer (portal access)</td><td>Customers. They only see their own requests in the portal</td></tr>
+  </table>
+  </div>
+  <p>
+    Is there an entry for application access, any logged in user or the public? Then you can stop: the space is open to all of them, no matter who is
+    listed under <em>People</em>. On our test site, Jira’s default scheme for software spaces is set up like this.
+  </p>
+  <p>
+    Groups are only shown with their name. Who is in them, <a href="https://jira.atlassian.com/browse/JRACLOUD-72610" rel="noopener">a space admin cannot see</a>.
+    Admins find the members in Atlassian Administration.
+  </p>
+
+  <h3>Team-managed space</h3>
+  <p>
+    Open <strong>Space settings → Access</strong>. The page lists who was added and with which role. More important is
+    <a href="https://support.atlassian.com/jira-software-cloud/docs/manage-how-people-access-your-team-managed-project/" rel="noopener">what it says under Space access</a>:
+  </p>
+  <ul>
+    <li><strong>Open:</strong> everybody on your Jira site can view, create and edit work items.</li>
+    <li><strong>Limited:</strong> everybody on your Jira site can view work items and comment on them.</li>
+    <li><strong>Private:</strong> only Jira admins and those who are on the list.</li>
+  </ul>
+
+  <h2 id="person">2. Check one person</h2>
+  <ul>
+    <li><strong>Can this person see the space?</strong> Open Settings (⚙) → System → Admin Helper →
+      <a href="https://support.atlassian.com/jira-cloud-administration/docs/use-the-jira-admin-helper/" rel="noopener">Permission Helper</a>. Enter the
+      person, the key of a work item in the space, and the permission. You have to be a Jira admin. The help describes it for company-managed spaces.</li>
+    <li><strong>In which spaces does this person have a role?</strong> In Atlassian Administration, open the person under Directory → Users. In the menu
+      (•••) next to Jira, choose <a href="https://support.atlassian.com/jira/kb/see-all-project-roles-a-jira-cloud-user-belongs-to-across-all-projects/" rel="noopener">View Jira space roles</a>.
+      It shows roles only. What a permission scheme gives to a group or to everybody is not a role.</li>
+    <li><strong>With Rovo:</strong> type <code>/manage-jira-permissions</code> in its chat and
+      <a href="https://support.atlassian.com/jira-cloud-administration/docs/what-are-permission-schemes-in-jira/" rel="noopener">describe your question</a>.</li>
+  </ul>
+
+  <h2 id="list">3. Get a list of everybody</h2>
+  <h3>Small site: one address in your browser</h3>
+  <p>Log in to Jira. Then open this address with the name of your site and the key of the space:</p>
+  <pre class="address"><code>https://your-site.atlassian.net/rest/api/3/user/permission/search?permissions=BROWSE_PROJECTS&amp;projectKey=ABC&amp;maxResults=1000</code></pre>
+  <p>
+    The answer is raw data, but you can read it. <code>displayName</code> is the name. <code>accountType</code> is <code>atlassian</code> for people and
+    <code>app</code> for apps; on our test site, 16 of 17 entries were apps. It
+    <a href="https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-user-search/#api-rest-api-3-user-permission-search-get" rel="noopener">works for Jira admins</a>,
+    and for space admins with their own space.
+  </p>
+  <p>
+    <strong>The limit:</strong> Jira only looks at the first 1,000 users of your site. If you have more, people can be missing, and the answer does not
+    say so.
+  </p>
+
+  <h3 id="script">Larger site, or all spaces at once: a script</h3>
+  <p>
+    This script asks Jira for every person which spaces they can see. It writes <code>jira-space-access.csv</code> with one row for each person and space.
+    It needs Python 3.8 or newer and nothing else. As a Jira admin, create an
+    <a href="https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/" rel="noopener">API token</a> without scopes,
+    fill in the first lines, and run it.
+  </p>
+  <pre><code>import base64, csv, json, time, urllib.error, urllib.request
+
+SITE = "https://your-site.atlassian.net"
+EMAIL, API_TOKEN = "you@example.com", "your-api-token"
+SPACES = []  # for example ["HR", "PAY"]. Empty means: all spaces
+
+RIGHTS = {"BROWSE_PROJECTS": "Can view", "EDIT_ISSUES": "Can edit work items",
+          "ADMINISTER_PROJECTS": "Can administer"}
+LOGIN = "Basic " + base64.b64encode(f"{EMAIL}:{API_TOKEN}".encode()).decode()
+
+def jira(path, body=None):
+    request = urllib.request.Request(
+        f"{SITE}/rest/api/3/{path}",
+        data=json.dumps(body).encode() if body else None,
+        headers={"Authorization": LOGIN, "Content-Type": "application/json"})
+    while True:
+        try:
+            with urllib.request.urlopen(request) as answer:
+                return json.load(answer)
+        except urllib.error.HTTPError as error:
+            if error.code != 429:
+                raise
+            time.sleep(int(error.headers.get("Retry-After") or 5))
+
+spaces, start, last = {}, 0, False
+while not last:
+    page = jira(f"project/search?startAt={start}&amp;maxResults=50")
+    for space in page["values"]:
+        if not SPACES or space["key"] in SPACES:
+            spaces[int(space["id"])] = space
+    start, last = start + len(page["values"]), page["isLast"]
+
+people, start = {}, 0
+while page := jira(f"users/search?startAt={start}&amp;maxResults=200"):
+    for user in page:
+        if user["active"] and user["accountType"] == "atlassian":
+            people[user["accountId"]] = user["displayName"]
+    start += len(page)
+
+ids = sorted(spaces, key=lambda id: spaces[id]["key"])
+with open("jira-space-access.csv", "w", newline="", encoding="utf-8-sig") as file:
+    out = csv.writer(file)
+    out.writerow(["Space key", "Space", "Person", *RIGHTS.values(), "Account ID"])
+    for account, name in people.items():
+        can = {right: set() for right in RIGHTS}
+        for i in range(0, len(ids), 1000):  # Jira checks 1,000 spaces at a time
+            question = {"accountId": account, "projectPermissions": [
+                {"permissions": list(RIGHTS), "projects": ids[i:i + 1000]}]}
+            for grant in jira("permissions/check", question)["projectPermissions"]:
+                can[grant["permission"]].update(grant["projects"])
+        for id in ids:
+            if id in can["BROWSE_PROJECTS"]:
+                rights = ["yes" if id in can[right] else "" for right in RIGHTS]
+                out.writerow([spaces[id]["key"], spaces[id]["name"], name, *rights, account])
+print(len(people), "people and", len(spaces), "spaces checked")</code></pre>
+  <ul>
+    <li>It changes nothing in Jira. The two lists and the question
+      <a href="https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-permissions/#api-rest-api-3-permissions-check-post" rel="noopener">what may this person do</a> only read.</li>
+    <li>It sends one request for each person, so a large site takes a while. When Jira says that there were too many requests, it waits and goes on.</li>
+    <li>Apps, deactivated accounts and customers of service spaces are left out.</li>
+    <li>The file says who, not why. Whether somebody gets in through a role, through a group or because the space is open, you see in
+      <a href="#space">section 1</a>.</li>
+    <li>An API token works like a password. Do not share the script with it, and revoke it when you are done.</li>
+  </ul>
+
+  <h2 id="board">4. Who can see a board?</h2>
+  <p>
+    A board has no list of its own. <a href="https://support.atlassian.com/jira-software-cloud/docs/configure-a-company-managed-board/" rel="noopener">Atlassian’s help</a>
+    says: it is available to everybody who can view the filter behind it, and they also need the permission from section 1 for every space whose work
+    items it shows. So check who the filter is shared with, and then the spaces.
+  </p>
+
+  <h2 id="missing">5. What these lists do not tell you</h2>
+  <ul>
+    <li><strong>Single work items can be hidden.</strong> With
+      <a href="https://support.atlassian.com/jira-cloud-administration/docs/configure-issue-security-schemes/" rel="noopener">work item security</a>, somebody
+      who can see the space does not have to see everything in it.</li>
+    <li><strong>Jira admins can let themselves in.</strong> They <a href="https://support.atlassian.com/jira-cloud-administration/docs/permissions-for-company-managed-projects/" rel="noopener">automatically</a>
+      have the permission to administer spaces. The API does not count that: on our test site it named a Jira admin as administrator of only 7 of 31 spaces.</li>
+    <li><strong>The past.</strong> None of these lists says who had access last month. Save the file with its date if somebody may ask you later.</li>
+  </ul>
+
+  <h2 id="review">6. From the list to an access review</h2>
+  <ol>
+    <li>Start with the spaces that are open to everybody. Checking single names does not help while all others get in as well.</li>
+    <li>Send the lead of each space the rows of their space, and let them say who still needs it.</li>
+    <li>Take people out of the role or the group that lets them in. Before you change a group, check
+      <a href="../where-is-a-group-used-in-jira-cloud/">where else it is used</a>.</li>
+    <li>Make the list again, and keep both files.</li>
+  </ol>
+
+  <h2>With an app</h2>
+  <div class="panel">
+    <p>
+      I built <a href="../">Group Audit for Jira</a>. Its page <em>Check access</em> shows for every space who can get in: only certain groups and people,
+      everybody with access to an app, every logged-in user, or anyone on the web. Open a space, and you see each person, what they can do there, and
+      through which role or group. It also works the other way round, for one person in all spaces. You can save the lists as CSV.
+    </p>
+    <p>
+      It only reads and stores nothing. It is free for sites up to 10 users and a paid app above that:
+      <a href="https://marketplace.atlassian.com/apps/1133367000" rel="noopener" data-track="ga-install-app-guide-access">Group Audit on the Atlassian Marketplace</a>.
+      There are other apps for access reviews, too.
+    </p>
+  </div>
+
+  <h2>Questions</h2>
+  <h3>Why can somebody see a project although they are not listed under People?</h3>
+  <p>Because the permission “Browse projects” can also be given to a group, to everybody with access to the app, to any logged in user or to the public. Look at Space settings → Permissions. In a team-managed space, the usual reason is that the space is Open or Limited.</p>
+  <h3>Can I export the users of a Jira project?</h3>
+  <p>There is no button for it. Atlassian’s help says that exports of users for one project are not supported. You can use the address or the script in section 3, or an app.</p>
+  <h3>Do I have to be a Jira admin?</h3>
+  <p>For the Permission Helper and the script, yes. The address in section 3 also works for a space admin, for their own space.</p>
+  <h3>How do I see who has access to Jira at all?</h3>
+  <p>Export all users in Atlassian Administration: Directory → Users → More actions → Export users. Tick “App access and role”. You need to be an organization admin, unit admin, site admin or user access admin.</p>
+
+  <h2>What this guide is based on</h2>
+  <p>
+    Atlassian’s help and tickets, read on 31 December 2026, and requests to our own Jira Cloud site on the same day. We tested the script with a
+    simulated Jira of 430 accounts and 1,130 spaces, not with a real site of that size. If something is different for you, write to
+    <a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a> and I will correct the guide.
+  </p>
+</main>
+<footer>
+  <a href="../">Group Audit for Jira</a> · <a href="../docs/">Documentation</a> · <a href="../support/">Support</a> ·
+  Operated by Fabian Hönes (Arbeitstyp) · <a href="https://arbeitstyp.de/impressum.html">Impressum</a> · <a href="https://arbeitstyp.de/datenschutz.html">Website privacy (Datenschutz)</a> ·
+  Jira is a trademark of Atlassian Pty Ltd. This site is not affiliated with or endorsed by Atlassian.
+</footer>
+<script>
+'use strict';
+(function () {
+  var GC = 'https://arbeitstyp.goatcounter.com/count';
+  var links = document.querySelectorAll('a[data-track]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function () {
+      try {
+        var u = new URL(GC);
+        u.searchParams.set('p', '/' + this.getAttribute('data-track'));
+        u.searchParams.set('t', this.getAttribute('data-track'));
+        u.searchParams.set('rnd', String(Date.now()));
+        new Image().src = u.toString();
+      } catch (e) {}
+    });
+  }
+})();
+</script>
+<script src="/apps/group-audit/pageview.js" defer></script>
+</body>
+</html>
