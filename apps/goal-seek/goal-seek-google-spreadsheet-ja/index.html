@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-app="goal-seek">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- built by goal-seek-sheets/website/build-guides.js -->
 <title>Google スプレッドシートでゴールシークを使う 3 つの方法（例つき）</title>
 <meta name="description" content="Google スプレッドシートには Excel のゴールシーク機能がありません。数式を変形する、Google のアドオンを使う、より高速なアドオンを使うという 3 つの方法を、例を使って説明します。">
 <link rel="canonical" href="https://arbeitstyp.de/apps/goal-seek/goal-seek-google-spreadsheet-ja/">
@@ -15,55 +14,21 @@
 <link rel="alternate" hreflang="fr" href="https://arbeitstyp.de/apps/goal-seek/valeur-cible-google-sheets/">
 <link rel="alternate" hreflang="ja" href="https://arbeitstyp.de/apps/goal-seek/goal-seek-google-spreadsheet-ja/">
 <link rel="alternate" hreflang="x-default" href="https://arbeitstyp.de/apps/goal-seek/how-to-goal-seek-in-google-sheets/">
-<meta property="og:type" content="article">
+<meta property="og:site_name" content="Arbeitstyp">
 <meta property="og:title" content="Google スプレッドシートでゴールシークを使う 3 つの方法（例つき）">
 <meta property="og:description" content="Google スプレッドシートには Excel のゴールシーク機能がありません。数式を変形する、Google のアドオンを使う、より高速なアドオンを使うという 3 つの方法を、例を使って説明します。">
 <meta property="og:url" content="https://arbeitstyp.de/apps/goal-seek/goal-seek-google-spreadsheet-ja/">
-<meta property="og:image" content="https://arbeitstyp.de/apps/goal-seek/assets/guide-goal-seek-ja.png">
-<style>
-:root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#188038; }
-  @media (prefers-color-scheme: dark) {
-    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#5bb974; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'Hiragino Sans','Noto Sans JP',sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
-  main { max-width:720px; margin:0 auto; padding:48px 20px 64px; }
-  h1 { font-size:1.75rem; margin:0 0 4px; line-height:1.3; }
-  .meta { color:var(--muted); font-size:0.9rem; margin:0 0 28px; }
-  .back { margin-top:36px; }
-  h2 { font-size:1.25rem; margin:34px 0 8px; }
-  h3 { font-size:1.05rem; margin:22px 0 6px; }
-  ul, ol { padding-left:20px; margin:8px 0; }
-  li { margin:6px 0; }
-  a { color:var(--accent); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:18px 0; }
-  code { background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; font-size:0.9em; overflow-wrap:anywhere; }
-  .scroll { overflow-x:auto; margin:12px 0; }
-  table { border-collapse:collapse; margin:12px 0; width:100%; max-width:420px; }
-  .scroll table { margin:0; width:auto; max-width:none; }
-  th, td { border:1px solid var(--border); padding:6px 10px; text-align:left; font-size:0.95rem; }
-  th { background:var(--panel); }
-  table.model td:last-child, table.model th:last-child, table.num td, table.num th { text-align:right; }
-  table.num th:first-child, table.num td.l { text-align:left; }
-  .neg { background:rgba(234,67,53,.16); }
-  .pos { background:rgba(52,168,83,.20); }
-  .cta { background:var(--panel); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:8px; padding:16px 18px; margin:26px 0; }
-  .shot { margin:18px 0 22px; }
-  .shot img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; }
-  .shot figcaption { color:var(--muted); font-size:0.88rem; margin-top:8px; line-height:1.5; }
-  footer { max-width:720px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
-  .video { margin:18px 0 22px; }
-  .video-box { position:relative; }
-  .video video { display:block; width:100%; height:auto; aspect-ratio:16/9; border:1px solid var(--border); border-radius:10px; background:#edf1fa; }
-  .video button { position:absolute; inset:0; width:100%; padding:0; border:0; border-radius:10px; background:none; cursor:pointer; }
-  .video button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
-  .video .play { position:absolute; left:4.4%; bottom:8%; display:flex; align-items:center; gap:10px; height:44px; padding:0 20px 0 18px; border-radius:999px; background:#1c1e21; color:#fff; font:600 15px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'Hiragino Sans','Noto Sans JP',sans-serif; box-shadow:0 2px 10px rgba(0,0,0,.3); transition:background .15s; }
-  .video .play::before { content:''; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #fff; }
-  @media (max-width:520px) { .video .play { height:34px; gap:8px; padding:0 14px 0 13px; font-size:13px; } .video .play::before { border-width:6px 0 6px 10px; } }
-  .video button:hover .play, .video button:focus-visible .play { background:#0b57d0; }
-  .video figcaption { color:var(--muted); font-size:0.88rem; margin-top:8px; line-height:1.5; }
-</style>
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://arbeitstyp.de/assets/og/goal-seek-goal-seek-google-spreadsheet-ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=f226a2b6">
+<script src="/assets/site.js?v=e71b0b00" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -137,12 +102,20 @@
 </script>
 </head>
 <body>
-<main>
-  <h1>Google スプレッドシートでゴールシークを使う方法</h1>
-  <p class="meta">2026 年 12 月 · 7 分で読めます · <a href="../index.html" lang="en">Goal Seek, Data Table &amp; Sensitivity Analysis</a><br><a href="../how-to-goal-seek-in-google-sheets/" lang="en" hreflang="en">English</a> · <a href="../zielwertsuche-google-sheets/" lang="de" hreflang="de">Deutsch</a> · <a href="../buscar-objetivo-google-sheets/" lang="es" hreflang="es">Español</a> · <a href="../atingir-meta-google-sheets/" lang="pt-BR" hreflang="pt-BR">Português</a> · <a href="../ricerca-obiettivo-google-sheets/" lang="it" hreflang="it">Italiano</a> · <a href="../valeur-cible-google-sheets/" lang="fr" hreflang="fr">Français</a></p>
-
-
-  <p><strong>ゴールシークは、結果から逆算する機能です。</strong>数式の結果をいくつにしたいかが先に決まっていて、そうなる入力値を求めます。利益がちょうど 0 になる価格はいくらか。積立で目標額に届くには、どのくらいの利回りが必要か。最後の試験で何点取ればよいか。こうした問いに答えます。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a>
+<nav aria-label="Arbeitstyp"><details class="menu"><summary>アプリ</summary><ul><li><a href="/apps/group-audit/" hreflang="en"><img src="/assets/group-audit.svg" width="40" height="40" alt=""><span><b>Group Audit</b><span>このグループはどこで使われている？</span></span></a></li><li><a href="/apps/goal-seek/" hreflang="en"><img src="/assets/goal-seek.svg" width="40" height="40" alt=""><span><b>Goal Seek</b><span>この結果になる入力値は？</span></span></a></li><li><a href="/apps/literature-watch/" hreflang="en"><img src="/assets/literature-watch.svg" width="40" height="40" alt=""><span><b>Literature Watch</b><span>前回から何が発表された？</span></span></a></li><li><a href="/apps/group-export/" hreflang="en"><img src="/assets/group-export.svg" width="40" height="40" alt=""><span><b>Group Export</b><span>誰がどのグループにいる？</span></span></a></li></ul></details><a href="/guides/" hreflang="en">ガイド</a><a class="wide" href="/#contact">お問い合わせ</a></nav>
+</div></header>
+<section class="bar" aria-label="Goal Seek for Google Sheets"><div class="wrap"><a class="bar-app" href="/apps/goal-seek/" hreflang="en"><img src="/assets/goal-seek.svg" width="28" height="28" alt=""><b>Goal Seek</b></a><nav aria-label="Goal Seek"><a href="/apps/goal-seek/" hreflang="en">概要</a><a href="/apps/goal-seek/#guides" hreflang="en">ガイド</a><a href="/apps/goal-seek/support/" hreflang="en">サポート</a><a href="/apps/goal-seek/privacy.html" hreflang="en">プライバシー</a><a href="/apps/goal-seek/terms.html" hreflang="en">利用規約</a><span>(英語)</span></nav><a class="btn small" data-track="gs-install-bar" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek/640557799458">インストール</a></div></section>
+<main id="main"><div class="wrap doc">
+<nav class="toc" aria-label="このページの内容"><p>このページの内容</p><ol><li><a href="#example">例：損益分岐点の価格</a></li><li><a href="#formula">方法 1：数式を変形する</a></li><li><a href="#google">方法 2：Google のアドオン「Goal Seek」</a></li><li><a href="#fast-private">方法 3：Goal Seek, Data Table &amp; Sensitivity Analysis</a></li><li><a href="#savings">2 つ目の例：積立に必要な利回りは？</a></li><li><a href="#rows">複数の行をまとめて処理する</a></li><li><a href="#table">データテーブル：多くの値の結果を一覧にする</a></li><li><a href="#troubleshooting">うまくいかないとき</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<article>
+<header><h1>Google スプレッドシートでゴールシークを使う方法</h1>
+<p class="meta">2026 年 12 月 · 7 分で読めます · <a href="../index.html" lang="en">Goal Seek, Data Table &amp; Sensitivity Analysis</a></p>
+<p class="langs"><span>他の言語</span> <a href="../how-to-goal-seek-in-google-sheets/" lang="en" hreflang="en">English</a> <a href="../zielwertsuche-google-sheets/" lang="de" hreflang="de">Deutsch</a> <a href="../buscar-objetivo-google-sheets/" lang="es" hreflang="es">Español</a> <a href="../atingir-meta-google-sheets/" lang="pt-BR" hreflang="pt-BR">Português</a> <a href="../ricerca-obiettivo-google-sheets/" lang="it" hreflang="it">Italiano</a> <a href="../valeur-cible-google-sheets/" lang="fr" hreflang="fr">Français</a></p></header>
+<details class="toc-small"><summary>このページの内容</summary><ol><li><a href="#example">例：損益分岐点の価格</a></li><li><a href="#formula">方法 1：数式を変形する</a></li><li><a href="#google">方法 2：Google のアドオン「Goal Seek」</a></li><li><a href="#fast-private">方法 3：Goal Seek, Data Table &amp; Sensitivity Analysis</a></li><li><a href="#savings">2 つ目の例：積立に必要な利回りは？</a></li><li><a href="#rows">複数の行をまとめて処理する</a></li><li><a href="#table">データテーブル：多くの値の結果を一覧にする</a></li><li><a href="#troubleshooting">うまくいかないとき</a></li><li><a href="#faq">よくある質問</a></li></ol></details>
+<p><strong>ゴールシークは、結果から逆算する機能です。</strong>数式の結果をいくつにしたいかが先に決まっていて、そうなる入力値を求めます。利益がちょうど 0 になる価格はいくらか。積立で目標額に届くには、どのくらいの利回りが必要か。最後の試験で何点取ればよいか。こうした問いに答えます。</p>
 
   <div class="panel">
     <strong>要点：</strong>Google スプレッドシートには、ゴールシーク機能が<em>標準では付いていません</em>。Excel では［データ］→［What-If 分析］→［ゴール シーク］にあります。Google スプレッドシートでは、次の 3 つの方法があります。
@@ -153,27 +126,27 @@
     </ol>
   </div>
 
-  <h2 id="example">例：損益分岐点の価格</h2>
+  <h2 id="example">例：損益分岐点の価格<a class="hash" href="#example" aria-hidden="true" tabindex="-1"></a></h2>
   <p>商品を販売していて、いくら以上の価格なら赤字にならないかを知りたいとします。</p>
-  <table class="model">
-    <tr><th></th><th>A</th><th>B</th></tr>
+  <div class="tablewrap"><table class="model">
+    <tr><td></td><th>A</th><th>B</th></tr>
     <tr><td><strong>1</strong></td><td>販売数</td><td>400</td></tr>
     <tr><td><strong>2</strong></td><td>価格</td><td>4,900</td></tr>
     <tr><td><strong>3</strong></td><td>1 個あたりの変動費</td><td>3,100</td></tr>
     <tr><td><strong>4</strong></td><td>固定費</td><td>900,000</td></tr>
     <tr><td><strong>5</strong></td><td>利益</td><td>=B1*(B2-B3)-B4</td></tr>
-  </table>
+  </table></div>
   <p>価格が 4,900 円のとき、利益は <strong>−180,000 円</strong>です。目標は、<strong>B2 を変えて B5 を 0 にすること</strong>です。答えは 5,350 円で、これを Google スプレッドシートで求めます。</p>
 
-  <h2 id="formula">方法 1：数式を変形する</h2>
+  <h2 id="formula">方法 1：数式を変形する<a class="hash" href="#formula" aria-hidden="true" tabindex="-1"></a></h2>
   <p>入力値について数式を解けるなら、ツールは必要ありません。損益分岐点の価格は簡単な計算で求められます。</p>
   <p><code>=B3+B4/B1</code> → 3,100 + 900,000 / 400 = <strong>5,350</strong></p>
   <p>ただし、複利、税金や割引の重なり、IF による条件分岐、表の検索、複数のシートにまたがる計算など、数式のつながりが複雑になると、この方法は使えません。その場合は、値を手作業で試すか、アドオンに任せることになります。</p>
 
-  <h2 id="google">方法 2：Google のアドオン「Goal Seek」</h2>
+  <h2 id="google">方法 2：Google のアドオン「Goal Seek」<a class="hash" href="#google" aria-hidden="true" tabindex="-1"></a></h2>
   <p>Google が無料で公開しているアドオンで、Google Workspace Marketplace からインストールできます。上のような例なら答えにたどり着きます。ただし、知っておきたい点があります。<em>すべて</em>のスプレッドシートへのアクセス権を求められ、5 段階評価の平均は 2.8 です（2026 年 12 月時点）。レビューには、時間がかかる、SUMIFS などの数式では解が見つからないまま止まる、という声もあります。問題なく使えているなら、そのままで構いません。</p>
 
-  <h2 id="fast-private">方法 3：Goal Seek, Data Table &amp; Sensitivity Analysis</h2>
+  <h2 id="fast-private">方法 3：Goal Seek, Data Table &amp; Sensitivity Analysis<a class="hash" href="#fast-private" aria-hidden="true" tabindex="-1"></a></h2>
   <p>同じことができる、私たちが開発したアドオンです。</p>
   <ul>
     <li><strong>日本語対応：</strong>表示は Google アカウントの言語に合わせて切り替わります。</li>
@@ -200,24 +173,24 @@
     <strong>試してみる：</strong><a data-track="gs-install-ja-cta" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek/640557799458">Google Workspace Marketplace から Goal Seek, Data Table &amp; Sensitivity Analysis をインストール</a>。無料で、1 日の実行回数に制限はなく、日本語で使えます。
   </div>
 
-  <h2 id="savings">2 つ目の例：積立に必要な利回りは？</h2>
+  <h2 id="savings">2 つ目の例：積立に必要な利回りは？<a class="hash" href="#savings" aria-hidden="true" tabindex="-1"></a></h2>
   <p>数式を変形しても、求めたい値について解けない場合があります。たとえば、毎月 25,000 円を 10 年間積み立てて、4,000,000 円にしたいとします。</p>
-  <table class="model">
-    <tr><th></th><th>A</th><th>B</th></tr>
+  <div class="tablewrap"><table class="model">
+    <tr><td></td><th>A</th><th>B</th></tr>
     <tr><td><strong>1</strong></td><td>毎月の積立額</td><td>25,000</td></tr>
     <tr><td><strong>2</strong></td><td>月数</td><td>120</td></tr>
     <tr><td><strong>3</strong></td><td>月あたりの利回り</td><td>0.30%</td></tr>
     <tr><td><strong>4</strong></td><td>最終的な金額</td><td>=B1*((1+B3)^B2-1)/B3</td></tr>
-  </table>
+  </table></div>
   <p>目標は、<strong>B3 を変えて B4 を 4,000,000 にすること</strong>です。答えは<strong>月に約 0.46%</strong>、年にすると約 5.7% です。この値は数式の変形では求められませんが、ゴールシークなら数回の計算で見つかります。</p>
 
-  <h2 id="rows">複数の行をまとめて処理する</h2>
+  <h2 id="rows">複数の行をまとめて処理する<a class="hash" href="#rows" aria-hidden="true" tabindex="-1"></a></h2>
   <p>50 種類の商品それぞれについて損益分岐点の価格を知りたいときは、セルの代わりに、同じ大きさの範囲を指定します。たとえば <code>F2:F51</code> と <code>C2:C51</code> です。行ごとに解が求められ、一度に最大 500 行まで処理できます。合計などを通じて行どうしが影響し合う場合にも対応しています。</p>
 
-  <h2 id="table">データテーブル：多くの値の結果を一覧にする</h2>
+  <h2 id="table">データテーブル：多くの値の結果を一覧にする<a class="hash" href="#table" aria-hidden="true" tabindex="-1"></a></h2>
   <p>Excel の［What-If 分析］メニューには、一連の入力値について結果を計算するデータテーブルもあります。このアドオンでは［データテーブル］タブで同じことができます。入力値のセルを 1 つまたは 2 つ選び、開始、終了、刻みを指定すると、新しいシートに表が作成されます。入力が 2 つの場合は値の大小に応じて色分けされ、1 つの場合は折れ線グラフが付きます。</p>
 
-  <h2 id="troubleshooting">うまくいかないとき</h2>
+  <h2 id="troubleshooting">うまくいかないとき<a class="hash" href="#troubleshooting" aria-hidden="true" tabindex="-1"></a></h2>
   <ul>
     <li><strong>「解が見つかりませんでした」：</strong>試したどの値でも、数式の結果が目標値になりませんでした。2 乗した値は負にならないなど、そもそも到達できない場合がよくあります。［詳細オプション］で開始値を変えたり、下限と上限を設定したりすると見つかることもあります。</li>
     <li><strong>結果が段階的に変わる：</strong>四捨五入、段階的な料率、表の検索などでは、ちょうど目標値になる入力値がないことがあります。アドオンはこれを判別し、目標値に最も近くなる値を入力します。</li>
@@ -227,71 +200,29 @@
   </ul>
 
 
-  <h2 id="faq">よくある質問</h2>
-  <h3>Google スプレッドシートにゴールシークはありますか？</h3>
+  <h2 id="faq">よくある質問<a class="hash" href="#faq" aria-hidden="true" tabindex="-1"></a></h2>
+  <h3 id="google-2">Google スプレッドシートにゴールシークはありますか？<a class="hash" href="#google-2" aria-hidden="true" tabindex="-1"></a></h3>
   <p>標準では付いていません。Excel では［データ］→［What-If 分析］にあります。Google スプレッドシートでは、アドオンを使うか、数式を自分で変形します。</p>
-  <h3>無料で使えますか？</h3>
+  <h3 id="section">無料で使えますか？<a class="hash" href="#section" aria-hidden="true" tabindex="-1"></a></h3>
   <p>はい。Google のアドオンも、私たちのアドオンも無料です。私たちのアドオンには 1 日の回数制限もありません。</p>
-  <h3>複数のセルを同時に変えられますか？</h3>
+  <h3 id="section-2">複数のセルを同時に変えられますか？<a class="hash" href="#section-2" aria-hidden="true" tabindex="-1"></a></h3>
   <p>1 つの数式につき、変化させるセルは 1 つです。範囲を指定すれば、多くの数式を一度に解くことができます。制約条件つきで複数の変数を最適化したい場合は、ソルバーという別の種類のツールが必要です。</p>
-  <h3>データは安全ですか？</h3>
+  <h3 id="section-3">データは安全ですか？<a class="hash" href="#section-3" aria-hidden="true" tabindex="-1"></a></h3>
   <p>インストールするときに、求められる権限を確認してください。Google のアドオンは、すべてのスプレッドシートへのアクセス権を求めます。私たちのアドオンが使うのは、開いたファイルだけに限定された権限 <code>spreadsheets.currentonly</code> で、外部のサーバーには何も送信しません。詳しくは<a href="../privacy.html" lang="en">プライバシー ポリシー（英語）</a>をご覧ください。</p>
+</article>
+</div><aside class="next"><div class="wrap">
+<div class="next-app"><img src="/assets/goal-seek.svg" width="56" height="56" alt=""><div><p class="next-name">Goal Seek for Google Sheets</p><p>この結果になる入力値は？</p></div><p class="next-go"><a class="btn" data-track="gs-install-guide-end" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek/640557799458">インストール</a><a class="more" href="/apps/goal-seek/" hreflang="en">概要</a></p></div>
 
-  <p class="meta back"><a href="../index.html" lang="en">← Google スプレッドシート用 Goal Seek, Data Table &amp; Sensitivity Analysis（英語）</a></p>
-</main>
-<footer>
-  作成者：Fabian Hönes · <a href="https://arbeitstyp.de/impressum.html" lang="de">運営者情報（Impressum、ドイツ語）</a> ·
-  <a href="https://arbeitstyp.de/datenschutz.html" lang="de">サイトのプライバシー（ドイツ語）</a> · <a href="../support/" lang="en">サポート（英語）</a> ·
-  Google Sheets™、Google Workspace Marketplace™、Excel は、それぞれの所有者の商標です。
-  このサイトは Google および Microsoft と提携しておらず、両社が推奨するものでもありません。
-</footer>
-<script>
-'use strict';
-(function () {
-  // counts clicks on the Marketplace link (GoatCounter, no cookies)
-  var links = document.querySelectorAll('a[data-track]');
-  for (var i = 0; i < links.length; i++) {
-    links[i].addEventListener('click', function () {
-      try {
-        var u = new URL('https://arbeitstyp.goatcounter.com/count');
-        u.searchParams.set('p', '/' + this.getAttribute('data-track'));
-        u.searchParams.set('t', this.getAttribute('data-track'));
-        u.searchParams.set('rnd', String(Date.now()));
-        new Image().src = u.toString();
-      } catch (e) {}
-    });
-  }
-})();
-(function () {
-  // The poster is the start button; nothing is loaded before. Without this
-  // script the video has the controls of the browser. Counts the first start.
-  var videos = document.querySelectorAll('video[data-play]');
-  for (var i = 0; i < videos.length; i++) {
-    (function (v) {
-      var b = document.createElement('button'), s = document.createElement('span');
-      b.type = 'button';
-      s.className = 'play';
-      s.textContent = v.getAttribute('data-play');
-      b.appendChild(s);
-      v.controls = false;
-      v.parentNode.appendChild(b);
-      b.addEventListener('click', function () {
-        v.parentNode.removeChild(b);
-        v.controls = true;
-        v.focus();
-        var p = v.play();
-        if (p && p.catch) p.catch(function () {});
-        try {
-          var u = new URL('https://arbeitstyp.goatcounter.com/count');
-          u.searchParams.set('p', '/' + v.getAttribute('data-track'));
-          u.searchParams.set('t', v.getAttribute('data-track'));
-          u.searchParams.set('rnd', String(Date.now()));
-          new Image().src = u.toString();
-        } catch (e) {}
-      });
-    })(videos[i]);
-  }
-})();
-</script>
+</div></aside></main>
+<footer class="foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a><p><a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a></p></div>
+<nav aria-label="アプリ"><h2>アプリ</h2><ul><li><a href="/apps/group-audit/" hreflang="en">Group Audit</a></li><li><a href="/apps/goal-seek/" hreflang="en">Goal Seek</a></li><li><a href="/apps/literature-watch/" hreflang="en">Literature Watch</a></li><li><a href="/apps/group-export/" hreflang="en">Group Export</a></li></ul></nav>
+<nav aria-label="サポート"><h2>サポート</h2><ul><li><a href="/apps/group-audit/support/" hreflang="en">Group Audit</a></li><li><a href="/apps/goal-seek/support/" hreflang="en">Goal Seek</a></li><li><a href="/apps/literature-watch/support/" hreflang="en">Literature Watch</a></li><li><a href="/apps/group-export/support/" hreflang="en">Group Export</a></li></ul></nav>
+<nav class="foot-guides" aria-label="ガイド"><h2>ガイド</h2><ul><li><a href="/apps/goal-seek/goal-seek-google-spreadsheet-ja/">Google スプレッドシートでゴールシークを使う方法</a></li><li><a href="/guides/" hreflang="en">すべてのガイド</a></li></ul></nav>
+</div>
+<div class="foot-end"><p class="foot-legal"><a href="/impressum.html" hreflang="de">運営者情報（Impressum、ドイツ語）</a><a href="/datenschutz.html" hreflang="de">サイトのプライバシー（ドイツ語）</a><a href="/kognit/" hreflang="de">Kognit</a></p>
+<p>作成者：Fabian Hönes。 Google Sheets™、Google Workspace Marketplace™、Excel は、それぞれの所有者の商標です。 このサイトは Google および Microsoft と提携しておらず、両社が推奨するものでもありません。</p></div>
+</div></footer>
 </body>
 </html>

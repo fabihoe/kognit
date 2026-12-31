@@ -1,46 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-app="group-audit">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Security &amp; Incident Response — Group Audit for Jira</title>
 <meta name="description" content="Security practices and incident response plan for Group Audit for Jira: how the app is built, how vulnerabilities are handled, and how customers and Atlassian are notified.">
-<style>
-  :root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#1868db; }
-  @media (prefers-color-scheme: dark) {
-    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#669df1; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
-  main { max-width:720px; margin:0 auto; padding:48px 20px 64px; }
-  h1 { font-size:1.7rem; margin:0 0 4px; }
-  .meta { color:var(--muted); font-size:0.9rem; margin:0 0 28px; }
-  h2 { font-size:1.15rem; margin:28px 0 8px; }
-  h3 { font-size:1rem; margin:18px 0 6px; }
-  ul, ol { padding-left:20px; margin:8px 0; }
-  li { margin:4px 0; }
-  a { color:var(--accent); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:18px 0; }
-  table { border-collapse:collapse; width:100%; margin:10px 0; font-size:0.95rem; }
-  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
-  th { color:var(--muted); font-weight:600; }
-  footer { max-width:720px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
-</style>
+<meta property="og:site_name" content="Arbeitstyp">
+<meta property="og:title" content="Security &amp; Incident Response — Group Audit for Jira">
+<meta property="og:description" content="Security practices and incident response plan for Group Audit for Jira: how the app is built, how vulnerabilities are handled, and how customers and Atlassian are notified.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://arbeitstyp.de/assets/og/group-audit.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=f226a2b6">
+<script src="/assets/site.js?v=e71b0b00" defer></script>
+
 </head>
 <body>
-<main>
-  <h1>Security &amp; Incident Response — Group Audit for Jira</h1>
-  <p class="meta">Version 1.4 (26 December 2026) · Effective with app version 4.0 · Applies to the Marketplace app “Group Audit for Jira (Find Where a Group Is Used)”</p>
-
-  <div class="panel">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a>
+<nav aria-label="Arbeitstyp"><details class="menu"><summary>Apps</summary><ul><li><a href="/apps/group-audit/"><img src="/assets/group-audit.svg" width="40" height="40" alt=""><span><b>Group Audit</b><span>Where is this group used?</span></span></a></li><li><a href="/apps/goal-seek/"><img src="/assets/goal-seek.svg" width="40" height="40" alt=""><span><b>Goal Seek</b><span>Which input gives me this result?</span></span></a></li><li><a href="/apps/literature-watch/"><img src="/assets/literature-watch.svg" width="40" height="40" alt=""><span><b>Literature Watch</b><span>What was published since we last looked?</span></span></a></li><li><a href="/apps/group-export/"><img src="/assets/group-export.svg" width="40" height="40" alt=""><span><b>Group Export</b><span>Who is in which group?</span></span></a></li></ul></details><a href="/guides/">Guides</a><a class="wide" href="/#contact">Contact</a></nav>
+</div></header>
+<section class="bar" aria-label="Group Audit for Jira"><div class="wrap"><a class="bar-app" href="/apps/group-audit/"><img src="/assets/group-audit.svg" width="28" height="28" alt=""><b>Group Audit</b></a><nav aria-label="Group Audit"><a href="/apps/group-audit/">Overview</a><a href="/apps/group-audit/#guides">Guides</a><a href="/apps/group-audit/docs/">Documentation</a><a href="/apps/group-audit/support/">Support</a><a href="/apps/group-audit/security/" aria-current="page">Security</a><a href="/apps/group-audit/privacy.html">Privacy</a></nav><a class="btn small" data-track="ga-install-bar" target="_blank" rel="noopener" href="https://marketplace.atlassian.com/apps/1133367000">Install</a></div></section>
+<main id="main"><div class="wrap doc">
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#how-the-app-is-built">1. How the app is built</a></li><li><a href="#rovo-agent-skill-and-mcp-tools-since-version-3-1">2. Rovo agent, skill and MCP tools (since version 3.1)</a></li><li><a href="#secure-development">3. Secure development</a></li><li><a href="#vulnerability-handling">4. Vulnerability handling</a></li><li><a href="#incident-response-plan">5. Incident response plan</a></li><li><a href="#business-continuity">6. Business continuity</a></li><li><a href="#review">7. Review</a></li></ol></nav>
+<article>
+<header><h1>Security &amp; Incident Response</h1>
+<p class="meta">Version 1.4 (26 December 2026) · Effective with app version 4.0 · Applies to the Marketplace app “Group Audit for Jira (Find Where a Group Is Used)”</p></header>
+<details class="toc-small"><summary>On this page</summary><ol><li><a href="#how-the-app-is-built">1. How the app is built</a></li><li><a href="#rovo-agent-skill-and-mcp-tools-since-version-3-1">2. Rovo agent, skill and MCP tools (since version 3.1)</a></li><li><a href="#secure-development">3. Secure development</a></li><li><a href="#vulnerability-handling">4. Vulnerability handling</a></li><li><a href="#incident-response-plan">5. Incident response plan</a></li><li><a href="#business-continuity">6. Business continuity</a></li><li><a href="#review">7. Review</a></li></ol></details>
+<div class="panel">
     <strong>Report a security issue:</strong>
     <a href="mailto:kontakt@arbeitstyp.de?subject=SECURITY%20Group%20Audit">kontakt@arbeitstyp.de</a>
     with “SECURITY” in the subject line. Reports are read first and acknowledged
     within two business days.
   </div>
 
-  <h2>1. How the app is built</h2>
+  <h2 id="how-the-app-is-built">1. How the app is built<a class="hash" href="#how-the-app-is-built" aria-hidden="true" tabindex="-1"></a></h2>
   <ul>
     <li><strong>Runs on Atlassian.</strong> The app is a Forge app and runs entirely
       on Atlassian’s infrastructure. There is no remote backend, no web trigger and
@@ -81,7 +82,7 @@
       or third-party credentials and holds no API keys.</li>
   </ul>
 
-  <h2>2. Rovo agent, skill and MCP tools (since version 3.1)</h2>
+  <h2 id="rovo-agent-skill-and-mcp-tools-since-version-3-1">2. Rovo agent, skill and MCP tools (since version 3.1)<a class="hash" href="#rovo-agent-skill-and-mcp-tools-since-version-3-1" aria-hidden="true" tabindex="-1"></a></h2>
   <p>
     Since version 3.1 an admin can ask the same questions in Atlassian Rovo. For that the
     app has five small read-only functions: <code>find-group-usage</code>,
@@ -129,7 +130,7 @@
       View app details → Logs access</em>.</li>
   </ul>
 
-  <h2>3. Secure development</h2>
+  <h2 id="secure-development">3. Secure development<a class="hash" href="#secure-development" aria-hidden="true" tabindex="-1"></a></h2>
   <ul>
     <li>Source code lives in a private Git repository with two-factor authentication
       enforced; the developer workstation uses full-disk encryption, automatic
@@ -150,7 +151,7 @@
       the Atlassian Marketplace Security (AMS) project.</li>
   </ul>
 
-  <h2>4. Vulnerability handling</h2>
+  <h2 id="vulnerability-handling">4. Vulnerability handling<a class="hash" href="#vulnerability-handling" aria-hidden="true" tabindex="-1"></a></h2>
   <p>
     We follow Atlassian’s
     <a href="https://developer.atlassian.com/platform/marketplace/security-bugfix-policy/">Security Bug Fix Policy for Marketplace apps</a>.
@@ -160,14 +161,14 @@
     are limited in impact, but every report is treated as real until proven otherwise.
   </p>
 
-  <h2>5. Incident response plan</h2>
+  <h2 id="incident-response-plan">5. Incident response plan<a class="hash" href="#incident-response-plan" aria-hidden="true" tabindex="-1"></a></h2>
   <p>
     A security incident is any confirmed or suspected event in which the app could
     have exposed, altered or made unavailable customer data, or in which the app’s
     source code, build pipeline or publishing account was compromised.
   </p>
 
-  <table>
+  <div class="tablewrap"><table>
     <tr><th style="width:26%">Step</th><th>What happens</th><th style="width:22%">Target</th></tr>
     <tr><td>1. Detect &amp; record</td>
         <td>Report received (customer, Atlassian, researcher, own monitoring). Open an
@@ -199,9 +200,9 @@
         <td>Write up root cause, timeline and preventive changes; update this plan
             and the release checklist accordingly.</td>
         <td>Within 14 days</td></tr>
-  </table>
+  </table></div>
 
-  <h3>Roles</h3>
+  <h3 id="roles">Roles<a class="hash" href="#roles" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     The app is developed and operated by a single person, who acts as product
     owner, engineer and security contact. All incident communication comes from
@@ -209,14 +210,14 @@
     contact is registered as the app’s security contact with Atlassian.
   </p>
 
-  <h3>Communication principles</h3>
+  <h3 id="communication-principles">Communication principles<a class="hash" href="#communication-principles" aria-hidden="true" tabindex="-1"></a></h3>
   <ul>
     <li>Say what is known, what is not yet known, and when the next update comes.</li>
     <li>Never ask customers for credentials or access to their Jira site.</li>
     <li>Do not close an incident before Atlassian and affected customers have been informed.</li>
   </ul>
 
-  <h2>6. Business continuity</h2>
+  <h2 id="business-continuity">6. Business continuity<a class="hash" href="#business-continuity" aria-hidden="true" tabindex="-1"></a></h2>
   <p>
     The app has no infrastructure of its own to fail: hosting, scaling and backups
     of the runtime are Atlassian’s responsibility under the Forge platform. Source
@@ -225,17 +226,22 @@
     publishing account.
   </p>
 
-  <h2>7. Review</h2>
+  <h2 id="review">7. Review<a class="hash" href="#review" aria-hidden="true" tabindex="-1"></a></h2>
   <p>
     This document is reviewed at every major release and at least once a year, and
     after any incident. Changes are recorded in the version line at the top.
   </p>
-</main>
-<footer>
-  <a href="../">Group Audit for Jira</a> · <a href="../docs/">Documentation</a> ·
-  <a href="../support/">Support</a> · <a href="../privacy.html">Privacy policy</a> · <a href="https://arbeitstyp.de/impressum.html">Impressum</a> · <a href="https://arbeitstyp.de/datenschutz.html">Website privacy (Datenschutz)</a> ·
-  Jira is a trademark of Atlassian Pty Ltd. This app is not affiliated with or endorsed by Atlassian.
-</footer>
-<script src="/apps/group-audit/pageview.js" defer></script>
+</article>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a><p><a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a></p></div>
+<nav aria-label="Apps"><h2>Apps</h2><ul><li><a href="/apps/group-audit/">Group Audit</a></li><li><a href="/apps/goal-seek/">Goal Seek</a></li><li><a href="/apps/literature-watch/">Literature Watch</a></li><li><a href="/apps/group-export/">Group Export</a></li></ul></nav>
+<nav aria-label="Help"><h2>Help</h2><ul><li><a href="/apps/group-audit/support/">Group Audit</a></li><li><a href="/apps/goal-seek/support/">Goal Seek</a></li><li><a href="/apps/literature-watch/support/">Literature Watch</a></li><li><a href="/apps/group-export/support/">Group Export</a></li></ul></nav>
+<nav class="foot-guides" aria-label="Guides"><h2>Guides</h2><ul><li><a href="/apps/group-audit/where-is-a-group-used-in-jira-cloud/">Where is this group used in Jira Cloud?</a></li><li><a href="/apps/group-audit/who-has-access-to-jira-project/">How to see who has access to a Jira project (space)</a></li><li><a href="/apps/group-audit/rename-group-entra-id-okta-jira-cloud/">Group renamed in Entra ID or Okta, but not in Jira Cloud?</a></li><li><a href="/apps/group-export/export-jira-group-members/">How to export Jira group members to Excel or CSV</a></li><li><a href="/apps/goal-seek/how-to-goal-seek-in-google-sheets/">How to do Goal Seek in Google Sheets</a></li><li><a href="/apps/goal-seek/what-if-analysis-google-sheets/">What-if and sensitivity analysis in Google Sheets</a></li><li><a href="/guides/">All guides</a></li></ul></nav>
+</div>
+<div class="foot-end"><p class="foot-legal"><a href="/impressum.html" hreflang="de">Legal notice (Impressum)</a><a href="/datenschutz.html" hreflang="de">Website privacy (Datenschutz)</a><a href="/kognit/" hreflang="de">Kognit</a></p>
+<p>Jira is a trademark of Atlassian Pty Ltd. This app is not affiliated with or endorsed by Atlassian.</p></div>
+</div></footer>
 </body>
 </html>

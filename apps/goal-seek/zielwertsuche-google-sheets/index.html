@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-app="goal-seek">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,51 +14,21 @@
 <link rel="alternate" hreflang="fr" href="https://arbeitstyp.de/apps/goal-seek/valeur-cible-google-sheets/">
 <link rel="alternate" hreflang="ja" href="https://arbeitstyp.de/apps/goal-seek/goal-seek-google-spreadsheet-ja/">
 <link rel="alternate" hreflang="x-default" href="https://arbeitstyp.de/apps/goal-seek/how-to-goal-seek-in-google-sheets/">
-<meta property="og:type" content="article">
+<meta property="og:site_name" content="Arbeitstyp">
 <meta property="og:title" content="Zielwertsuche in Google Sheets: 3 Wege mit Beispielen">
 <meta property="og:description" content="Google Sheets hat keine eingebaute Zielwertsuche. Drei Wege mit Beispielen: Formel umstellen, Googles Add-on oder ein schnelles, privates, auch für viele Zeilen.">
 <meta property="og:url" content="https://arbeitstyp.de/apps/goal-seek/zielwertsuche-google-sheets/">
-<meta property="og:image" content="https://arbeitstyp.de/apps/goal-seek/assets/guide-goal-seek-de.png">
-<style>
-  :root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#188038; }
-  @media (prefers-color-scheme: dark) {
-    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#5bb974; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
-  main { max-width:720px; margin:0 auto; padding:48px 20px 64px; }
-  h1 { font-size:1.75rem; margin:0 0 4px; line-height:1.3; }
-  .meta { color:var(--muted); font-size:0.9rem; margin:0 0 28px; }
-  h2 { font-size:1.25rem; margin:34px 0 8px; }
-  h3 { font-size:1.05rem; margin:22px 0 6px; }
-  ul, ol { padding-left:20px; margin:8px 0; }
-  li { margin:6px 0; }
-  a { color:var(--accent); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:18px 0; }
-  code { background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; font-size:0.9em; }
-  table { border-collapse:collapse; margin:12px 0; width:100%; max-width:440px; }
-  th, td { border:1px solid var(--border); padding:6px 10px; text-align:left; font-size:0.95rem; }
-  th { background:var(--panel); }
-  td:last-child, th:last-child { text-align:right; }
-  .cta { background:var(--panel); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:8px; padding:16px 18px; margin:26px 0; }
-  .shot { margin:18px 0 22px; }
-  .shot img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; }
-  .shot figcaption { color:var(--muted); font-size:0.88rem; margin-top:8px; line-height:1.5; }
-  /* video, from website/video.css */
-  .video { margin:18px 0 22px; }
-  .video-box { position:relative; }
-  .video video { display:block; width:100%; height:auto; aspect-ratio:16/9; border:1px solid var(--border); border-radius:10px; background:#edf1fa; }
-  .video button { position:absolute; inset:0; width:100%; padding:0; border:0; border-radius:10px; background:none; cursor:pointer; }
-  .video button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
-  .video .play { position:absolute; left:4.4%; bottom:8%; display:flex; align-items:center; gap:10px; height:44px; padding:0 20px 0 18px; border-radius:999px; background:#1c1e21; color:#fff; font:600 15px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'Hiragino Sans','Noto Sans JP',sans-serif; box-shadow:0 2px 10px rgba(0,0,0,.3); transition:background .15s; }
-  .video .play::before { content:''; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #fff; }
-  @media (max-width:520px) { .video .play { height:34px; gap:8px; padding:0 14px 0 13px; font-size:13px; } .video .play::before { border-width:6px 0 6px 10px; } }
-  .video button:hover .play, .video button:focus-visible .play { background:#0b57d0; }
-  .video figcaption { color:var(--muted); font-size:0.88rem; margin-top:8px; line-height:1.5; }
-/* end of video */
-  footer { max-width:720px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
-</style>
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://arbeitstyp.de/assets/og/goal-seek-zielwertsuche-google-sheets.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=f226a2b6">
+<script src="/assets/site.js?v=e71b0b00" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -122,27 +92,23 @@
   ]
 }
 </script>
-<script type="application/ld+json" id="video-data">
-{
-  "@context": "https://schema.org",
-  "@type": "VideoObject",
-  "name": "Zielwertsuche in Google Sheets: so geht’s (kostenloses Add-on, wie in Excel)",
-  "description": "In 70 Sekunden: Goal Seek, Data Table & Sensitivity Analysis installieren, den Break-even-Preis finden, neun Zeilen auf einmal lösen und eine Datentabelle erstellen.",
-  "inLanguage": "de",
-  "thumbnailUrl": "https://arbeitstyp.de/apps/goal-seek/assets/tutorial-video-de.jpg",
-  "contentUrl": "https://arbeitstyp.de/apps/goal-seek/assets/goal-seek-de.mp4",
-  "uploadDate": "2026-12-31T16:34:10+01:00",
-  "duration": "PT1M12S"
-}
-</script><!-- end of video data -->
 </head>
 <body>
-<main>
-  <h1>Zielwertsuche in Google Sheets</h1>
-  <p class="meta">Stand Dezember 2026 · 8 Minuten Lesezeit ·
-    <a href="../index.html" lang="en">Goal Seek, Data Table &amp; Sensitivity Analysis</a><br><a href="../how-to-goal-seek-in-google-sheets/" lang="en" hreflang="en">English</a> · <a href="../buscar-objetivo-google-sheets/" lang="es" hreflang="es">Español</a> · <a href="../atingir-meta-google-sheets/" lang="pt-BR" hreflang="pt-BR">Português</a> · <a href="../ricerca-obiettivo-google-sheets/" lang="it" hreflang="it">Italiano</a> · <a href="../valeur-cible-google-sheets/" lang="fr" hreflang="fr">Français</a> · <a href="../goal-seek-google-spreadsheet-ja/" lang="ja" hreflang="ja">日本語</a></p>
-
-  <p><strong>Die Zielwertsuche rechnet rückwärts:</strong> Du weißt, welches
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/de/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a>
+<nav aria-label="Arbeitstyp"><details class="menu"><summary>Apps</summary><ul><li><a href="/apps/group-audit/" hreflang="en"><img src="/assets/group-audit.svg" width="40" height="40" alt=""><span><b>Group Audit</b><span>Wo wird diese Gruppe verwendet?</span></span></a></li><li><a href="/apps/goal-seek/" hreflang="en"><img src="/assets/goal-seek.svg" width="40" height="40" alt=""><span><b>Goal Seek</b><span>Welche Eingabe bringt mich zu diesem Ergebnis?</span></span></a></li><li><a href="/apps/literature-watch/" hreflang="en"><img src="/assets/literature-watch.svg" width="40" height="40" alt=""><span><b>Literature Watch</b><span>Was ist seit dem letzten Mal erschienen?</span></span></a></li><li><a href="/apps/group-export/" hreflang="en"><img src="/assets/group-export.svg" width="40" height="40" alt=""><span><b>Group Export</b><span>Wer ist in welcher Gruppe?</span></span></a></li></ul></details><a href="/guides/" hreflang="en">Anleitungen</a><a class="wide" href="/de/#contact">Kontakt</a></nav>
+</div></header>
+<section class="bar" aria-label="Goal Seek for Google Sheets"><div class="wrap"><a class="bar-app" href="/apps/goal-seek/" hreflang="en"><img src="/assets/goal-seek.svg" width="28" height="28" alt=""><b>Goal Seek</b></a><nav aria-label="Goal Seek"><a href="/apps/goal-seek/" hreflang="en">Überblick</a><a href="/apps/goal-seek/#guides" hreflang="en">Anleitungen</a><a href="/apps/goal-seek/support/" hreflang="en">Hilfe</a><a href="/apps/goal-seek/privacy.html" hreflang="en">Datenschutz</a><a href="/apps/goal-seek/terms.html" hreflang="en">Bedingungen</a><span>(auf Englisch)</span></nav><a class="btn small" data-track="gs-install-bar" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek/640557799458">Installieren</a></div></section>
+<main id="main"><div class="wrap doc">
+<nav class="toc" aria-label="Auf dieser Seite"><p>Auf dieser Seite</p><ol><li><a href="#beispiel">Das Beispiel: ein Break-even-Preis</a></li><li><a href="#formel">Weg 1: Formel umstellen</a></li><li><a href="#google-addon">Weg 2: Googles Add-on „Goal Seek“</a></li><li><a href="#fast-private">Weg 3: Goal Seek, Data Table &amp; Sensitivity Analysis</a></li><li><a href="#sparplan">Zweites Beispiel: Welche Rendite braucht dein Sparplan?</a></li><li><a href="#zeilen">Zielwertsuche für viele Zeilen auf einmal</a></li><li><a href="#datentabelle">Die andere Richtung: Datentabellen</a></li><li><a href="#probleme">Wenn die Zielwertsuche nicht klappt</a></li><li><a href="#faq">Häufige Fragen</a></li></ol></nav>
+<article>
+<header><h1>Zielwertsuche in Google Sheets</h1>
+<p class="meta">Stand Dezember 2026 · 8 Minuten Lesezeit ·
+    <a href="../index.html" lang="en">Goal Seek, Data Table &amp; Sensitivity Analysis</a></p>
+<p class="langs"><span>Auch auf</span> <a href="../how-to-goal-seek-in-google-sheets/" lang="en" hreflang="en">English</a> <a href="../buscar-objetivo-google-sheets/" lang="es" hreflang="es">Español</a> <a href="../atingir-meta-google-sheets/" lang="pt-BR" hreflang="pt-BR">Português</a> <a href="../ricerca-obiettivo-google-sheets/" lang="it" hreflang="it">Italiano</a> <a href="../valeur-cible-google-sheets/" lang="fr" hreflang="fr">Français</a> <a href="../goal-seek-google-spreadsheet-ja/" lang="ja" hreflang="ja">日本語</a></p></header>
+<details class="toc-small"><summary>Auf dieser Seite</summary><ol><li><a href="#beispiel">Das Beispiel: ein Break-even-Preis</a></li><li><a href="#formel">Weg 1: Formel umstellen</a></li><li><a href="#google-addon">Weg 2: Googles Add-on „Goal Seek“</a></li><li><a href="#fast-private">Weg 3: Goal Seek, Data Table &amp; Sensitivity Analysis</a></li><li><a href="#sparplan">Zweites Beispiel: Welche Rendite braucht dein Sparplan?</a></li><li><a href="#zeilen">Zielwertsuche für viele Zeilen auf einmal</a></li><li><a href="#datentabelle">Die andere Richtung: Datentabellen</a></li><li><a href="#probleme">Wenn die Zielwertsuche nicht klappt</a></li><li><a href="#faq">Häufige Fragen</a></li></ol></details>
+<p><strong>Die Zielwertsuche rechnet rückwärts:</strong> Du weißt, welches
   Ergebnis eine Formel liefern soll, und suchst den Eingabewert dazu. Bei
   welchem Preis ist der Gewinn genau null? Welche monatliche Rendite braucht
   dein Sparplan, damit am Ende 40.000&nbsp;€ herauskommen? Welche Note brauchst
@@ -160,22 +126,22 @@
     </ol>
   </div>
 
-  <h2 id="beispiel">Das Beispiel: ein Break-even-Preis</h2>
+  <h2 id="beispiel">Das Beispiel: ein Break-even-Preis<a class="hash" href="#beispiel" aria-hidden="true" tabindex="-1"></a></h2>
   <p>Du verkaufst ein Produkt und willst wissen, ab welchem Preis du kein Geld
   mehr verlierst:</p>
-  <table>
-    <tr><th></th><th>A</th><th>B</th></tr>
+  <div class="tablewrap"><table>
+    <tr><td></td><th>A</th><th>B</th></tr>
     <tr><td><strong>1</strong></td><td>Absatz (Stück)</td><td>400</td></tr>
     <tr><td><strong>2</strong></td><td>Preis pro Stück</td><td>49,00&nbsp;€</td></tr>
     <tr><td><strong>3</strong></td><td>Variable Kosten pro Stück</td><td>31,00&nbsp;€</td></tr>
     <tr><td><strong>4</strong></td><td>Fixkosten</td><td>9.000,00&nbsp;€</td></tr>
     <tr><td><strong>5</strong></td><td>Gewinn</td><td>=B1*(B2-B3)-B4</td></tr>
-  </table>
+  </table></div>
   <p>Bei einem Preis von 49,00&nbsp;€ zeigt der Gewinn <strong>−1.800,00&nbsp;€</strong>.
   Das Ziel: <strong>B5 soll 0 werden, indem B2 verändert wird.</strong> Die
   Antwort ist 53,50&nbsp;€, und genau die soll Google Sheets finden.</p>
 
-  <h2 id="formel">Weg 1: Formel umstellen</h2>
+  <h2 id="formel">Weg 1: Formel umstellen<a class="hash" href="#formel" aria-hidden="true" tabindex="-1"></a></h2>
   <p>Lässt sich die Formel nach dem Eingabewert auflösen, brauchst du kein
   Werkzeug. Der Break-even-Preis ist einfache Algebra:</p>
   <p><code>=B3+B4/B1</code> ergibt 31 + 9.000 / 400 = <strong>53,50</strong></p>
@@ -184,7 +150,7 @@
   Tabellen oder Werte aus mehreren Blättern. Dann probierst du entweder von
   Hand Werte aus, oder du lässt ein Add-on suchen.</p>
 
-  <h2 id="google-addon">Weg 2: Googles Add-on „Goal Seek“</h2>
+  <h2 id="google-addon">Weg 2: Googles Add-on „Goal Seek“<a class="hash" href="#google-addon" aria-hidden="true" tabindex="-1"></a></h2>
   <ol>
     <li><em>Erweiterungen › Add-ons › Add-ons aufrufen</em>, nach „Goal Seek“
       suchen und das Add-on von Google installieren.</li>
@@ -199,7 +165,7 @@
   Suchen, die ohne Lösung abbrechen, etwa bei SUMMEWENNS. Wenn es bei dir gut läuft, bleib dabei. Wenn es dir zu langsam
   ist oder an deinem Modell scheitert, ist der dritte Weg genau dafür gebaut.</p>
 
-  <h2 id="fast-private">Weg 3: Goal Seek, Data Table &amp; Sensitivity Analysis</h2>
+  <h2 id="fast-private">Weg 3: Goal Seek, Data Table &amp; Sensitivity Analysis<a class="hash" href="#fast-private" aria-hidden="true" tabindex="-1"></a></h2>
   <p><a href="../index.html" lang="en">Goal Seek, Data Table &amp; Sensitivity Analysis</a> ist
   unser Add-on für dieselbe Aufgabe:</p>
   <ul>
@@ -218,13 +184,13 @@
     <li><strong>Auch für Listen:</strong> Es löst bis zu 500 Zeilen in einem Lauf
       (<a href="#zeilen">siehe unten</a>).</li>
   </ul>
-  <!-- video, from website/videos.js -->
+  
   <figure class="video" id="video">
     <div class="video-box"><video controls preload="none" playsinline width="1280" height="720" poster="../assets/tutorial-video-de.jpg"
       aria-label="Zielwertsuche in Google Sheets: so geht’s (kostenloses Add-on, wie in Excel)" data-play="Video ansehen · 1:11" data-track="gs-video-play-de"><source src="../assets/goal-seek-de.mp4" type="video/mp4"><a href="../assets/goal-seek-de.mp4">Video ansehen</a></video></div>
     <figcaption>Alle Schritte im Video, 70 Sekunden, ohne Ton: der Break-even-Preis, neun Zeilen auf einmal und eine Datentabelle.</figcaption>
   </figure>
-<!-- end of video -->
+
   <p>So geht es mit dem Beispiel:</p>
   <ol>
     <li><a data-track="gs-install-zielwertsuche-steps" target="_blank" rel="noopener"
@@ -255,23 +221,23 @@
     <a href="../index.html" lang="en">Mehr über das Add-on (Englisch).</a>
   </div>
 
-  <h2 id="sparplan">Zweites Beispiel: Welche Rendite braucht dein Sparplan?</h2>
+  <h2 id="sparplan">Zweites Beispiel: Welche Rendite braucht dein Sparplan?<a class="hash" href="#sparplan" aria-hidden="true" tabindex="-1"></a></h2>
   <p>Manche Fragen lassen sich gar nicht nach dem Eingabewert auflösen.
   Angenommen, du sparst 10 Jahre lang jeden Monat 250&nbsp;€ und willst am Ende
   40.000&nbsp;€ haben:</p>
-  <table>
-    <tr><th></th><th>A</th><th>B</th></tr>
+  <div class="tablewrap"><table>
+    <tr><td></td><th>A</th><th>B</th></tr>
     <tr><td><strong>1</strong></td><td>Monatliche Sparrate</td><td>250,00&nbsp;€</td></tr>
     <tr><td><strong>2</strong></td><td>Monate</td><td>120</td></tr>
     <tr><td><strong>3</strong></td><td>Monatliche Rendite</td><td>0,30&nbsp;%</td></tr>
     <tr><td><strong>4</strong></td><td>Endwert</td><td>=B1*((1+B3)^B2-1)/B3</td></tr>
-  </table>
+  </table></div>
   <p>Zielwertsuche: <strong>B4 soll 40.000 werden, indem B3 verändert
   wird.</strong> Das Ergebnis liegt bei etwa <strong>0,46&nbsp;% pro Monat</strong>,
   also rund 5,7&nbsp;% pro Jahr. Diese Zahl bekommst du mit Algebra nicht
   sauber heraus, eine Zielwertsuche findet sie in ein paar Schritten.</p>
 
-  <h2 id="zeilen">Zielwertsuche für viele Zeilen auf einmal</h2>
+  <h2 id="zeilen">Zielwertsuche für viele Zeilen auf einmal<a class="hash" href="#zeilen" aria-hidden="true" tabindex="-1"></a></h2>
   <p>In Excel müsstest du die Zielwertsuche für jede Zeile einer Liste einzeln
   starten. In unserem Add-on gibst du statt einzelner Zellen
   gleich große Bereiche an. Angenommen, in Spalte B stehen die Kosten von neun
@@ -288,7 +254,7 @@
   <p>Bis zu 500 Zeilen gehen in einem Lauf, auch wenn die Zeilen sich gegenseitig
   beeinflussen, etwa über eine Summe oder einen laufenden Saldo.</p>
 
-  <h2 id="datentabelle">Die andere Richtung: Datentabellen</h2>
+  <h2 id="datentabelle">Die andere Richtung: Datentabellen<a class="hash" href="#datentabelle" aria-hidden="true" tabindex="-1"></a></h2>
   <p>Die Zielwertsuche geht vom Ergebnis aus und findet die Eingabe. Eine
   <em>Datentabelle</em> zeigt das Ergebnis für eine ganze Reihe von Eingaben, zum
   Beispiel den Gewinn bei neun Preisen und fünf Stückzahlen. Dasselbe Add-on
@@ -297,7 +263,7 @@
   <a href="../was-waere-wenn-analyse-google-sheets/">Was-wäre-wenn-Analyse in
   Google Sheets</a>.</p>
 
-  <h2 id="probleme">Wenn die Zielwertsuche nicht klappt</h2>
+  <h2 id="probleme">Wenn die Zielwertsuche nicht klappt<a class="hash" href="#probleme" aria-hidden="true" tabindex="-1"></a></h2>
   <ul>
     <li><strong>„Keine Lösung gefunden“:</strong> Bei keinem getesteten Wert hat
       die Formel den Zielwert erreicht. Oft ist das Ziel schlicht unerreichbar
@@ -324,90 +290,43 @@
       dieses Konto angemeldet ist.</li>
   </ul>
 
-  <h2 id="faq">Häufige Fragen</h2>
-  <h3>Gibt es in Google Sheets eine Zielwertsuche?</h3>
+  <h2 id="faq">Häufige Fragen<a class="hash" href="#faq" aria-hidden="true" tabindex="-1"></a></h2>
+  <h3 id="gibt-es-in-google-sheets-eine-zielwertsuche">Gibt es in Google Sheets eine Zielwertsuche?<a class="hash" href="#gibt-es-in-google-sheets-eine-zielwertsuche" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Nicht eingebaut. Excel hat sie unter <em>Daten › Was-wäre-wenn-Analyse ›
   Zielwertsuche</em>, in Google Sheets brauchst du ein Add-on oder stellst die
   Formel von Hand um.</p>
-  <h3>Ist die Zielwertsuche in Google Sheets kostenlos?</h3>
+  <h3 id="ist-die-zielwertsuche-in-google-sheets-kostenlos">Ist die Zielwertsuche in Google Sheets kostenlos?<a class="hash" href="#ist-die-zielwertsuche-in-google-sheets-kostenlos" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Ja. Googles Add-on ist kostenlos, unseres ebenfalls,
   ohne Tageslimit.</p>
-  <h3>Funktioniert die Zielwertsuche mit deutschen Zahlen wie 1.234,5?</h3>
+  <h3 id="funktioniert-die-zielwertsuche-mit-deutschen-zahlen-wie-1-23">Funktioniert die Zielwertsuche mit deutschen Zahlen wie 1.234,5?<a class="hash" href="#funktioniert-die-zielwertsuche-mit-deutschen-zahlen-wie-1-23" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Ja. Unser Add-on liest Zahlen im Format der Tabelle. In
   einer deutschen Tabelle tippst du also wie gewohnt mit Komma.</p>
-  <h3>Kann die Zielwertsuche mehrere Zellen gleichzeitig ändern?</h3>
+  <h3 id="kann-die-zielwertsuche-mehrere-zellen-gleichzeitig-andern">Kann die Zielwertsuche mehrere Zellen gleichzeitig ändern?<a class="hash" href="#kann-die-zielwertsuche-mehrere-zellen-gleichzeitig-andern" aria-hidden="true" tabindex="-1"></a></h3>
   <p>In Excel und in Googles Add-on ändert die Zielwertsuche pro Lauf genau eine
   Zelle. Unser Add-on löst auf Wunsch <a href="#zeilen">bis zu
   500 Zeilen in einem Lauf</a>, jede mit ihrer eigenen Eingabezelle. Sollen
   mehrere Eingaben zusammen zu einem Ergebnis führen, brauchst du einen Solver
   mit Nebenbedingungen.</p>
-  <h3>Sind meine Daten bei einem Add-on sicher?</h3>
+  <h3 id="sind-meine-daten-bei-einem-add-on-sicher">Sind meine Daten bei einem Add-on sicher?<a class="hash" href="#sind-meine-daten-bei-einem-add-on-sicher" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Schau bei der Installation auf die Berechtigungen. Googles eigenes Add-on
   fragt nach Zugriff auf alle deine Tabellen. Unseres nutzt bewusst die enge Berechtigung
   <code>spreadsheets.currentonly</code>, die nur für die Datei gilt, in der du
   es öffnest, und sendet nichts an fremde Server. Details stehen in der
   <a href="../privacy.html" lang="en">Datenschutzerklärung (Englisch)</a>.</p>
-
-  <p class="meta" style="margin-top:36px">
-    <a href="../index.html">← Goal Seek, Data Table &amp; Sensitivity Analysis für Google Sheets</a>
-  </p>
-</main>
-<footer>
-  Geschrieben von Fabian Hönes · <a href="https://arbeitstyp.de/impressum.html">Impressum</a> ·
-  <a href="https://arbeitstyp.de/datenschutz.html">Datenschutz</a> · <a href="../support/" lang="en">Support</a> ·
-  Google Sheets™, Google Tabellen, Google Workspace Marketplace™ und Excel sind
-  Marken ihrer jeweiligen Inhaber. Diese Seite steht in keiner Verbindung zu
-  Google oder Microsoft und wird von ihnen nicht unterstützt.
-</footer>
-<script>
-'use strict';
-(function () {
-  var GC = 'https://arbeitstyp.goatcounter.com/count';
-  var links = document.querySelectorAll('a[data-track]');
-  for (var i = 0; i < links.length; i++) {
-    links[i].addEventListener('click', function () {
-      try {
-        var u = new URL(GC);
-        u.searchParams.set('p', '/' + this.getAttribute('data-track'));
-        u.searchParams.set('t', this.getAttribute('data-track'));
-        u.searchParams.set('rnd', String(Date.now()));
-        new Image().src = u.toString();
-      } catch (e) {}
-    });
-  }
-})();
-// video, from website/video.js
-(function () {
-  // The poster is the start button; nothing is loaded before. Without this
-  // script the video has the controls of the browser. Counts the first start.
-  var videos = document.querySelectorAll('video[data-play]');
-  for (var i = 0; i < videos.length; i++) {
-    (function (v) {
-      var b = document.createElement('button'), s = document.createElement('span');
-      b.type = 'button';
-      s.className = 'play';
-      s.textContent = v.getAttribute('data-play');
-      b.appendChild(s);
-      v.controls = false;
-      v.parentNode.appendChild(b);
-      b.addEventListener('click', function () {
-        v.parentNode.removeChild(b);
-        v.controls = true;
-        v.focus();
-        var p = v.play();
-        if (p && p.catch) p.catch(function () {});
-        try {
-          var u = new URL('https://arbeitstyp.goatcounter.com/count');
-          u.searchParams.set('p', '/' + v.getAttribute('data-track'));
-          u.searchParams.set('t', v.getAttribute('data-track'));
-          u.searchParams.set('rnd', String(Date.now()));
-          new Image().src = u.toString();
-        } catch (e) {}
-      });
-    })(videos[i]);
-  }
-})();
-// end of video
-</script>
+</article>
+</div><aside class="next"><div class="wrap">
+<div class="next-app"><img src="/assets/goal-seek.svg" width="56" height="56" alt=""><div><p class="next-name">Goal Seek for Google Sheets</p><p>Welche Eingabe bringt mich zu diesem Ergebnis?</p></div><p class="next-go"><a class="btn" data-track="gs-install-guide-end" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek/640557799458">Installieren</a><a class="more" href="/apps/goal-seek/" hreflang="en">Überblick</a></p></div>
+<h2>Weitere Anleitungen</h2><ul><li><a href="/apps/goal-seek/was-waere-wenn-analyse-google-sheets/"><b>Was-wäre-wenn-Analyse in Google Sheets</b><span>Datentabellen mit einer und mit zwei Eingaben.</span></a></li><li><a href="/apps/group-audit/jira-gruppe-umbenennen-loeschen/"><b>Jira-Gruppe umbenennen oder löschen</b><span>Wo die Gruppe überall verwendet wird und was du vorher erledigst.</span></a></li></ul>
+</div></aside></main>
+<footer class="foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="brand" href="/de/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a><p><a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a></p></div>
+<nav aria-label="Apps"><h2>Apps</h2><ul><li><a href="/apps/group-audit/" hreflang="en">Group Audit</a></li><li><a href="/apps/goal-seek/" hreflang="en">Goal Seek</a></li><li><a href="/apps/literature-watch/" hreflang="en">Literature Watch</a></li><li><a href="/apps/group-export/" hreflang="en">Group Export</a></li></ul></nav>
+<nav aria-label="Hilfe"><h2>Hilfe</h2><ul><li><a href="/apps/group-audit/support/" hreflang="en">Group Audit</a></li><li><a href="/apps/goal-seek/support/" hreflang="en">Goal Seek</a></li><li><a href="/apps/literature-watch/support/" hreflang="en">Literature Watch</a></li><li><a href="/apps/group-export/support/" hreflang="en">Group Export</a></li></ul></nav>
+<nav class="foot-guides" aria-label="Anleitungen"><h2>Anleitungen</h2><ul><li><a href="/apps/group-audit/jira-gruppe-umbenennen-loeschen/">Jira-Gruppe umbenennen oder löschen</a></li><li><a href="/apps/goal-seek/zielwertsuche-google-sheets/">Zielwertsuche in Google Sheets</a></li><li><a href="/apps/goal-seek/was-waere-wenn-analyse-google-sheets/">Was-wäre-wenn-Analyse in Google Sheets</a></li><li><a href="/guides/" hreflang="en">Alle Anleitungen</a></li></ul></nav>
+</div>
+<div class="foot-end"><p class="foot-legal"><a href="/impressum.html" hreflang="de">Impressum</a><a href="/datenschutz.html" hreflang="de">Datenschutz</a><a href="/kognit/" hreflang="de">Kognit</a></p>
+<p>Geschrieben von Fabian Hönes. Google Sheets™, Google Tabellen, Google Workspace Marketplace™ und Excel sind Marken ihrer jeweiligen Inhaber. Diese Seite steht in keiner Verbindung zu Google oder Microsoft und wird von ihnen nicht unterstützt.</p></div>
+</div></footer>
 </body>
 </html>

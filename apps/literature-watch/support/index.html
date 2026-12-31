@@ -1,152 +1,129 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-app="literature-watch">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support for Literature Watch for Jira</title>
 <meta name="description" content="Help with Literature Watch for Jira: contact, answers to common questions, and what to send with a bug report.">
 <link rel="canonical" href="https://arbeitstyp.de/apps/literature-watch/support/">
-<link rel="icon" type="image/png" href="../img/logo.png">
+<meta property="og:site_name" content="Arbeitstyp">
 <meta property="og:title" content="Support for Literature Watch for Jira">
 <meta property="og:description" content="Help with Literature Watch for Jira: contact, answers to common questions, and what to send with a bug report.">
 <meta property="og:url" content="https://arbeitstyp.de/apps/literature-watch/support/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://arbeitstyp.de/apps/literature-watch/img/logo.png">
-<style>
-  :root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#1868db; --btn-text:#ffffff; }
-  @media (prefers-color-scheme: dark) {
-    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#669df1; --btn-text:#101214; }
-  }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
-  main { max-width:760px; margin:0 auto; padding:48px 20px 64px; }
-  h1 { font-size:1.85rem; line-height:1.25; margin:0 0 8px; }
-  .tagline { color:var(--muted); font-size:1.08rem; margin:0 0 20px; }
-  .head { display:flex; gap:16px; align-items:center; margin-bottom:12px; }
-  .head img { flex:none; border-radius:12px; }
-  .head h1 { margin:0 0 2px; } .head .tagline { margin:0; }
-  .meta { color:var(--muted); font-size:.9rem; margin:0 0 26px; }
-  h2 { font-size:1.22rem; margin:38px 0 8px; }
-  h3 { font-size:1.02rem; margin:24px 0 6px; }
-  ul, ol { padding-left:22px; margin:8px 0; }
-  li { margin:5px 0; }
-  p { margin:10px 0; }
-  a { color:var(--accent); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  main p a, main li a, footer a { text-decoration:underline; text-underline-offset:2px; }
-  main p a.btn { text-decoration:none; }
-  .btn { display:inline-block; background:var(--accent); color:var(--btn-text); padding:12px 22px; border-radius:6px; font-weight:600; }
-  .btn.is-soon { background:none; color:var(--muted); border:1px solid var(--border); }
-  .btn-note { color:var(--muted); font-size:.9rem; margin:8px 0 0; }
-  .badge { display:inline-block; background:var(--panel); border:1px solid var(--border); border-radius:100px; padding:2px 12px; font-size:.8rem; color:var(--muted); margin:0 4px 6px 0; }
-  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:20px 0; }
-  .panel p:first-child { margin-top:0; } .panel p:last-child { margin-bottom:0; }
-  figure { margin:26px 0; }
-  figure img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:8px; }
-  figcaption { color:var(--muted); font-size:.88rem; margin-top:8px; }
-  .tablewrap { overflow-x:auto; }
-  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:.92rem; }
-  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--border); }
-  th { color:var(--muted); font-weight:600; }
-  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.86em; background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; overflow-wrap:anywhere; }
-  pre { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:.82rem; line-height:1.5; }
-  pre code { background:none; border:0; padding:0; font-size:1em; overflow-wrap:normal; }
-  footer { max-width:760px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:.85rem; border-top:1px solid var(--border); }
-</style>
+<meta property="og:image" content="https://arbeitstyp.de/assets/og/literature-watch.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=f226a2b6">
+<script src="/assets/site.js?v=e71b0b00" defer></script>
+
 </head>
 <body>
-<main>
-<h1>Support for Literature Watch for Jira</h1>
-  <p class="meta">Questions, bug reports and ideas</p>
-
-  <div class="panel">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a>
+<nav aria-label="Arbeitstyp"><details class="menu"><summary>Apps</summary><ul><li><a href="/apps/group-audit/"><img src="/assets/group-audit.svg" width="40" height="40" alt=""><span><b>Group Audit</b><span>Where is this group used?</span></span></a></li><li><a href="/apps/goal-seek/"><img src="/assets/goal-seek.svg" width="40" height="40" alt=""><span><b>Goal Seek</b><span>Which input gives me this result?</span></span></a></li><li><a href="/apps/literature-watch/"><img src="/assets/literature-watch.svg" width="40" height="40" alt=""><span><b>Literature Watch</b><span>What was published since we last looked?</span></span></a></li><li><a href="/apps/group-export/"><img src="/assets/group-export.svg" width="40" height="40" alt=""><span><b>Group Export</b><span>Who is in which group?</span></span></a></li></ul></details><a href="/guides/">Guides</a><a class="wide" href="/#contact">Contact</a></nav>
+</div></header>
+<section class="bar" aria-label="Literature Watch for Jira"><div class="wrap"><a class="bar-app" href="/apps/literature-watch/"><img src="/assets/literature-watch.svg" width="28" height="28" alt=""><b>Literature Watch</b></a><nav aria-label="Literature Watch"><a href="/apps/literature-watch/">Overview</a><a href="/apps/literature-watch/#docs">Documentation</a><a href="/apps/literature-watch/support/" aria-current="page">Support</a><a href="/apps/literature-watch/security/">Security</a><a href="/apps/literature-watch/privacy.html">Privacy</a><a href="/apps/literature-watch/dpa/">Data processing</a></nav><span class="btn small soon">Coming soon</span></div></section>
+<main id="main"><div class="wrap doc">
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#common-questions">Common questions</a></li><li><a href="#what-helps-with-a-bug-report">What helps with a bug report</a></li><li><a href="#security">Security</a></li></ol></nav>
+<article>
+<header><h1>Support</h1>
+<p class="meta">Questions, bug reports and ideas</p></header>
+<details class="toc-small"><summary>On this page</summary><ol><li><a href="#common-questions">Common questions</a></li><li><a href="#what-helps-with-a-bug-report">What helps with a bug report</a></li><li><a href="#security">Security</a></li></ol></details>
+<div class="panel">
     <p><strong>Contact:</strong> <a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a><br>
     We usually reply within two business days (Monday to Friday, Central European Time).</p>
   </div>
 
-  <h2>Common questions</h2>
-  <h3>Where do I find the app in Jira?</h3>
+  <h2 id="common-questions">Common questions<a class="hash" href="#common-questions" aria-hidden="true" tabindex="-1"></a></h2>
+  <h3 id="where-do-i-find-the-app-in-jira">Where do I find the app in Jira?<a class="hash" href="#where-do-i-find-the-app-in-jira" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Open <em>Apps → Literature Watch</em>. The panel for decisions is on the work items that the app has created.</p>
-  <h3>I cannot create or change a search</h3>
+  <h3 id="i-cannot-create-or-change-a-search">I cannot create or change a search<a class="hash" href="#i-cannot-create-or-change-a-search" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Only administrators of a Jira space can do that, and the form lists only the spaces you administer. Everybody else who can see the space can read its searches.</p>
-  <h3>My search finds nothing</h3>
+  <h3 id="my-search-finds-nothing">My search finds nothing<a class="hash" href="#my-search-finds-nothing" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     A run only looks at what was added to PubMed in its period. For a rare topic, an empty week is normal, and it is in the search log as well. Click
     <em>Edit</em> and <em>Try in PubMed</em> to see how PubMed understands your search string. Do not put dates into it.
   </p>
-  <h3>“PubMed finds nothing for "hip stem longevity"[tiab]”</h3>
+  <h3 id="pubmed-finds-nothing-for-hip-stem-longevity-tiab">“PubMed finds nothing for "hip stem longevity"[tiab]”<a class="hash" href="#pubmed-finds-nothing-for-hip-stem-longevity-tiab" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     PubMed only finds a phrase in quotation marks when it is in PubMed’s own list of phrases. Many are not, for example names of products, even if a
     publication has them word for word. The editor can write such a phrase as a proximity search, for example <code>"hip stem longevity"[tiab:~0]</code>.
     PubMed then looks for the words side by side.
   </p>
-  <h3>“PubMed has 2,300 records for this search”</h3>
+  <h3 id="pubmed-has-2-300-records-for-this-search">“PubMed has 2,300 records for this search”<a class="hash" href="#pubmed-has-2-300-records-for-this-search" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     One run handles up to 1,000 records. Click <em>Edit</em> and narrow the search string or choose a later first day. The next run then starts by itself
     within about an hour, or right away with <em>Run now</em>.
   </p>
-  <h3>“1 search did not finish the last run”</h3>
+  <h3 id="1-search-did-not-finish-the-last-run">“1 search did not finish the last run”<a class="hash" href="#1-search-did-not-finish-the-last-run" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     PubMed or Jira did not answer in time, or refused something. The reason stands below the message and in the search log. A search with a schedule tries again by itself after about an
     hour. For a search without one, click <em>Run now</em> again. The next run searches the same period again, so nothing is lost, and nothing is created twice.
   </p>
-  <h3>A day is not covered yet, although the run is complete</h3>
+  <h3 id="a-day-is-not-covered-yet-although-the-run-is-complete">A day is not covered yet, although the run is complete<a class="hash" href="#a-day-is-not-covered-yet-although-the-run-is-complete" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     PubMed is updated about once a day and adds records to a day until it is over. A day counts as covered once PubMed was updated on a later day and a
     complete run has searched it after that. So the last day or two are always still open. The next runs close them.
   </p>
-  <h3>“1 record to check by hand”</h3>
+  <h3 id="1-record-to-check-by-hand">“1 record to check by hand”<a class="hash" href="#1-record-to-check-by-hand" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     The app tried three times and could not create a work item for a record, because Jira refused it or PubMed sent no details. Click the button on the
     tab <em>Overview</em> or <em>Searches</em>, open the record in PubMed and note what came of it. Reports print the note with your name and the time.
   </p>
-  <h3>I get no mail about new publications</h3>
+  <h3 id="i-get-no-mail-about-new-publications">I get no mail about new publications<a class="hash" href="#i-get-no-mail-about-new-publications" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     Click <em>Edit</em> on the search and look at <em>Who gets a mail</em>. Jira sends these mails, so your own Jira settings for notifications
     apply. A run that finds nothing new sends none.
   </p>
-  <h3>“1 publication was retracted or questioned after the decision”</h3>
+  <h3 id="1-publication-was-retracted-or-questioned-after-the-decision">“1 publication was retracted or questioned after the decision”<a class="hash" href="#1-publication-was-retracted-or-questioned-after-the-decision" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     PubMed has marked the publication since somebody decided on it. Click <em>Look at it</em> and confirm the decision or change it, with a
     note. After that the message goes away.
   </p>
-  <h3>I cannot record a decision</h3>
+  <h3 id="i-cannot-record-a-decision">I cannot record a decision<a class="hash" href="#i-cannot-record-a-decision" aria-hidden="true" tabindex="-1"></a></h3>
   <p>You need the permission to edit the work item. A space administrator can give it to you.</p>
-  <h3>“Not recorded”</h3>
+  <h3 id="not-recorded">“Not recorded”<a class="hash" href="#not-recorded" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     Somebody else decided on the publication after you had opened it, the criteria were changed, PubMed has marked it since, or the agent found possible
     safety information in it. Your entries are kept. Look at what is new, then record your decision.
   </p>
-  <h3>“It is not certain …”</h3>
+  <h3 id="it-is-not-certain">“It is not certain …”<a class="hash" href="#it-is-not-certain" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     No answer came in time, for example because the connection broke off. The app can have done what you asked for all the same. Try it again: a decision,
     a note or a search that is there already is recognised, and nothing is recorded twice. For a report, look at the list of reports and into the
     Confluence space first. A second page does no harm. You can delete the one you do not need in Confluence.
   </p>
-  <h3>“Not confirmed by the audit log”</h3>
+  <h3 id="not-confirmed-by-the-audit-log">“Not confirmed by the audit log”<a class="hash" href="#not-confirmed-by-the-audit-log" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     The work item has a decision that is not in the log of the app, or not like this. It was written or changed in another way than through the app, for
     example by a script. It does not count, and reports mark it. Look at the publication and record a decision in the panel. That one counts.
   </p>
-  <h3>“The search this publication came from no longer exists”</h3>
+  <h3 id="the-search-this-publication-came-from-no-longer-exists">“The search this publication came from no longer exists”<a class="hash" href="#the-search-this-publication-came-from-no-longer-exists" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     This happens after the app was removed and installed again. Create the search again with the same first day and in the same space. Its first run takes
     over the publications that still wait for a decision.
   </p>
-  <h3>“The Confluence spaces could not be loaded”, or my space is not in the list</h3>
+  <h3 id="the-confluence-spaces-could-not-be-loaded-or-my-space-is-not">“The Confluence spaces could not be loaded”, or my space is not in the list<a class="hash" href="#the-confluence-spaces-could-not-be-loaded-or-my-space-is-not" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     Try again first. If that does not help, the app may not be connected to Confluence. An administrator can do that in Atlassian Administration, in the
     list of connected apps of your site. You also need access to the space and the permission to create pages in it.
   </p>
-  <h3>There is no button “Ask Rovo”</h3>
+  <h3 id="there-is-no-button-ask-rovo">There is no button “Ask Rovo”<a class="hash" href="#there-is-no-button-ask-rovo" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Your site has no Rovo, or it is switched off. Everything else works without it.</p>
-  <h3>“Read-only: no active license”</h3>
+  <h3 id="read-only-no-active-license">“Read-only: no active license”<a class="hash" href="#read-only-no-active-license" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     The trial or the subscription has ended. An administrator can renew it in Atlassian Administration. Everything recorded so far stays readable,
     and after the renewal the next run also covers the time in between.
   </p>
 
-  <h2>What helps with a bug report</h2>
+  <h2 id="what-helps-with-a-bug-report">What helps with a bug report<a class="hash" href="#what-helps-with-a-bug-report" aria-hidden="true" tabindex="-1"></a></h2>
   <ul>
     <li>What you did, and what you expected</li>
     <li>The message on the page, word for word, or a picture of it</li>
@@ -155,17 +132,23 @@
     <li><strong>No passwords, no tokens and no patient data, please.</strong> We never need access to your Jira. Hide names in a picture. A search string can show which product you watch, so send it only if you want to.</li>
   </ul>
 
-  <h2>Security</h2>
+  <h2 id="security">Security<a class="hash" href="#security" aria-hidden="true" tabindex="-1"></a></h2>
   <p>
     Have you found a security problem? Please write to
     <a href="mailto:kontakt@arbeitstyp.de?subject=SECURITY%20Literature%20Watch">kontakt@arbeitstyp.de</a> with “SECURITY” in the subject.
     We read those first.
   </p>
-</main>
-<footer>
-  <a href="../">Literature Watch for Jira</a> · <a href="../security/">Security</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../dpa/">Data processing agreement</a> · <a href="https://arbeitstyp.de/impressum.html">Impressum</a> · <a href="https://arbeitstyp.de/datenschutz.html">Website privacy (Datenschutz)</a><br>
-  Operated by Arbeitstyp. Jira, Confluence and Rovo are trademarks of Atlassian Pty Ltd. PubMed is a registered trademark of the U.S. National Library of Medicine. This app is not affiliated with or endorsed by Atlassian or the National Library of Medicine.
-</footer>
-<script src="/apps/literature-watch/pageview.js" defer></script>
+</article>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a><p><a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a></p></div>
+<nav aria-label="Apps"><h2>Apps</h2><ul><li><a href="/apps/group-audit/">Group Audit</a></li><li><a href="/apps/goal-seek/">Goal Seek</a></li><li><a href="/apps/literature-watch/">Literature Watch</a></li><li><a href="/apps/group-export/">Group Export</a></li></ul></nav>
+<nav aria-label="Help"><h2>Help</h2><ul><li><a href="/apps/group-audit/support/">Group Audit</a></li><li><a href="/apps/goal-seek/support/">Goal Seek</a></li><li><a href="/apps/literature-watch/support/">Literature Watch</a></li><li><a href="/apps/group-export/support/">Group Export</a></li></ul></nav>
+<nav class="foot-guides" aria-label="Guides"><h2>Guides</h2><ul><li><a href="/apps/group-audit/where-is-a-group-used-in-jira-cloud/">Where is this group used in Jira Cloud?</a></li><li><a href="/apps/group-audit/who-has-access-to-jira-project/">How to see who has access to a Jira project (space)</a></li><li><a href="/apps/group-audit/rename-group-entra-id-okta-jira-cloud/">Group renamed in Entra ID or Okta, but not in Jira Cloud?</a></li><li><a href="/apps/group-export/export-jira-group-members/">How to export Jira group members to Excel or CSV</a></li><li><a href="/apps/goal-seek/how-to-goal-seek-in-google-sheets/">How to do Goal Seek in Google Sheets</a></li><li><a href="/apps/goal-seek/what-if-analysis-google-sheets/">What-if and sensitivity analysis in Google Sheets</a></li><li><a href="/guides/">All guides</a></li></ul></nav>
+</div>
+<div class="foot-end"><p class="foot-legal"><a href="/impressum.html" hreflang="de">Legal notice (Impressum)</a><a href="/datenschutz.html" hreflang="de">Website privacy (Datenschutz)</a><a href="/kognit/" hreflang="de">Kognit</a></p>
+<p>Operated by Arbeitstyp. Jira, Confluence and Rovo are trademarks of Atlassian Pty Ltd. PubMed is a registered trademark of the U.S. National Library of Medicine. This app is not affiliated with or endorsed by Atlassian or the National Library of Medicine.</p></div>
+</div></footer>
 </body>
 </html>

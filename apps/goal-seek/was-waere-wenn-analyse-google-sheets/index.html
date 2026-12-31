@@ -1,54 +1,29 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-app="goal-seek">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- built by goal-seek-sheets/website/build-guides.js -->
 <title>Was-wäre-wenn-Analyse in Google Sheets: Datentabelle erstellen</title>
 <meta name="description" content="Google Sheets hat keine Was-wäre-wenn-Analyse im Menü. So erstellst du Datentabellen mit einer oder zwei Variablen, per Formel oder Add-on, und Szenarien.">
 <link rel="canonical" href="https://arbeitstyp.de/apps/goal-seek/was-waere-wenn-analyse-google-sheets/">
 <link rel="alternate" hreflang="en" href="https://arbeitstyp.de/apps/goal-seek/what-if-analysis-google-sheets/">
 <link rel="alternate" hreflang="de" href="https://arbeitstyp.de/apps/goal-seek/was-waere-wenn-analyse-google-sheets/">
 <link rel="alternate" hreflang="x-default" href="https://arbeitstyp.de/apps/goal-seek/what-if-analysis-google-sheets/">
-<meta property="og:type" content="article">
+<meta property="og:site_name" content="Arbeitstyp">
 <meta property="og:title" content="Was-wäre-wenn-Analyse in Google Sheets: Datentabelle erstellen">
 <meta property="og:description" content="Google Sheets hat keine Was-wäre-wenn-Analyse im Menü. So erstellst du Datentabellen mit einer oder zwei Variablen, per Formel oder Add-on, und Szenarien.">
 <meta property="og:url" content="https://arbeitstyp.de/apps/goal-seek/was-waere-wenn-analyse-google-sheets/">
-<meta property="og:image" content="https://arbeitstyp.de/apps/goal-seek/assets/guide-data-table-de.png">
-<style>
-:root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#188038; }
-  @media (prefers-color-scheme: dark) {
-    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#5bb974; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'Hiragino Sans','Noto Sans JP',sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
-  main { max-width:720px; margin:0 auto; padding:48px 20px 64px; }
-  h1 { font-size:1.75rem; margin:0 0 4px; line-height:1.3; }
-  .meta { color:var(--muted); font-size:0.9rem; margin:0 0 28px; }
-  .back { margin-top:36px; }
-  h2 { font-size:1.25rem; margin:34px 0 8px; }
-  h3 { font-size:1.05rem; margin:22px 0 6px; }
-  ul, ol { padding-left:20px; margin:8px 0; }
-  li { margin:6px 0; }
-  a { color:var(--accent); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:18px 0; }
-  code { background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; font-size:0.9em; overflow-wrap:anywhere; }
-  .scroll { overflow-x:auto; margin:12px 0; }
-  table { border-collapse:collapse; margin:12px 0; width:100%; max-width:420px; }
-  .scroll table { margin:0; width:auto; max-width:none; }
-  th, td { border:1px solid var(--border); padding:6px 10px; text-align:left; font-size:0.95rem; }
-  th { background:var(--panel); }
-  table.model td:last-child, table.model th:last-child, table.num td, table.num th { text-align:right; }
-  table.num th:first-child, table.num td.l { text-align:left; }
-  .neg { background:rgba(234,67,53,.16); }
-  .pos { background:rgba(52,168,83,.20); }
-  .cta { background:var(--panel); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:8px; padding:16px 18px; margin:26px 0; }
-  .shot { margin:18px 0 22px; }
-  .shot img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; }
-  .shot figcaption { color:var(--muted); font-size:0.88rem; margin-top:8px; line-height:1.5; }
-  footer { max-width:720px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
-</style>
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://arbeitstyp.de/assets/og/goal-seek-was-waere-wenn-analyse-google-sheets.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=f226a2b6">
+<script src="/assets/site.js?v=e71b0b00" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -117,12 +92,20 @@
 </script>
 </head>
 <body>
-<main>
-  <h1>Was-wäre-wenn-Analyse in Google Sheets: Datentabelle und Sensitivitätsanalyse</h1>
-  <p class="meta">Dezember 2026 · 7 Minuten Lesezeit · <a href="../index.html" lang="en">Goal Seek, Data Table &amp; Sensitivity Analysis</a><br><a href="../what-if-analysis-google-sheets/" lang="en" hreflang="en">English</a></p>
-
-
-  <p><strong>Was wäre, wenn …? Bei dieser Analyse änderst du eine Eingabe und
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/de/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a>
+<nav aria-label="Arbeitstyp"><details class="menu"><summary>Apps</summary><ul><li><a href="/apps/group-audit/" hreflang="en"><img src="/assets/group-audit.svg" width="40" height="40" alt=""><span><b>Group Audit</b><span>Wo wird diese Gruppe verwendet?</span></span></a></li><li><a href="/apps/goal-seek/" hreflang="en"><img src="/assets/goal-seek.svg" width="40" height="40" alt=""><span><b>Goal Seek</b><span>Welche Eingabe bringt mich zu diesem Ergebnis?</span></span></a></li><li><a href="/apps/literature-watch/" hreflang="en"><img src="/assets/literature-watch.svg" width="40" height="40" alt=""><span><b>Literature Watch</b><span>Was ist seit dem letzten Mal erschienen?</span></span></a></li><li><a href="/apps/group-export/" hreflang="en"><img src="/assets/group-export.svg" width="40" height="40" alt=""><span><b>Group Export</b><span>Wer ist in welcher Gruppe?</span></span></a></li></ul></details><a href="/guides/" hreflang="en">Anleitungen</a><a class="wide" href="/de/#contact">Kontakt</a></nav>
+</div></header>
+<section class="bar" aria-label="Goal Seek for Google Sheets"><div class="wrap"><a class="bar-app" href="/apps/goal-seek/" hreflang="en"><img src="/assets/goal-seek.svg" width="28" height="28" alt=""><b>Goal Seek</b></a><nav aria-label="Goal Seek"><a href="/apps/goal-seek/" hreflang="en">Überblick</a><a href="/apps/goal-seek/#guides" hreflang="en">Anleitungen</a><a href="/apps/goal-seek/support/" hreflang="en">Hilfe</a><a href="/apps/goal-seek/privacy.html" hreflang="en">Datenschutz</a><a href="/apps/goal-seek/terms.html" hreflang="en">Bedingungen</a><span>(auf Englisch)</span></nav><a class="btn small" data-track="gs-install-bar" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek/640557799458">Installieren</a></div></section>
+<main id="main"><div class="wrap doc">
+<nav class="toc" aria-label="Auf dieser Seite"><p>Auf dieser Seite</p><ol><li><a href="#beispiel">Das Beispiel</a></li><li><a href="#formeln">Weg 1: Datentabelle aus Formeln</a></li><li><a href="#add-on">Weg 2: Datentabelle mit einem Add-on</a></li><li><a href="#szenarien">Szenarien: zwischen ganzen Sätzen von Eingaben umschalten</a></li><li><a href="#sensitivitaet">Sensitivitätsanalyse: Welche Eingabe zählt am meisten?</a></li><li><a href="#faq">Häufige Fragen</a></li></ol></nav>
+<article>
+<header><h1>Was-wäre-wenn-Analyse in Google Sheets: Datentabelle und Sensitivitätsanalyse</h1>
+<p class="meta">Dezember 2026 · 7 Minuten Lesezeit · <a href="../index.html" lang="en">Goal Seek, Data Table &amp; Sensitivity Analysis</a></p>
+<p class="langs"><span>Auch auf</span> <a href="../what-if-analysis-google-sheets/" lang="en" hreflang="en">English</a></p></header>
+<details class="toc-small"><summary>Auf dieser Seite</summary><ol><li><a href="#beispiel">Das Beispiel</a></li><li><a href="#formeln">Weg 1: Datentabelle aus Formeln</a></li><li><a href="#add-on">Weg 2: Datentabelle mit einem Add-on</a></li><li><a href="#szenarien">Szenarien: zwischen ganzen Sätzen von Eingaben umschalten</a></li><li><a href="#sensitivitaet">Sensitivitätsanalyse: Welche Eingabe zählt am meisten?</a></li><li><a href="#faq">Häufige Fragen</a></li></ol></details>
+<p><strong>Was wäre, wenn …? Bei dieser Analyse änderst du eine Eingabe und
   schaust, was mit dem Ergebnis passiert.</strong> Wie hoch ist der Gewinn bei
   einem Preis von 52&nbsp;€ statt 49&nbsp;€? Und was, wenn du gleichzeitig 100
   Stück weniger verkaufst? Eine <em>Datentabelle</em> beantwortet viele solcher
@@ -143,27 +126,27 @@
     ist die <a href="../zielwertsuche-google-sheets/">Zielwertsuche</a>.
   </div>
 
-  <h2 id="beispiel">Das Beispiel</h2>
-  <table class="model">
-    <tr><th></th><th>A</th><th>B</th></tr>
+  <h2 id="beispiel">Das Beispiel<a class="hash" href="#beispiel" aria-hidden="true" tabindex="-1"></a></h2>
+  <div class="tablewrap"><table class="model">
+    <tr><td></td><th>A</th><th>B</th></tr>
     <tr><td><strong>1</strong></td><td>Absatz (Stück)</td><td>400</td></tr>
     <tr><td><strong>2</strong></td><td>Preis pro Stück</td><td>49,00&nbsp;€</td></tr>
     <tr><td><strong>3</strong></td><td>Variable Kosten pro Stück</td><td>31,00&nbsp;€</td></tr>
     <tr><td><strong>4</strong></td><td>Fixkosten</td><td>9.000,00&nbsp;€</td></tr>
     <tr><td><strong>5</strong></td><td>Gewinn</td><td>=B1*(B2-B3)-B4</td></tr>
-  </table>
+  </table></div>
   <p>Mit diesen Zahlen machst du 1.800&nbsp;€ Verlust. Wie ändert sich das mit
   dem Preis, und wie mit der Stückzahl?</p>
 
-  <h2 id="formeln">Weg 1: Datentabelle aus Formeln</h2>
-  <h3>Eine Eingabe</h3>
+  <h2 id="formeln">Weg 1: Datentabelle aus Formeln<a class="hash" href="#formeln" aria-hidden="true" tabindex="-1"></a></h2>
+  <h3 id="eine-eingabe">Eine Eingabe<a class="hash" href="#eine-eingabe" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Schreib die Preise, die du vergleichen willst, untereinander, zum Beispiel
   in D2 bis D7. Gib dann in E2 diese Formel ein und zieh sie nach unten:</p>
   <p><code>=B$1*(D2-B$3)-B$4</code></p>
   <p>Das ist die Gewinnformel, nur steht an der Stelle des Preises D2. Die
   Dollarzeichen halten die übrigen Eingaben fest, wenn du die Formel
   kopierst.</p>
-  <table class="num">
+  <div class="tablewrap"><table class="num">
     <tr><th>Preis</th><th>Gewinn</th></tr>
     <tr><td class="l">46,00&nbsp;€</td><td>-3.000&nbsp;€</td></tr>
     <tr><td class="l">48,00&nbsp;€</td><td>-2.200&nbsp;€</td></tr>
@@ -171,16 +154,16 @@
     <tr><td class="l">52,00&nbsp;€</td><td>-600&nbsp;€</td></tr>
     <tr><td class="l">54,00&nbsp;€</td><td>200&nbsp;€</td></tr>
     <tr><td class="l">56,00&nbsp;€</td><td>1.000&nbsp;€</td></tr>
-  </table>
+  </table></div>
 
-  <h3>Zwei Eingaben</h3>
+  <h3 id="zwei-eingaben">Zwei Eingaben<a class="hash" href="#zwei-eingaben" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Für ein Raster kommen die Stückzahlen in die erste Spalte (D2 bis D5) und
   die Preise in die erste Zeile (E1 bis I1). Die Formel für E2, kopiert ins
   ganze Raster:</p>
   <p><code>=$D2*(E$1-$B$3)-$B$4</code></p>
   <p><code>$D2</code> liest die Stückzahl immer aus Spalte D, <code>E$1</code>
   den Preis immer aus Zeile 1.</p>
-  <div class="scroll"><table class="num">
+  <div class="tablewrap"><table class="num">
     <tr><th>Stück \ Preis</th><th>48&nbsp;€</th><th>50&nbsp;€</th><th>52&nbsp;€</th><th>54&nbsp;€</th><th>56&nbsp;€</th></tr>
     <tr><td class="l">300</td><td class="neg">-3.900</td><td class="neg">-3.300</td><td class="neg">-2.700</td><td class="neg">-2.100</td><td class="neg">-1.500</td></tr>
     <tr><td class="l">400</td><td class="neg">-2.200</td><td class="neg">-1.400</td><td class="neg">-600</td><td class="pos">200</td><td class="pos">1.000</td></tr>
@@ -190,7 +173,7 @@
   <p>Farben bekommt das Raster so: Zahlen markieren, dann <em>Format › Bedingte
   Formatierung › Farbskala</em>.</p>
 
-  <h3>Wo das nicht mehr klappt</h3>
+  <h3 id="wo-das-nicht-mehr-klappt">Wo das nicht mehr klappt<a class="hash" href="#wo-das-nicht-mehr-klappt" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Die kopierte Formel muss die <em>ganze</em> Rechnung enthalten. In echten
   Modellen entsteht das Ergebnis aber über viele Zellen: Umsatz, Rabatte,
   Provision, Steuern, oft auf mehreren Blättern. Das alles müsstest du in eine
@@ -198,7 +181,7 @@
   Datentabelle in Excel umgeht das Problem: Sie schreibt jeden Wert in die
   Eingabezelle selbst und lässt die ganze Datei neu rechnen.</p>
 
-  <h2 id="add-on">Weg 2: Datentabelle mit einem Add-on</h2>
+  <h2 id="add-on">Weg 2: Datentabelle mit einem Add-on<a class="hash" href="#add-on" aria-hidden="true" tabindex="-1"></a></h2>
   <p><a href="../index.html" lang="en">Goal Seek, Data Table &amp; Sensitivity Analysis</a> arbeitet
   wie Excel. Es schreibt jeden Wert in deine Eingabezelle, liest das Ergebnis ab
   und stellt am Ende den alten Inhalt wieder her. Deshalb ist es egal, wie viele
@@ -243,7 +226,7 @@
     nur mit Zugriff auf die Tabelle, in der du es öffnest.
   </div>
 
-  <h2 id="szenarien">Szenarien: zwischen ganzen Sätzen von Eingaben umschalten</h2>
+  <h2 id="szenarien">Szenarien: zwischen ganzen Sätzen von Eingaben umschalten<a class="hash" href="#szenarien" aria-hidden="true" tabindex="-1"></a></h2>
   <p>Der Szenario-Manager in Excel speichert mehrere Sätze von Eingaben unter
   einem Namen. In Google Sheets erledigt das ein Drop-down-Menü:</p>
   <ol>
@@ -258,58 +241,46 @@
   <p>Jetzt richtet sich das ganze Modell nach der Auswahl in D1. Verwendet deine
   Tabelle englische Funktionsnamen, heißt VERGLEICH dort MATCH.</p>
 
-  <h2 id="sensitivitaet">Sensitivitätsanalyse: Welche Eingabe zählt am meisten?</h2>
+  <h2 id="sensitivitaet">Sensitivitätsanalyse: Welche Eingabe zählt am meisten?<a class="hash" href="#sensitivitaet" aria-hidden="true" tabindex="-1"></a></h2>
   <p>Ein einfacher und nützlicher Test: Erhöhe eine Eingabe nach der anderen um
   10&nbsp;% und notiere, wie stark sich das Ergebnis ändert. In unserem
   Beispiel:</p>
-  <table class="num">
+  <div class="tablewrap"><table class="num">
     <tr><th>Eingabe, +10&nbsp;%</th><th>Gewinn neu</th><th>Änderung</th></tr>
     <tr><td class="l">Preis: 49,00 → 53,90&nbsp;€</td><td>160&nbsp;€</td><td>+1.960&nbsp;€</td></tr>
     <tr><td class="l">Variable Kosten: 31,00 → 34,10&nbsp;€</td><td>-3.040&nbsp;€</td><td>-1.240&nbsp;€</td></tr>
     <tr><td class="l">Fixkosten: 9.000 → 9.900&nbsp;€</td><td>-2.700&nbsp;€</td><td>-900&nbsp;€</td></tr>
     <tr><td class="l">Absatz: 400 → 440 Stück</td><td>-1.080&nbsp;€</td><td>+720&nbsp;€</td></tr>
-  </table>
+  </table></div>
   <p>Am stärksten wirkt hier der Preis, fast dreimal so stark wie die Stückzahl.
   Für die Eingaben mit der größten Wirkung lohnt sich eine Datentabelle.</p>
 
 
-  <h2 id="faq">Häufige Fragen</h2>
-  <h3>Gibt es in Google Sheets eine Was-wäre-wenn-Analyse?</h3>
+  <h2 id="faq">Häufige Fragen<a class="hash" href="#faq" aria-hidden="true" tabindex="-1"></a></h2>
+  <h3 id="gibt-es-in-google-sheets-eine-was-ware-wenn-analyse">Gibt es in Google Sheets eine Was-wäre-wenn-Analyse?<a class="hash" href="#gibt-es-in-google-sheets-eine-was-ware-wenn-analyse" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Nicht als Menüpunkt. Für die drei Werkzeuge aus Excel gibt es aber guten Ersatz: ein Add-on für Zielwertsuche und Datentabelle und ein Drop-down-Menü mit einer Nachschlageformel für Szenarien.</p>
-  <h3>Wie erstelle ich in Google Sheets eine Datentabelle mit zwei Variablen?</h3>
+  <h3 id="wie-erstelle-ich-in-google-sheets-eine-datentabelle-mit-zwei">Wie erstelle ich in Google Sheets eine Datentabelle mit zwei Variablen?<a class="hash" href="#wie-erstelle-ich-in-google-sheets-eine-datentabelle-mit-zwei" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Schreib eine Eingabe in eine Spalte und die andere in eine Zeile und nimm eine Formel mit gemischten Bezügen wie <code>=$D2*(E$1-$B$3)-$B$4</code>. Braucht deine Rechnung mehr als eine Zelle, nimm ein Add-on, das die Werte in die Eingabezellen deines Modells schreibt.</p>
-  <h3>Aktualisiert sich die Tabelle von selbst?</h3>
+  <h3 id="aktualisiert-sich-die-tabelle-von-selbst">Aktualisiert sich die Tabelle von selbst?<a class="hash" href="#aktualisiert-sich-die-tabelle-von-selbst" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Eine Tabelle aus Formeln ja. Eine Tabelle aus unserem Add-on ist eine Momentaufnahme: Erstell sie neu, wenn du das Modell geändert hast.</p>
-  <h3>Was ist der Unterschied zwischen Datentabelle und Zielwertsuche?</h3>
+  <h3 id="was-ist-der-unterschied-zwischen-datentabelle-und-zielwertsu">Was ist der Unterschied zwischen Datentabelle und Zielwertsuche?<a class="hash" href="#was-ist-der-unterschied-zwischen-datentabelle-und-zielwertsu" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Eine Datentabelle zeigt das Ergebnis für viele Eingaben. Die <a href="../zielwertsuche-google-sheets/">Zielwertsuche</a> rechnet rückwärts: Du nennst das Ergebnis, sie findet die eine Eingabe, die dorthin führt.</p>
-  <h3>Kostet das etwas?</h3>
+  <h3 id="kostet-das-etwas">Kostet das etwas?<a class="hash" href="#kostet-das-etwas" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Nein. Unser Add-on ist kostenlos und hat kein Tageslimit. Es bekommt Zugriff auf die Tabelle, in der du es öffnest, nicht auf deine anderen Dateien.</p>
-
-  <p class="meta back"><a href="../index.html" lang="en">← Goal Seek, Data Table &amp; Sensitivity Analysis für Google Sheets</a></p>
-</main>
-<footer>
-  Geschrieben von Fabian Hönes · <a href="https://arbeitstyp.de/impressum.html">Impressum</a> ·
-  <a href="https://arbeitstyp.de/datenschutz.html">Datenschutz</a> · <a href="../support/" lang="en">Support</a> ·
-  Google Sheets™, Google Tabellen, Google Workspace Marketplace™ und Excel sind Marken ihrer jeweiligen Inhaber.
-  Diese Seite steht in keiner Verbindung zu Google oder Microsoft und wird von ihnen nicht unterstützt.
-</footer>
-<script>
-'use strict';
-(function () {
-  // counts clicks on the Marketplace link (GoatCounter, no cookies)
-  var links = document.querySelectorAll('a[data-track]');
-  for (var i = 0; i < links.length; i++) {
-    links[i].addEventListener('click', function () {
-      try {
-        var u = new URL('https://arbeitstyp.goatcounter.com/count');
-        u.searchParams.set('p', '/' + this.getAttribute('data-track'));
-        u.searchParams.set('t', this.getAttribute('data-track'));
-        u.searchParams.set('rnd', String(Date.now()));
-        new Image().src = u.toString();
-      } catch (e) {}
-    });
-  }
-})();
-</script>
+</article>
+</div><aside class="next"><div class="wrap">
+<div class="next-app"><img src="/assets/goal-seek.svg" width="56" height="56" alt=""><div><p class="next-name">Goal Seek for Google Sheets</p><p>Welche Eingabe bringt mich zu diesem Ergebnis?</p></div><p class="next-go"><a class="btn" data-track="gs-install-guide-end" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek/640557799458">Installieren</a><a class="more" href="/apps/goal-seek/" hreflang="en">Überblick</a></p></div>
+<h2>Weitere Anleitungen</h2><ul><li><a href="/apps/goal-seek/zielwertsuche-google-sheets/"><b>Zielwertsuche in Google Sheets</b><span>Drei Wege, durchgerechnet am Beispiel der Gewinnschwelle.</span></a></li><li><a href="/apps/group-audit/jira-gruppe-umbenennen-loeschen/"><b>Jira-Gruppe umbenennen oder löschen</b><span>Wo die Gruppe überall verwendet wird und was du vorher erledigst.</span></a></li></ul>
+</div></aside></main>
+<footer class="foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="brand" href="/de/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a><p><a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a></p></div>
+<nav aria-label="Apps"><h2>Apps</h2><ul><li><a href="/apps/group-audit/" hreflang="en">Group Audit</a></li><li><a href="/apps/goal-seek/" hreflang="en">Goal Seek</a></li><li><a href="/apps/literature-watch/" hreflang="en">Literature Watch</a></li><li><a href="/apps/group-export/" hreflang="en">Group Export</a></li></ul></nav>
+<nav aria-label="Hilfe"><h2>Hilfe</h2><ul><li><a href="/apps/group-audit/support/" hreflang="en">Group Audit</a></li><li><a href="/apps/goal-seek/support/" hreflang="en">Goal Seek</a></li><li><a href="/apps/literature-watch/support/" hreflang="en">Literature Watch</a></li><li><a href="/apps/group-export/support/" hreflang="en">Group Export</a></li></ul></nav>
+<nav class="foot-guides" aria-label="Anleitungen"><h2>Anleitungen</h2><ul><li><a href="/apps/group-audit/jira-gruppe-umbenennen-loeschen/">Jira-Gruppe umbenennen oder löschen</a></li><li><a href="/apps/goal-seek/zielwertsuche-google-sheets/">Zielwertsuche in Google Sheets</a></li><li><a href="/apps/goal-seek/was-waere-wenn-analyse-google-sheets/">Was-wäre-wenn-Analyse in Google Sheets</a></li><li><a href="/guides/" hreflang="en">Alle Anleitungen</a></li></ul></nav>
+</div>
+<div class="foot-end"><p class="foot-legal"><a href="/impressum.html" hreflang="de">Impressum</a><a href="/datenschutz.html" hreflang="de">Datenschutz</a><a href="/kognit/" hreflang="de">Kognit</a></p>
+<p>Geschrieben von Fabian Hönes. Google Sheets™, Google Tabellen, Google Workspace Marketplace™ und Excel sind Marken ihrer jeweiligen Inhaber. Diese Seite steht in keiner Verbindung zu Google oder Microsoft und wird von ihnen nicht unterstützt.</p></div>
+</div></footer>
 </body>
 </html>

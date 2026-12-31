@@ -1,17 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-app="group-export">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Group Export for Jira: Export Groups and Members to Excel</title>
 <meta name="description" content="Free Jira Cloud app: see who is in which group, find empty groups and deactivated users, and export groups, members and users to Excel or CSV.">
 <link rel="canonical" href="https://arbeitstyp.de/apps/group-export/">
-<link rel="icon" type="image/png" href="img/logo.png">
+<meta property="og:site_name" content="Arbeitstyp">
 <meta property="og:title" content="Group Export for Jira: Export Groups and Members to Excel">
 <meta property="og:description" content="Free Jira Cloud app: see who is in which group, find empty groups and deactivated users, and export groups, members and users to Excel or CSV.">
 <meta property="og:url" content="https://arbeitstyp.de/apps/group-export/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://arbeitstyp.de/apps/group-export/img/groups.png">
+<meta property="og:image" content="https://arbeitstyp.de/assets/og/group-export.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=f226a2b6">
+<script src="/assets/site.js?v=e71b0b00" defer></script>
+<script src="/assets/demos.js?v=d2ca1fdf" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,115 +44,82 @@
   }
 }
 </script>
-<style>
-  :root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#1868db; --btn-text:#ffffff; }
-  @media (prefers-color-scheme: dark) {
-    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#669df1; --btn-text:#101214; }
-  }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
-  main { max-width:760px; margin:0 auto; padding:48px 20px 64px; }
-  h1 { font-size:1.85rem; line-height:1.25; margin:0 0 8px; }
-  .tagline { color:var(--muted); font-size:1.08rem; margin:0 0 20px; }
-  .head { display:flex; gap:16px; align-items:center; margin-bottom:12px; }
-  .head img { flex:none; border-radius:12px; }
-  .head h1 { margin:0 0 2px; } .head .tagline { margin:0; }
-  .meta { color:var(--muted); font-size:.9rem; margin:0 0 26px; }
-  h2 { font-size:1.22rem; margin:38px 0 8px; }
-  h3 { font-size:1.02rem; margin:24px 0 6px; }
-  ul, ol { padding-left:22px; margin:8px 0; }
-  li { margin:5px 0; }
-  p { margin:10px 0; }
-  a { color:var(--accent); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  main p a, main li a, footer a { text-decoration:underline; text-underline-offset:2px; }
-  main p a.btn { text-decoration:none; }
-  .btn { display:inline-block; background:var(--accent); color:var(--btn-text); padding:12px 22px; border-radius:6px; font-weight:600; }
-  .btn.is-soon { background:none; color:var(--muted); border:1px solid var(--border); }
-  .btn-note { color:var(--muted); font-size:.9rem; margin:8px 0 0; }
-  .badge { display:inline-block; background:var(--panel); border:1px solid var(--border); border-radius:100px; padding:2px 12px; font-size:.8rem; color:var(--muted); margin:0 4px 6px 0; }
-  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:20px 0; }
-  .panel p:first-child { margin-top:0; } .panel p:last-child { margin-bottom:0; }
-  figure { margin:26px 0; }
-  figure img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:8px; }
-  figcaption { color:var(--muted); font-size:.88rem; margin-top:8px; }
-  .tablewrap { overflow-x:auto; }
-  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:.92rem; }
-  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--border); }
-  th { color:var(--muted); font-weight:600; }
-  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.86em; background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; overflow-wrap:anywhere; }
-  pre { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:.82rem; line-height:1.5; }
-  pre code { background:none; border:0; padding:0; font-size:1em; overflow-wrap:normal; }
-  footer { max-width:760px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:.85rem; border-top:1px solid var(--border); }
-</style>
 </head>
 <body>
-<main>
-<div class="head">
-    <img src="img/logo.png" width="64" height="64" alt="">
-    <div>
-      <h1>Group Export for Jira</h1>
-      <p class="tagline">See who is in which Jira group, and download it as an Excel or CSV file.</p>
-    </div>
-  </div>
-  <p>
-    <span class="badge">Free</span>
-    <span class="badge">Read-only</span>
-    <span class="badge">Stores nothing</span>
-    <span class="badge">Excel and CSV</span>
-  </p>
-  <p><span class="btn is-soon">Coming soon to the Atlassian Marketplace</span></p>
-  <p class="btn-note">Jira Cloud only. Free for sites of every size.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a>
+<nav aria-label="Arbeitstyp"><details class="menu"><summary>Apps</summary><ul><li><a href="/apps/group-audit/"><img src="/assets/group-audit.svg" width="40" height="40" alt=""><span><b>Group Audit</b><span>Where is this group used?</span></span></a></li><li><a href="/apps/goal-seek/"><img src="/assets/goal-seek.svg" width="40" height="40" alt=""><span><b>Goal Seek</b><span>Which input gives me this result?</span></span></a></li><li><a href="/apps/literature-watch/"><img src="/assets/literature-watch.svg" width="40" height="40" alt=""><span><b>Literature Watch</b><span>What was published since we last looked?</span></span></a></li><li><a href="/apps/group-export/"><img src="/assets/group-export.svg" width="40" height="40" alt=""><span><b>Group Export</b><span>Who is in which group?</span></span></a></li></ul></details><a href="/guides/">Guides</a><a class="wide" href="/#contact">Contact</a></nav>
+</div></header>
+<section class="bar" aria-label="Group Export for Jira"><div class="wrap"><a class="bar-app" href="/apps/group-export/"><img src="/assets/group-export.svg" width="28" height="28" alt=""><b>Group Export</b></a><nav aria-label="Group Export"><a href="/apps/group-export/" aria-current="page">Overview</a><a href="/apps/group-export/#docs">Documentation</a><a href="/apps/group-export/export-jira-group-members/">Guide</a><a href="/apps/group-export/support/">Support</a><a href="/apps/group-export/security/">Security</a><a href="/apps/group-export/privacy/">Privacy</a></nav><span class="btn small soon">Coming soon</span></div></section>
+<main id="main" class="app-page"><section class="hero field"><div class="wrap">
+<div class="hero-text">
+<h1>Group Export for&nbsp;Jira</h1>
+<div>
+<p class="lead">See who is in which Jira group, and download it as an Excel or CSV file.</p>
+<p class="get"><span class="btn soon">Coming soon to the Atlassian Marketplace</span></p>
+<p class="btn-note">Free, for sites of every size. Jira Cloud only.</p>
+</div>
+</div>
+<div class="demo" data-demo="group-export"><div class="d-ge"><div class="tools"><div class="seg"><button type="button" data-f="all" aria-pressed="true">All 48</button><button type="button" data-f="empty" aria-pressed="false">Empty 5</button><button type="button" data-f="off" aria-pressed="false">Only deactivated 1</button><button type="button" data-f="same" aria-pressed="false">Same members 4</button></div></div><div class="rows"><table><thead><tr><th scope="col">Group</th><th scope="col">Members</th><th scope="col">Active</th><th scope="col">Deactivated</th><th scope="col" class="note">Notes</th></tr></thead><tbody><tr><td>atlassian-addons-admin<small>By Atlassian</small></td><td>8</td><td>0</td><td>0</td><td class="note">By Atlassian</td></tr><tr><td>confluence-users-acme<small>By Atlassian</small></td><td>123</td><td>120</td><td>0</td><td class="note">By Atlassian</td></tr><tr><td>contractors-2023<small>Only deactivated users</small></td><td>4</td><td>0</td><td>4</td><td class="note">Only deactivated users</td></tr><tr><td>controlling<small>Same members as finance-approvers</small></td><td>3</td><td>2</td><td>1</td><td class="note">Same members as finance-approvers</td></tr><tr><td>customer-success</td><td>10</td><td>9</td><td>1</td><td class="note"></td></tr><tr><td><button type="button" data-open="1">design</button></td><td>8</td><td>6</td><td>2</td><td class="note"></td></tr><tr><td>eng-backend</td><td>24</td><td>21</td><td>3</td><td class="note"></td></tr><tr><td>eng-frontend</td><td>17</td><td>15</td><td>2</td><td class="note"></td></tr><tr><td>eng-mobile</td><td>11</td><td>10</td><td>1</td><td class="note"></td></tr></tbody></table></div><p class="foot-line">48 groups with 154 people, 9 groups shown here. Open “design” to see its members.</p></div></div>
+<p class="demo-note">A working example. Companies, people and publications are invented.</p>
+</div></section>
 
-  <figure>
-    <img src="img/groups.png" width="1840" height="900" alt="The page Group Export in Jira: a table of all groups with the number of members, active users, deactivated users and apps, and notes such as “Only deactivated users” or “Same members as finance-approvers”.">
-    <figcaption>All groups of a site, with what stands out. The company in the pictures is invented.</figcaption>
-  </figure>
+<section class="sec"><div class="wrap">
+<div class="split">
+<h2>What it answers</h2>
+<ul class="scan">
+<li>Who is in this group? And in all the others?</li>
+<li>Which groups is this person in?</li>
+<li>Which groups are empty, or have only deactivated users left?</li>
+<li>Which groups have exactly the same members?</li>
+<li>Which deactivated users are still in groups? Which active users are in none?</li>
+<li>Who is in one group and not in the other? Which groups does a colleague have that the new one still needs?</li>
+</ul>
+</div>
+<ul class="facts">
+<li><strong>Free</strong> No paid version, no limit on the number of groups or users.</li>
+<li><strong>Read-only</strong> It has no permission to change, create or delete anything.</li>
+<li><strong>Stores nothing</strong> The file is made in your browser and goes only to you.</li>
+</ul>
+<figure class="shot"><img src="img/groups.webp" width="1840" height="900" loading="lazy" alt="The page Group Export in Jira: a table of all groups with the number of members, active users, deactivated users and apps, and notes such as “Only deactivated users” or “Same members as finance-approvers”."><figcaption>All groups of a site, with what stands out. The company in the pictures is invented.</figcaption></figure>
+</div></section>
 
-  <h2>What it answers</h2>
-  <ul>
-    <li>Who is in this group? And in all the others?</li>
-    <li>Which groups is this person in?</li>
-    <li>Which groups are empty, or have only deactivated users left?</li>
-    <li>Which groups have exactly the same members?</li>
-    <li>Which deactivated users are still in groups? Which active users are in none?</li>
-    <li>Who is in one group and not in the other? Which groups does a colleague have that the new one still needs?</li>
-  </ul>
-
-  <h2 id="docs">How to use it</h2>
+<div class="wrap doc"><nav class="toc" aria-label="Documentation"><p>Documentation</p><ol><li><a href="#docs">How to use it</a></li><li><a href="#review">An access review in four steps</a></li><li><a href="#limits">Good to know</a></li></ol></nav><article><details class="toc-small"><summary>Documentation</summary><ol><li><a href="#docs">How to use it</a></li><li><a href="#review">An access review in four steps</a></li><li><a href="#limits">Good to know</a></li></ol></details>
+<h2 id="docs">How to use it<a class="hash" href="#docs" aria-hidden="true" tabindex="-1"></a></h2>
   <p>
     In Jira, open <em>Settings (⚙) → Marketplace apps</em> and choose <em>Group Export</em> in the menu on the left. You need to be a
     Jira administrator. The app starts to read at once:
     first the list of groups, then who is in them. You don’t have to wait for the end. A group that you open or export is read first.
   </p>
 
-  <h3 id="groups">Groups</h3>
+  <h3 id="groups">Groups<a class="hash" href="#groups" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     Every group with its members, counted as active users, deactivated users and apps. The filters above the table show only the groups
     that are empty, that have only deactivated users, or that have the same members as another group. Click a group to see who is in it.
     Groups marked <em>By Atlassian</em> give access to an app or to its administration. Keep those.
   </p>
 
-  <h3 id="people">People</h3>
+  <h3 id="people">People<a class="hash" href="#people" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     Everybody on the site with their groups, also people who are in none. The list starts with users; you can switch to the accounts of apps,
     to the customers of Jira Service Management, or to all accounts. Two filters show active users in no group, and deactivated users
     who are still in groups.
   </p>
 
-  <h3 id="compare">Compare</h3>
+  <h3 id="compare">Compare<a class="hash" href="#compare" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     Choose two groups to see who is in both and who is only in one of them. Or choose two people to compare their groups, for example when a
     new colleague needs the same groups as somebody else in the team. You can also tick two rows in a list and click <em>Compare</em>.
   </p>
 
-  <h3 id="export">Export</h3>
+  <h3 id="export">Export<a class="hash" href="#export" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     The blue button exports what you see: all groups, only those your filter shows, or only the ones you have ticked. The dialog says how many
     rows each table will have. An Excel file can hold several tables, a CSV file holds one.
   </p>
   <figure>
-    <img src="img/export.png" width="1840" height="900" loading="lazy" alt="The export dialog: Excel or CSV, the sheets Members, Groups, People and Matrix with their number of rows, and options for deactivated users, accounts of apps, email addresses and columns for an access review.">
+    <img src="img/export.webp" width="1840" height="900" loading="lazy" alt="The export dialog: Excel or CSV, the sheets Members, Groups, People and Matrix with their number of rows, and options for deactivated users, accounts of apps, email addresses and columns for an access review.">
   </figure>
   <div class="tablewrap">
   <table>
@@ -169,7 +146,7 @@
     <li><strong>Columns for an access review</strong>: three empty columns next to each member, see below.</li>
   </ul>
 
-  <h2 id="review">An access review in four steps</h2>
+  <h2 id="review">An access review in four steps<a class="hash" href="#review" aria-hidden="true" tabindex="-1"></a></h2>
   <ol>
     <li>Tick the groups to review, or filter the list. Click <em>Export</em>.</li>
     <li>Tick <em>Columns for an access review</em> and download the Excel file.</li>
@@ -177,11 +154,11 @@
     <li>Make the changes in Atlassian Administration. Then export again, and keep both files as evidence.</li>
   </ol>
   <figure>
-    <img src="img/file.png" width="1840" height="900" loading="lazy" alt="The Excel file with one row for each member of a group. The yellow columns “Keep in group?”, “Reviewed by” and “Comment” are partly filled in.">
+    <img src="img/file.webp" width="1840" height="900" loading="lazy" alt="The Excel file with one row for each member of a group. The yellow columns “Keep in group?”, “Reviewed by” and “Comment” are partly filled in.">
     <figcaption>The yellow columns come out empty. Here a group owner has started to fill them in.</figcaption>
   </figure>
 
-  <h2 id="limits">Good to know</h2>
+  <h2 id="limits">Good to know<a class="hash" href="#limits" aria-hidden="true" tabindex="-1"></a></h2>
   <ul>
     <li>Jira shows groups and accounts only to people with the global permission <em>Browse users and groups</em>. Administrators need it, too.</li>
     <li>The app reads one site at a time, and only what Jira knows. When somebody was last active is not part of it: that is in the
@@ -192,50 +169,48 @@
     <li>A site with 100 groups takes a few seconds to read, a site with thousands of groups some minutes. You can stop and go on at any time.</li>
     <li>Names that look like a formula stay text in the file. They cannot run anything in Excel.</li>
   </ul>
+</article></div>
 
-  <div class="panel">
-    <p><strong>Where is a group used?</strong> Group Export shows who is in a group. It does not show which permission schemes, roles, filters
-    or workflows use it. Look there before you rename or delete a group, even an empty one. Our
-    <a href="/apps/group-audit/where-is-a-group-used-in-jira-cloud/">guide</a> has all the places and how to check them by hand. Our paid app
-    <a href="/apps/group-audit/">Group Audit for Jira</a> checks most of them for you.</p>
-  </div>
+<section class="sec tint"><div class="wrap"><div class="split">
+<h2>Where is a group used?</h2>
+<div>
+<p>
+  Group Export shows who is in a group. It does not show which permission schemes, roles, filters or workflows use it. Look there before you
+  rename or delete a group, even an empty one. Our <a href="/apps/group-audit/where-is-a-group-used-in-jira-cloud/">guide</a> has all the places and
+  how to check them by hand. Our paid app <a href="/apps/group-audit/">Group Audit for Jira</a> checks most of them for you.
+</p>
+</div>
+</div></div></section>
 
-  <h2>Permissions and data</h2>
-  <p>
-    The app only reads. It has no permission to change, create or delete anything. It stores nothing and sends nothing to us or to any server
-    outside Atlassian. The file is made in your browser. What it reads and why is on the <a href="security/">security page</a> and in the
-    <a href="privacy/">privacy policy</a>.
-  </p>
+<section class="sec"><div class="wrap"><div class="split">
+<h2>Permissions and data</h2>
+<div>
+<p>
+  The app only reads. It has no permission to change, create or delete anything. It stores nothing and sends nothing to us or to any server
+  outside Atlassian. The file is made in your browser. What it reads and why is on the <a href="security/">security page</a> and in the
+  <a href="privacy/">privacy policy</a>.
+</p>
+</div>
+</div></div></section>
 
-  <h2>Questions</h2>
-  <p>
-    Write to <a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a>, or see the <a href="support/">support page</a>.
-    We usually reply within two business days.
-  </p>
-</main>
-<footer>
-  <a href="export-jira-group-members/">Guide</a> · <a href="support/">Support</a> · <a href="security/">Security</a> · <a href="privacy/">Privacy policy</a> · <a href="https://arbeitstyp.de/impressum.html">Impressum</a> · <a href="https://arbeitstyp.de/datenschutz.html">Website privacy (Datenschutz)</a><br>
-  Operated by Arbeitstyp. Jira is a trademark of Atlassian Pty Ltd. This app is not affiliated with or endorsed by Atlassian.
-</footer>
-<script>
-'use strict';
-(function () {
-  var GC = 'https://arbeitstyp.goatcounter.com/count';
-  if (location.hostname !== 'arbeitstyp.de' && location.hostname !== 'www.arbeitstyp.de') return;
-  var links = document.querySelectorAll('a[data-track]');
-  for (var i = 0; i < links.length; i++) {
-    links[i].addEventListener('click', function () {
-      try {
-        var u = new URL(GC);
-        u.searchParams.set('p', '/' + this.getAttribute('data-track'));
-        u.searchParams.set('t', this.getAttribute('data-track'));
-        u.searchParams.set('rnd', String(Date.now()));
-        new Image().src = u.toString();
-      } catch (e) {}
-    });
-  }
-})();
-</script>
-<script src="/apps/group-audit/pageview.js" defer></script>
+<section class="sec"><div class="wrap"><div class="split">
+<h2>Questions</h2>
+<div>
+<p>
+  Write to <a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a>, or see the <a href="support/">support page</a>.
+  We usually reply within two business days.
+</p>
+</div>
+</div></div></section></main>
+<footer class="foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a><p><a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a></p></div>
+<nav aria-label="Apps"><h2>Apps</h2><ul><li><a href="/apps/group-audit/">Group Audit</a></li><li><a href="/apps/goal-seek/">Goal Seek</a></li><li><a href="/apps/literature-watch/">Literature Watch</a></li><li><a href="/apps/group-export/">Group Export</a></li></ul></nav>
+<nav aria-label="Help"><h2>Help</h2><ul><li><a href="/apps/group-audit/support/">Group Audit</a></li><li><a href="/apps/goal-seek/support/">Goal Seek</a></li><li><a href="/apps/literature-watch/support/">Literature Watch</a></li><li><a href="/apps/group-export/support/">Group Export</a></li></ul></nav>
+<nav class="foot-guides" aria-label="Guides"><h2>Guides</h2><ul><li><a href="/apps/group-audit/where-is-a-group-used-in-jira-cloud/">Where is this group used in Jira Cloud?</a></li><li><a href="/apps/group-audit/who-has-access-to-jira-project/">How to see who has access to a Jira project (space)</a></li><li><a href="/apps/group-audit/rename-group-entra-id-okta-jira-cloud/">Group renamed in Entra ID or Okta, but not in Jira Cloud?</a></li><li><a href="/apps/group-export/export-jira-group-members/">How to export Jira group members to Excel or CSV</a></li><li><a href="/apps/goal-seek/how-to-goal-seek-in-google-sheets/">How to do Goal Seek in Google Sheets</a></li><li><a href="/apps/goal-seek/what-if-analysis-google-sheets/">What-if and sensitivity analysis in Google Sheets</a></li><li><a href="/guides/">All guides</a></li></ul></nav>
+</div>
+<div class="foot-end"><p class="foot-legal"><a href="/impressum.html" hreflang="de">Legal notice (Impressum)</a><a href="/datenschutz.html" hreflang="de">Website privacy (Datenschutz)</a><a href="/kognit/" hreflang="de">Kognit</a></p>
+<p>Operated by Arbeitstyp. Jira is a trademark of Atlassian Pty Ltd. This app is not affiliated with or endorsed by Atlassian.</p></div>
+</div></footer>
 </body>
 </html>

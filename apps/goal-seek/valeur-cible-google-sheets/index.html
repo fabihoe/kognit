@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-app="goal-seek">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- built by goal-seek-sheets/website/build-guides.js -->
 <title>Valeur cible dans Google Sheets : 3 méthodes avec exemples</title>
 <meta name="description" content="Google Sheets n’a pas la fonction Valeur cible d’Excel. Trois méthodes avec exemples : isoler la variable, le module de Google ou un module plus rapide.">
 <link rel="canonical" href="https://arbeitstyp.de/apps/goal-seek/valeur-cible-google-sheets/">
@@ -15,55 +14,21 @@
 <link rel="alternate" hreflang="fr" href="https://arbeitstyp.de/apps/goal-seek/valeur-cible-google-sheets/">
 <link rel="alternate" hreflang="ja" href="https://arbeitstyp.de/apps/goal-seek/goal-seek-google-spreadsheet-ja/">
 <link rel="alternate" hreflang="x-default" href="https://arbeitstyp.de/apps/goal-seek/how-to-goal-seek-in-google-sheets/">
-<meta property="og:type" content="article">
+<meta property="og:site_name" content="Arbeitstyp">
 <meta property="og:title" content="Valeur cible dans Google Sheets : 3 méthodes avec exemples">
 <meta property="og:description" content="Google Sheets n’a pas la fonction Valeur cible d’Excel. Trois méthodes avec exemples : isoler la variable, le module de Google ou un module plus rapide.">
 <meta property="og:url" content="https://arbeitstyp.de/apps/goal-seek/valeur-cible-google-sheets/">
-<meta property="og:image" content="https://arbeitstyp.de/apps/goal-seek/assets/guide-goal-seek-fr.png">
-<style>
-:root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#188038; }
-  @media (prefers-color-scheme: dark) {
-    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#5bb974; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'Hiragino Sans','Noto Sans JP',sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
-  main { max-width:720px; margin:0 auto; padding:48px 20px 64px; }
-  h1 { font-size:1.75rem; margin:0 0 4px; line-height:1.3; }
-  .meta { color:var(--muted); font-size:0.9rem; margin:0 0 28px; }
-  .back { margin-top:36px; }
-  h2 { font-size:1.25rem; margin:34px 0 8px; }
-  h3 { font-size:1.05rem; margin:22px 0 6px; }
-  ul, ol { padding-left:20px; margin:8px 0; }
-  li { margin:6px 0; }
-  a { color:var(--accent); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:18px 0; }
-  code { background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; font-size:0.9em; overflow-wrap:anywhere; }
-  .scroll { overflow-x:auto; margin:12px 0; }
-  table { border-collapse:collapse; margin:12px 0; width:100%; max-width:420px; }
-  .scroll table { margin:0; width:auto; max-width:none; }
-  th, td { border:1px solid var(--border); padding:6px 10px; text-align:left; font-size:0.95rem; }
-  th { background:var(--panel); }
-  table.model td:last-child, table.model th:last-child, table.num td, table.num th { text-align:right; }
-  table.num th:first-child, table.num td.l { text-align:left; }
-  .neg { background:rgba(234,67,53,.16); }
-  .pos { background:rgba(52,168,83,.20); }
-  .cta { background:var(--panel); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:8px; padding:16px 18px; margin:26px 0; }
-  .shot { margin:18px 0 22px; }
-  .shot img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; }
-  .shot figcaption { color:var(--muted); font-size:0.88rem; margin-top:8px; line-height:1.5; }
-  footer { max-width:720px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
-  .video { margin:18px 0 22px; }
-  .video-box { position:relative; }
-  .video video { display:block; width:100%; height:auto; aspect-ratio:16/9; border:1px solid var(--border); border-radius:10px; background:#edf1fa; }
-  .video button { position:absolute; inset:0; width:100%; padding:0; border:0; border-radius:10px; background:none; cursor:pointer; }
-  .video button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
-  .video .play { position:absolute; left:4.4%; bottom:8%; display:flex; align-items:center; gap:10px; height:44px; padding:0 20px 0 18px; border-radius:999px; background:#1c1e21; color:#fff; font:600 15px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'Hiragino Sans','Noto Sans JP',sans-serif; box-shadow:0 2px 10px rgba(0,0,0,.3); transition:background .15s; }
-  .video .play::before { content:''; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #fff; }
-  @media (max-width:520px) { .video .play { height:34px; gap:8px; padding:0 14px 0 13px; font-size:13px; } .video .play::before { border-width:6px 0 6px 10px; } }
-  .video button:hover .play, .video button:focus-visible .play { background:#0b57d0; }
-  .video figcaption { color:var(--muted); font-size:0.88rem; margin-top:8px; line-height:1.5; }
-</style>
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://arbeitstyp.de/assets/og/goal-seek-valeur-cible-google-sheets.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=f226a2b6">
+<script src="/assets/site.js?v=e71b0b00" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -137,12 +102,20 @@
 </script>
 </head>
 <body>
-<main>
-  <h1>Valeur cible dans Google Sheets</h1>
-  <p class="meta">Décembre 2026 · 7 minutes de lecture · <a href="../index.html" lang="en">Goal Seek, Data Table &amp; Sensitivity Analysis</a><br><a href="../how-to-goal-seek-in-google-sheets/" lang="en" hreflang="en">English</a> · <a href="../zielwertsuche-google-sheets/" lang="de" hreflang="de">Deutsch</a> · <a href="../buscar-objetivo-google-sheets/" lang="es" hreflang="es">Español</a> · <a href="../atingir-meta-google-sheets/" lang="pt-BR" hreflang="pt-BR">Português</a> · <a href="../ricerca-obiettivo-google-sheets/" lang="it" hreflang="it">Italiano</a> · <a href="../goal-seek-google-spreadsheet-ja/" lang="ja" hreflang="ja">日本語</a></p>
-
-
-  <p><strong>La valeur cible calcule à l’envers&nbsp;:</strong> vous connaissez le
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a>
+<nav aria-label="Arbeitstyp"><details class="menu"><summary>Apps</summary><ul><li><a href="/apps/group-audit/" hreflang="en"><img src="/assets/group-audit.svg" width="40" height="40" alt=""><span><b>Group Audit</b><span>Où ce groupe est-il utilisé ?</span></span></a></li><li><a href="/apps/goal-seek/" hreflang="en"><img src="/assets/goal-seek.svg" width="40" height="40" alt=""><span><b>Goal Seek</b><span>Quelle valeur me mène à ce résultat ?</span></span></a></li><li><a href="/apps/literature-watch/" hreflang="en"><img src="/assets/literature-watch.svg" width="40" height="40" alt=""><span><b>Literature Watch</b><span>Qu’est-ce qui a été publié depuis la dernière fois ?</span></span></a></li><li><a href="/apps/group-export/" hreflang="en"><img src="/assets/group-export.svg" width="40" height="40" alt=""><span><b>Group Export</b><span>Qui est dans quel groupe ?</span></span></a></li></ul></details><a href="/guides/" hreflang="en">Guides</a><a class="wide" href="/#contact">Contact</a></nav>
+</div></header>
+<section class="bar" aria-label="Goal Seek for Google Sheets"><div class="wrap"><a class="bar-app" href="/apps/goal-seek/" hreflang="en"><img src="/assets/goal-seek.svg" width="28" height="28" alt=""><b>Goal Seek</b></a><nav aria-label="Goal Seek"><a href="/apps/goal-seek/" hreflang="en">Présentation</a><a href="/apps/goal-seek/#guides" hreflang="en">Guides</a><a href="/apps/goal-seek/support/" hreflang="en">Assistance</a><a href="/apps/goal-seek/privacy.html" hreflang="en">Confidentialité</a><a href="/apps/goal-seek/terms.html" hreflang="en">Conditions</a><span>(en anglais)</span></nav><a class="btn small" data-track="gs-install-bar" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek/640557799458">Installer</a></div></section>
+<main id="main"><div class="wrap doc">
+<nav class="toc" aria-label="Sur cette page"><p>Sur cette page</p><ol><li><a href="#exemple">L’exemple : le prix au seuil de rentabilité</a></li><li><a href="#isoler">Méthode 1 : isoler la variable</a></li><li><a href="#google">Méthode 2 : le module « Goal Seek » de Google</a></li><li><a href="#fast-private">Méthode 3 : Goal Seek, Data Table &amp; Sensitivity Analysis</a></li><li><a href="#epargne">Deuxième exemple : quel rendement faut-il à votre plan d’épargne ?</a></li><li><a href="#lignes">De nombreuses lignes à la fois</a></li><li><a href="#table">Table de données : le résultat pour de nombreuses valeurs</a></li><li><a href="#problemes">Quand la recherche ne fonctionne pas</a></li><li><a href="#faq">Questions fréquentes</a></li></ol></nav>
+<article>
+<header><h1>Valeur cible dans Google Sheets</h1>
+<p class="meta">Décembre 2026 · 7 minutes de lecture · <a href="../index.html" lang="en">Goal Seek, Data Table &amp; Sensitivity Analysis</a></p>
+<p class="langs"><span>Aussi en</span> <a href="../how-to-goal-seek-in-google-sheets/" lang="en" hreflang="en">English</a> <a href="../zielwertsuche-google-sheets/" lang="de" hreflang="de">Deutsch</a> <a href="../buscar-objetivo-google-sheets/" lang="es" hreflang="es">Español</a> <a href="../atingir-meta-google-sheets/" lang="pt-BR" hreflang="pt-BR">Português</a> <a href="../ricerca-obiettivo-google-sheets/" lang="it" hreflang="it">Italiano</a> <a href="../goal-seek-google-spreadsheet-ja/" lang="ja" hreflang="ja">日本語</a></p></header>
+<details class="toc-small"><summary>Sur cette page</summary><ol><li><a href="#exemple">L’exemple : le prix au seuil de rentabilité</a></li><li><a href="#isoler">Méthode 1 : isoler la variable</a></li><li><a href="#google">Méthode 2 : le module « Goal Seek » de Google</a></li><li><a href="#fast-private">Méthode 3 : Goal Seek, Data Table &amp; Sensitivity Analysis</a></li><li><a href="#epargne">Deuxième exemple : quel rendement faut-il à votre plan d’épargne ?</a></li><li><a href="#lignes">De nombreuses lignes à la fois</a></li><li><a href="#table">Table de données : le résultat pour de nombreuses valeurs</a></li><li><a href="#problemes">Quand la recherche ne fonctionne pas</a></li><li><a href="#faq">Questions fréquentes</a></li></ol></details>
+<p><strong>La valeur cible calcule à l’envers&nbsp;:</strong> vous connaissez le
   résultat qu’une formule doit donner et vous cherchez la valeur d’entrée qui y mène. À
   quel prix le bénéfice est-il exactement nul&nbsp;? Quel rendement faut-il à votre plan
   d’épargne pour atteindre 40&nbsp;000&nbsp;€&nbsp;? Quelle note vous faut-il au dernier
@@ -159,23 +132,23 @@
     </ol>
   </div>
 
-  <h2 id="exemple">L’exemple&nbsp;: le prix au seuil de rentabilité</h2>
+  <h2 id="exemple">L’exemple&nbsp;: le prix au seuil de rentabilité<a class="hash" href="#exemple" aria-hidden="true" tabindex="-1"></a></h2>
   <p>Vous vendez un produit et vous voulez savoir à partir de quel prix vous ne perdez
   plus d’argent&nbsp;:</p>
-  <table class="model">
-    <tr><th></th><th>A</th><th>B</th></tr>
+  <div class="tablewrap"><table class="model">
+    <tr><td></td><th>A</th><th>B</th></tr>
     <tr><td><strong>1</strong></td><td>Unités vendues</td><td>400</td></tr>
     <tr><td><strong>2</strong></td><td>Prix unitaire</td><td>49,00&nbsp;€</td></tr>
     <tr><td><strong>3</strong></td><td>Coût variable unitaire</td><td>31,00&nbsp;€</td></tr>
     <tr><td><strong>4</strong></td><td>Coûts fixes</td><td>9&nbsp;000,00&nbsp;€</td></tr>
     <tr><td><strong>5</strong></td><td>Bénéfice</td><td>=B1*(B2-B3)-B4</td></tr>
-  </table>
+  </table></div>
   <p>Avec un prix de 49,00&nbsp;€, le bénéfice est de
   <strong>−1&nbsp;800,00&nbsp;€</strong>. L’objectif&nbsp;: <strong>amener B5 à 0
   en modifiant B2.</strong> La réponse est 53,50&nbsp;€, et c’est cette valeur que Google
   Sheets doit trouver.</p>
 
-  <h2 id="isoler">Méthode 1&nbsp;: isoler la variable</h2>
+  <h2 id="isoler">Méthode 1&nbsp;: isoler la variable<a class="hash" href="#isoler" aria-hidden="true" tabindex="-1"></a></h2>
   <p>Si vous pouvez isoler la valeur d’entrée dans la formule, vous n’avez besoin d’aucun
   outil. Le prix au seuil de rentabilité, c’est de l’algèbre simple&nbsp;:</p>
   <p><code>=B3+B4/B1</code> donne 31 + 9&nbsp;000 / 400 = <strong>53,50</strong></p>
@@ -184,14 +157,14 @@
   ou valeurs réparties sur plusieurs feuilles. Vous essayez alors des valeurs à la main, ou
   vous laissez un module complémentaire s’en charger.</p>
 
-  <h2 id="google">Méthode 2&nbsp;: le module «&nbsp;Goal Seek&nbsp;» de Google</h2>
+  <h2 id="google">Méthode 2&nbsp;: le module «&nbsp;Goal Seek&nbsp;» de Google<a class="hash" href="#google" aria-hidden="true" tabindex="-1"></a></h2>
   <p>Il est gratuit, publié par Google, et s’installe depuis Google Workspace Marketplace.
   Sur un exemple comme celui-ci, il arrive au résultat. Bon à savoir&nbsp;: il demande l’accès à
   <em>toutes</em> vos feuilles de calcul et obtient en moyenne 2,8 étoiles sur 5 (décembre
   2026). Des avis signalent des recherches longues et d’autres qui s’arrêtent sans solution, par
   exemple avec SOMME.SI.ENS. S’il fonctionne bien chez vous, gardez-le.</p>
 
-  <h2 id="fast-private">Méthode 3&nbsp;: Goal Seek, Data Table &amp; Sensitivity Analysis</h2>
+  <h2 id="fast-private">Méthode 3&nbsp;: Goal Seek, Data Table &amp; Sensitivity Analysis<a class="hash" href="#fast-private" aria-hidden="true" tabindex="-1"></a></h2>
   <p>C’est notre module complémentaire pour la même tâche&nbsp;:</p>
   <ul>
     <li><strong>En français&nbsp;:</strong> les textes suivent la langue de votre compte
@@ -234,29 +207,29 @@
     depuis Google Workspace Marketplace</a>. Gratuit, sans limite quotidienne et en français.
   </div>
 
-  <h2 id="epargne">Deuxième exemple&nbsp;: quel rendement faut-il à votre plan d’épargne&nbsp;?</h2>
+  <h2 id="epargne">Deuxième exemple&nbsp;: quel rendement faut-il à votre plan d’épargne&nbsp;?<a class="hash" href="#epargne" aria-hidden="true" tabindex="-1"></a></h2>
   <p>Dans certaines formules, il est impossible d’isoler la valeur cherchée. Supposons que
   vous épargniez 250&nbsp;€ par mois pendant 10 ans et que vous vouliez atteindre
   40&nbsp;000&nbsp;€&nbsp;:</p>
-  <table class="model">
-    <tr><th></th><th>A</th><th>B</th></tr>
+  <div class="tablewrap"><table class="model">
+    <tr><td></td><th>A</th><th>B</th></tr>
     <tr><td><strong>1</strong></td><td>Versement mensuel</td><td>250,00&nbsp;€</td></tr>
     <tr><td><strong>2</strong></td><td>Nombre de mois</td><td>120</td></tr>
     <tr><td><strong>3</strong></td><td>Rendement mensuel</td><td>0,30&nbsp;%</td></tr>
     <tr><td><strong>4</strong></td><td>Capital final</td><td>=B1*((1+B3)^B2-1)/B3</td></tr>
-  </table>
+  </table></div>
   <p>L’objectif&nbsp;: <strong>amener B4 à 40&nbsp;000 en modifiant B3.</strong> Le résultat est
   d’environ <strong>0,46&nbsp;% par mois</strong>, soit 5,7&nbsp;% par an. L’algèbre ne donne pas
   ce nombre, mais une recherche le trouve en quelques étapes.</p>
 
-  <h2 id="lignes">De nombreuses lignes à la fois</h2>
+  <h2 id="lignes">De nombreuses lignes à la fois<a class="hash" href="#lignes" aria-hidden="true" tabindex="-1"></a></h2>
   <p>Il vous faut le prix au seuil de rentabilité pour 50 produits&nbsp;? Saisissez des plages
   de même taille au lieu de cellules isolées, par exemple <code>F2:F51</code> et
   <code>C2:C51</code>. Chaque ligne obtient sa propre solution, jusqu’à 500 lignes en une seule
   recherche. Cela fonctionne aussi quand les lignes dépendent les unes des autres, par exemple
   à travers un total.</p>
 
-  <h2 id="table">Table de données&nbsp;: le résultat pour de nombreuses valeurs</h2>
+  <h2 id="table">Table de données&nbsp;: le résultat pour de nombreuses valeurs<a class="hash" href="#table" aria-hidden="true" tabindex="-1"></a></h2>
   <p>Dans le menu <em>Analyse de scénarios</em>, Excel propose aussi la table de données, qui calcule le résultat pour
   toute une série de valeurs d’entrée. Le module le fait dans l’onglet <em>Table de
   données</em>&nbsp;: vous choisissez une ou deux cellules d’entrée avec un début, une fin et un
@@ -264,7 +237,7 @@
   valeur la plus basse à la plus haute&nbsp;; avec une seule, elle est accompagnée d’un graphique en
   courbes.</p>
 
-  <h2 id="problemes">Quand la recherche ne fonctionne pas</h2>
+  <h2 id="problemes">Quand la recherche ne fonctionne pas<a class="hash" href="#problemes" aria-hidden="true" tabindex="-1"></a></h2>
   <ul>
     <li><strong>«&nbsp;Aucune solution trouvée&nbsp;»&nbsp;:</strong> la formule n’atteint
       l’objectif avec aucune des valeurs testées. Souvent, c’est impossible&nbsp;: un carré n’est
@@ -284,71 +257,29 @@
   </ul>
 
 
-  <h2 id="faq">Questions fréquentes</h2>
-  <h3>Google Sheets a-t-il la fonction Valeur cible&nbsp;?</h3>
+  <h2 id="faq">Questions fréquentes<a class="hash" href="#faq" aria-hidden="true" tabindex="-1"></a></h2>
+  <h3 id="google-sheets-a-t-il-la-fonction-valeur-cible">Google Sheets a-t-il la fonction Valeur cible&nbsp;?<a class="hash" href="#google-sheets-a-t-il-la-fonction-valeur-cible" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Non, elle n’est pas incluse. Dans Excel, elle se trouve sous <em>Données → Analyse de scénarios</em>&nbsp;; dans Google Sheets, il vous faut un module complémentaire, ou vous isolez la variable à la main.</p>
-  <h3>Est-ce gratuit&nbsp;?</h3>
+  <h3 id="est-ce-gratuit">Est-ce gratuit&nbsp;?<a class="hash" href="#est-ce-gratuit" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Oui. Le module de Google est gratuit, et le nôtre aussi, sans limite quotidienne.</p>
-  <h3>Peut-il modifier plusieurs cellules à la fois&nbsp;?</h3>
+  <h3 id="peut-il-modifier-plusieurs-cellules-a-la-fois">Peut-il modifier plusieurs cellules à la fois&nbsp;?<a class="hash" href="#peut-il-modifier-plusieurs-cellules-a-la-fois" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Chaque formule a une seule cellule à modifier. Avec des plages, vous résolvez de nombreuses formules en une seule recherche. Pour optimiser plusieurs variables sous contraintes, il vous faut un solveur, qui est un autre type d’outil.</p>
-  <h3>Mes données sont-elles en sécurité&nbsp;?</h3>
+  <h3 id="mes-donnees-sont-elles-en-securite">Mes données sont-elles en sécurité&nbsp;?<a class="hash" href="#mes-donnees-sont-elles-en-securite" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Regardez les autorisations au moment de l’installation. Le module de Google demande l’accès à toutes vos feuilles de calcul. Le nôtre utilise l’autorisation limitée <code>spreadsheets.currentonly</code>, qui ne vaut que pour le fichier dans lequel vous l’ouvrez, et n’envoie rien à des serveurs externes. En savoir plus&nbsp;: <a href="../privacy.html" lang="en">règles de confidentialité (en anglais)</a>.</p>
+</article>
+</div><aside class="next"><div class="wrap">
+<div class="next-app"><img src="/assets/goal-seek.svg" width="56" height="56" alt=""><div><p class="next-name">Goal Seek for Google Sheets</p><p>Quelle valeur me mène à ce résultat ?</p></div><p class="next-go"><a class="btn" data-track="gs-install-guide-end" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek/640557799458">Installer</a><a class="more" href="/apps/goal-seek/" hreflang="en">Présentation</a></p></div>
 
-  <p class="meta back"><a href="../index.html" lang="en">← Goal Seek, Data Table &amp; Sensitivity Analysis pour Google Sheets (en anglais)</a></p>
-</main>
-<footer>
-  Écrit par Fabian Hönes · <a href="https://arbeitstyp.de/impressum.html" lang="de">Mentions légales (Impressum)</a> ·
-  <a href="https://arbeitstyp.de/datenschutz.html" lang="de">Confidentialité du site (en allemand)</a> · <a href="../support/" lang="en">Assistance (en anglais)</a> ·
-  Google Sheets™, Google Workspace Marketplace™ et Excel sont des marques de leurs propriétaires respectifs.
-  Ce site n’est ni affilié à Google ou Microsoft, ni soutenu par eux.
-</footer>
-<script>
-'use strict';
-(function () {
-  // counts clicks on the Marketplace link (GoatCounter, no cookies)
-  var links = document.querySelectorAll('a[data-track]');
-  for (var i = 0; i < links.length; i++) {
-    links[i].addEventListener('click', function () {
-      try {
-        var u = new URL('https://arbeitstyp.goatcounter.com/count');
-        u.searchParams.set('p', '/' + this.getAttribute('data-track'));
-        u.searchParams.set('t', this.getAttribute('data-track'));
-        u.searchParams.set('rnd', String(Date.now()));
-        new Image().src = u.toString();
-      } catch (e) {}
-    });
-  }
-})();
-(function () {
-  // The poster is the start button; nothing is loaded before. Without this
-  // script the video has the controls of the browser. Counts the first start.
-  var videos = document.querySelectorAll('video[data-play]');
-  for (var i = 0; i < videos.length; i++) {
-    (function (v) {
-      var b = document.createElement('button'), s = document.createElement('span');
-      b.type = 'button';
-      s.className = 'play';
-      s.textContent = v.getAttribute('data-play');
-      b.appendChild(s);
-      v.controls = false;
-      v.parentNode.appendChild(b);
-      b.addEventListener('click', function () {
-        v.parentNode.removeChild(b);
-        v.controls = true;
-        v.focus();
-        var p = v.play();
-        if (p && p.catch) p.catch(function () {});
-        try {
-          var u = new URL('https://arbeitstyp.goatcounter.com/count');
-          u.searchParams.set('p', '/' + v.getAttribute('data-track'));
-          u.searchParams.set('t', v.getAttribute('data-track'));
-          u.searchParams.set('rnd', String(Date.now()));
-          new Image().src = u.toString();
-        } catch (e) {}
-      });
-    })(videos[i]);
-  }
-})();
-</script>
+</div></aside></main>
+<footer class="foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a><p><a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a></p></div>
+<nav aria-label="Apps"><h2>Apps</h2><ul><li><a href="/apps/group-audit/" hreflang="en">Group Audit</a></li><li><a href="/apps/goal-seek/" hreflang="en">Goal Seek</a></li><li><a href="/apps/literature-watch/" hreflang="en">Literature Watch</a></li><li><a href="/apps/group-export/" hreflang="en">Group Export</a></li></ul></nav>
+<nav aria-label="Assistance"><h2>Assistance</h2><ul><li><a href="/apps/group-audit/support/" hreflang="en">Group Audit</a></li><li><a href="/apps/goal-seek/support/" hreflang="en">Goal Seek</a></li><li><a href="/apps/literature-watch/support/" hreflang="en">Literature Watch</a></li><li><a href="/apps/group-export/support/" hreflang="en">Group Export</a></li></ul></nav>
+<nav class="foot-guides" aria-label="Guides"><h2>Guides</h2><ul><li><a href="/apps/goal-seek/valeur-cible-google-sheets/">Valeur cible dans Google Sheets</a></li><li><a href="/guides/" hreflang="en">Tous les guides</a></li></ul></nav>
+</div>
+<div class="foot-end"><p class="foot-legal"><a href="/impressum.html" hreflang="de">Mentions légales (Impressum)</a><a href="/datenschutz.html" hreflang="de">Confidentialité du site (en allemand)</a><a href="/kognit/" hreflang="de">Kognit</a></p>
+<p>Écrit par Fabian Hönes. Google Sheets™, Google Workspace Marketplace™ et Excel sont des marques de leurs propriétaires respectifs. Ce site n’est ni affilié à Google ou Microsoft, ni soutenu par eux.</p></div>
+</div></footer>
 </body>
 </html>

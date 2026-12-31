@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-app="group-audit">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,10 +9,21 @@
 <link rel="alternate" hreflang="de" href="https://arbeitstyp.de/apps/group-audit/jira-gruppe-umbenennen-loeschen/">
 <link rel="alternate" hreflang="en" href="https://arbeitstyp.de/apps/group-audit/where-is-a-group-used-in-jira-cloud/">
 <link rel="alternate" hreflang="x-default" href="https://arbeitstyp.de/apps/group-audit/where-is-a-group-used-in-jira-cloud/">
-<meta property="og:type" content="article">
+<meta property="og:site_name" content="Arbeitstyp">
 <meta property="og:title" content="Jira-Gruppe umbenennen oder löschen: Wo wird sie verwendet?">
 <meta property="og:description" content="Alle Stellen, an denen eine Jira-Gruppe stecken kann, die Lösung für den Fehler beim Umbenennen und eine Checkliste vor dem Löschen.">
 <meta property="og:url" content="https://arbeitstyp.de/apps/group-audit/jira-gruppe-umbenennen-loeschen/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://arbeitstyp.de/assets/og/group-audit-jira-gruppe-umbenennen-loeschen.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=f226a2b6">
+<script src="/assets/site.js?v=e71b0b00" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -27,50 +38,22 @@
   "mainEntityOfPage": "https://arbeitstyp.de/apps/group-audit/jira-gruppe-umbenennen-loeschen/"
 }
 </script>
-<style>
-  :root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#1868db; }
-  @media (prefers-color-scheme: dark) {
-    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#669df1; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
-  main { max-width:720px; margin:0 auto; padding:48px 20px 64px; }
-  h1 { font-size:1.75rem; line-height:1.25; margin:0 0 8px; }
-  .meta { color:var(--muted); font-size:0.9rem; margin:0 0 28px; }
-  h2 { font-size:1.25rem; margin:38px 0 8px; }
-  h3 { font-size:1.05rem; margin:24px 0 6px; }
-  ul, ol { padding-left:22px; margin:8px 0; }
-  li { margin:6px 0; }
-  p { margin:10px 0; }
-  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:20px 0; }
-  .panel p:first-child { margin-top:0; }
-  .panel p:last-child { margin-bottom:0; }
-  a { color:var(--accent); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.86em; background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; overflow-wrap:anywhere; }
-  .panel code { background:var(--bg); }
-  pre { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:0.85em; line-height:1.5; }
-  pre code { background:none; border:0; padding:0; white-space:pre-wrap; }
-  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:0.92rem; }
-  th, td { text-align:left; vertical-align:top; padding:7px 8px; border-bottom:1px solid var(--border); }
-  th { color:var(--muted); font-weight:600; }
-  .tablewrap { overflow-x:auto; }
-  @media (max-width:560px) {
-    table, tbody, tr, td { display:block; }
-    tr:first-child { display:none; }
-    tr { border-bottom:1px solid var(--border); padding:8px 0; }
-    td { border:0; padding:2px 0; }
-    td:first-child { font-weight:600; }
-  }
-  footer { max-width:720px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
-</style>
 </head>
 <body>
-<main>
-  <h1>Jira-Gruppe umbenennen oder löschen: Finde zuerst heraus, wo sie verwendet wird</h1>
-  <p class="meta">Jira Cloud · Stand Dezember 2026 · Geschrieben vom Entwickler von <a href="../" hreflang="en">Group Audit for Jira</a>. Für diese Anleitung brauchst du die App nicht.<br><a href="../where-is-a-group-used-in-jira-cloud/" lang="en" hreflang="en">English</a></p>
-
-  <p>
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/de/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a>
+<nav aria-label="Arbeitstyp"><details class="menu"><summary>Apps</summary><ul><li><a href="/apps/group-audit/" hreflang="en"><img src="/assets/group-audit.svg" width="40" height="40" alt=""><span><b>Group Audit</b><span>Wo wird diese Gruppe verwendet?</span></span></a></li><li><a href="/apps/goal-seek/" hreflang="en"><img src="/assets/goal-seek.svg" width="40" height="40" alt=""><span><b>Goal Seek</b><span>Welche Eingabe bringt mich zu diesem Ergebnis?</span></span></a></li><li><a href="/apps/literature-watch/" hreflang="en"><img src="/assets/literature-watch.svg" width="40" height="40" alt=""><span><b>Literature Watch</b><span>Was ist seit dem letzten Mal erschienen?</span></span></a></li><li><a href="/apps/group-export/" hreflang="en"><img src="/assets/group-export.svg" width="40" height="40" alt=""><span><b>Group Export</b><span>Wer ist in welcher Gruppe?</span></span></a></li></ul></details><a href="/guides/" hreflang="en">Anleitungen</a><a class="wide" href="/de/#contact">Kontakt</a></nav>
+</div></header>
+<section class="bar" aria-label="Group Audit for Jira"><div class="wrap"><a class="bar-app" href="/apps/group-audit/" hreflang="en"><img src="/assets/group-audit.svg" width="28" height="28" alt=""><b>Group Audit</b></a><nav aria-label="Group Audit"><a href="/apps/group-audit/" hreflang="en">Überblick</a><a href="/apps/group-audit/#guides" hreflang="en">Anleitungen</a><a href="/apps/group-audit/docs/" hreflang="en">Dokumentation</a><a href="/apps/group-audit/support/" hreflang="en">Hilfe</a><a href="/apps/group-audit/security/" hreflang="en">Sicherheit</a><a href="/apps/group-audit/privacy.html" hreflang="en">Datenschutz</a><span>(auf Englisch)</span></nav><a class="btn small" data-track="ga-install-bar" target="_blank" rel="noopener" href="https://marketplace.atlassian.com/apps/1133367000">Installieren</a></div></section>
+<main id="main"><div class="wrap doc">
+<nav class="toc" aria-label="Auf dieser Seite"><p>Auf dieser Seite</p><ol><li><a href="#umbenennen">Jira-Gruppe umbenennen</a></li><li><a href="#loeschen">Jira-Gruppe löschen</a></li><li><a href="#stellen">Wo eine Gruppe in Jira stecken kann</a></li><li><a href="#schneller-mit-einer-app">Schneller mit einer App</a></li></ol></nav>
+<article>
+<header><h1>Jira-Gruppe umbenennen oder löschen: Finde zuerst heraus, wo sie verwendet wird</h1>
+<p class="meta">Jira Cloud · Stand Dezember 2026 · Geschrieben vom Entwickler von <a href="../" hreflang="en">Group Audit for Jira</a>. Für diese Anleitung brauchst du die App nicht.</p>
+<p class="langs"><span>Auch auf</span> <a href="../where-is-a-group-used-in-jira-cloud/" lang="en" hreflang="en">English</a></p></header>
+<details class="toc-small"><summary>Auf dieser Seite</summary><ol><li><a href="#umbenennen">Jira-Gruppe umbenennen</a></li><li><a href="#loeschen">Jira-Gruppe löschen</a></li><li><a href="#stellen">Wo eine Gruppe in Jira stecken kann</a></li><li><a href="#schneller-mit-einer-app">Schneller mit einer App</a></li></ol></details>
+<p>
     Jira Cloud zeigt dir nicht, wo eine Gruppe verwendet wird. Beim Umbenennen lehnt Atlassian den neuen Namen oft ab,
     ohne den Filter zu nennen, an dem es liegt. Beim Löschen fallen Fehler meist erst später auf, zum Beispiel weil
     jemand keine Benachrichtigungen mehr bekommt oder ein Dashboard nicht mehr sieht. Hier steht, wo du nachsehen
@@ -89,14 +72,14 @@
     </ul>
   </div>
 
-  <h2 id="umbenennen">Jira-Gruppe umbenennen</h2>
+  <h2 id="umbenennen">Jira-Gruppe umbenennen<a class="hash" href="#umbenennen" aria-hidden="true" tabindex="-1"></a></h2>
   <p>
     Das geht in der <a href="https://support.atlassian.com/user-management/docs/edit-a-group/" rel="noopener" hreflang="en">Atlassian-Administration</a>
     unter admin.atlassian.com: Öffne im Verzeichnis („Directory“) die Gruppe und wähle im Menü mit den drei Punkten
     „Edit group name“.
   </p>
 
-  <h3 id="fehler">Fehler „We’re unable to edit the group name“</h3>
+  <h3 id="fehler">Fehler „We’re unable to edit the group name“<a class="hash" href="#fehler" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     Solange bestimmte Einstellungen in Jira den Namen der Gruppe enthalten, lehnt Atlassian den neuen Namen ab. Auf
     Englisch lautet die Meldung: „We’re unable to edit the group name …, as it is used in Jira administration
@@ -116,7 +99,7 @@
   </ul>
   <p>Laut Atlassian können auch Genehmiger-Gruppen in Jira Service Management und Assets das Umbenennen verhindern.</p>
 
-  <h3>So findest du die Filter</h3>
+  <h3 id="so-findest-du-die-filter">So findest du die Filter<a class="hash" href="#so-findest-du-die-filter" aria-hidden="true" tabindex="-1"></a></h3>
   <ol>
     <li>Melde dich als Jira-Administrator an und öffne diese Adresse im Browser. Setze vorne den Namen deiner Seite ein:
 <pre><code>https://deine-seite.atlassian.net/rest/api/3/filter/search?expand=jql,owner&amp;overrideSharePermissions=true&amp;maxResults=100</code></pre></li>
@@ -133,7 +116,7 @@
     fehlt er. JQL mit der ID funktioniert vor und nach dem Umbenennen, du musst es also nur einmal ändern.
   </p>
 
-  <h3>Was nach dem Umbenennen nicht mehr stimmt</h3>
+  <h3 id="was-nach-dem-umbenennen-nicht-mehr-stimmt">Was nach dem Umbenennen nicht mehr stimmt<a class="hash" href="#was-nach-dem-umbenennen-nicht-mehr-stimmt" aria-hidden="true" tabindex="-1"></a></h3>
   <ul>
     <li><strong>Anfrageformulare</strong> in Jira Service Management, die die Gruppe vorausfüllen, zum Beispiel als
       Genehmiger: Das Umbenennen klappt ohne Warnung, danach lehnte Jira in unserem Test jede Anfrage über das Formular ab.
@@ -144,7 +127,7 @@
     <li><strong>Nur Groß- und Kleinschreibung ändern</strong> lehnt Atlassian ab. Über einen Zwischennamen klappt es.</li>
   </ul>
 
-  <h3 id="entra-okta">Die Gruppe kommt aus Entra ID oder Okta</h3>
+  <h3 id="entra-okta">Die Gruppe kommt aus Entra ID oder Okta<a class="hash" href="#entra-okta" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     Solche Gruppen kannst du in Atlassian nicht bearbeiten. Die
     <a href="https://support.atlassian.com/user-management/docs/edit-a-group/" rel="noopener" hreflang="en">Hilfe</a>
@@ -157,7 +140,7 @@
     steht, auf die neue umstellen, bevor du die alte entfernst. Geh dafür die <a href="#stellen">Tabelle unten</a> durch.
   </p>
 
-  <h2 id="loeschen">Jira-Gruppe löschen</h2>
+  <h2 id="loeschen">Jira-Gruppe löschen<a class="hash" href="#loeschen" aria-hidden="true" tabindex="-1"></a></h2>
   <p>Gelöschte Gruppen lassen sich nicht wiederherstellen. Das passiert, wenn die Gruppe noch verwendet wird:</p>
   <div class="tablewrap">
   <table>
@@ -172,7 +155,7 @@
   </table>
   </div>
 
-  <h3>Checkliste vor dem Löschen</h3>
+  <h3 id="checkliste-vor-dem-loschen">Checkliste vor dem Löschen<a class="hash" href="#checkliste-vor-dem-loschen" aria-hidden="true" tabindex="-1"></a></h3>
   <ol>
     <li>Exportiere die Mitgliederliste. Nur sie kannst du später von Hand wiederherstellen.</li>
     <li>Prüfe, ob die Gruppe eine Standardgruppe für den App-Zugriff ist. Solange sie das ist,
@@ -185,7 +168,7 @@
       demselben Namen die Berechtigungen sonst automatisch bekommen kann.</li>
   </ol>
 
-  <h2 id="stellen">Wo eine Gruppe in Jira stecken kann</h2>
+  <h2 id="stellen">Wo eine Gruppe in Jira stecken kann<a class="hash" href="#stellen" aria-hidden="true" tabindex="-1"></a></h2>
   <p>
     Jira nennt Projekte inzwischen „Bereiche“. In den Aufrufen steht weiter das alte Wort. Alle Aufrufe sind
     Lesezugriffe (GET), die du als Jira-Administrator machst.
@@ -214,7 +197,7 @@
     <a href="../where-is-a-group-used-in-jira-cloud/" hreflang="en">ausführlichen englischen Anleitung</a>.
   </p>
 
-  <h2>Schneller mit einer App</h2>
+  <h2 id="schneller-mit-einer-app">Schneller mit einer App<a class="hash" href="#schneller-mit-einer-app" aria-hidden="true" tabindex="-1"></a></h2>
   <div class="panel">
     <p>
       Ich habe <a href="../" hreflang="en">Group Audit for Jira</a> gebaut, weil mir das Skript zu mühsam wurde. Die App
@@ -232,31 +215,20 @@
   <p>
     Fehlt hier eine Stelle? Schreib an <a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a>, dann ergänze ich sie.
   </p>
-</main>
-<footer>
-  Geschrieben von Fabian Hönes · <a href="https://arbeitstyp.de/impressum.html">Impressum</a> ·
-  <a href="https://arbeitstyp.de/datenschutz.html">Datenschutz</a> · <a href="../support/" hreflang="en">Support</a> ·
-  Jira und Confluence sind Marken von Atlassian Pty Ltd. Diese Seite steht in keiner Verbindung zu Atlassian und wird
-  von Atlassian nicht unterstützt.
-</footer>
-<script>
-'use strict';
-(function () {
-  var GC = 'https://arbeitstyp.goatcounter.com/count';
-  var links = document.querySelectorAll('a[data-track]');
-  for (var i = 0; i < links.length; i++) {
-    links[i].addEventListener('click', function () {
-      try {
-        var u = new URL(GC);
-        u.searchParams.set('p', '/' + this.getAttribute('data-track'));
-        u.searchParams.set('t', this.getAttribute('data-track'));
-        u.searchParams.set('rnd', String(Date.now()));
-        new Image().src = u.toString();
-      } catch (e) {}
-    });
-  }
-})();
-</script>
-<script src="/apps/group-audit/pageview.js" defer></script>
+</article>
+</div><aside class="next"><div class="wrap">
+<div class="next-app"><img src="/assets/group-audit.svg" width="56" height="56" alt=""><div><p class="next-name">Group Audit for Jira</p><p>Wo wird diese Gruppe verwendet?</p></div><p class="next-go"><a class="btn" data-track="ga-install-guide-end" target="_blank" rel="noopener" href="https://marketplace.atlassian.com/apps/1133367000">Installieren</a><a class="more" href="/apps/group-audit/" hreflang="en">Überblick</a></p></div>
+<h2>Weitere Anleitungen</h2><ul><li><a href="/apps/goal-seek/zielwertsuche-google-sheets/"><b>Zielwertsuche in Google Sheets</b><span>Drei Wege, durchgerechnet am Beispiel der Gewinnschwelle.</span></a></li><li><a href="/apps/goal-seek/was-waere-wenn-analyse-google-sheets/"><b>Was-wäre-wenn-Analyse in Google Sheets</b><span>Datentabellen mit einer und mit zwei Eingaben.</span></a></li></ul>
+</div></aside></main>
+<footer class="foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="brand" href="/de/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a><p><a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a></p></div>
+<nav aria-label="Apps"><h2>Apps</h2><ul><li><a href="/apps/group-audit/" hreflang="en">Group Audit</a></li><li><a href="/apps/goal-seek/" hreflang="en">Goal Seek</a></li><li><a href="/apps/literature-watch/" hreflang="en">Literature Watch</a></li><li><a href="/apps/group-export/" hreflang="en">Group Export</a></li></ul></nav>
+<nav aria-label="Hilfe"><h2>Hilfe</h2><ul><li><a href="/apps/group-audit/support/" hreflang="en">Group Audit</a></li><li><a href="/apps/goal-seek/support/" hreflang="en">Goal Seek</a></li><li><a href="/apps/literature-watch/support/" hreflang="en">Literature Watch</a></li><li><a href="/apps/group-export/support/" hreflang="en">Group Export</a></li></ul></nav>
+<nav class="foot-guides" aria-label="Anleitungen"><h2>Anleitungen</h2><ul><li><a href="/apps/group-audit/jira-gruppe-umbenennen-loeschen/">Jira-Gruppe umbenennen oder löschen</a></li><li><a href="/apps/goal-seek/zielwertsuche-google-sheets/">Zielwertsuche in Google Sheets</a></li><li><a href="/apps/goal-seek/was-waere-wenn-analyse-google-sheets/">Was-wäre-wenn-Analyse in Google Sheets</a></li><li><a href="/guides/" hreflang="en">Alle Anleitungen</a></li></ul></nav>
+</div>
+<div class="foot-end"><p class="foot-legal"><a href="/impressum.html" hreflang="de">Impressum</a><a href="/datenschutz.html" hreflang="de">Datenschutz</a><a href="/kognit/" hreflang="de">Kognit</a></p>
+<p>Geschrieben von Fabian Hönes. Jira und Confluence sind Marken von Atlassian Pty Ltd. Diese Seite steht in keiner Verbindung zu Atlassian und wird von Atlassian nicht unterstützt.</p></div>
+</div></footer>
 </body>
 </html>

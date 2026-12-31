@@ -1,115 +1,92 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-app="group-export">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support for Group Export for Jira</title>
 <meta name="description" content="Help with Group Export for Jira: contact, answers to common questions, and what to send with a bug report.">
 <link rel="canonical" href="https://arbeitstyp.de/apps/group-export/support/">
-<link rel="icon" type="image/png" href="../img/logo.png">
+<meta property="og:site_name" content="Arbeitstyp">
 <meta property="og:title" content="Support for Group Export for Jira">
 <meta property="og:description" content="Help with Group Export for Jira: contact, answers to common questions, and what to send with a bug report.">
 <meta property="og:url" content="https://arbeitstyp.de/apps/group-export/support/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://arbeitstyp.de/apps/group-export/img/groups.png">
-<style>
-  :root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#1868db; --btn-text:#ffffff; }
-  @media (prefers-color-scheme: dark) {
-    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#669df1; --btn-text:#101214; }
-  }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
-  main { max-width:760px; margin:0 auto; padding:48px 20px 64px; }
-  h1 { font-size:1.85rem; line-height:1.25; margin:0 0 8px; }
-  .tagline { color:var(--muted); font-size:1.08rem; margin:0 0 20px; }
-  .head { display:flex; gap:16px; align-items:center; margin-bottom:12px; }
-  .head img { flex:none; border-radius:12px; }
-  .head h1 { margin:0 0 2px; } .head .tagline { margin:0; }
-  .meta { color:var(--muted); font-size:.9rem; margin:0 0 26px; }
-  h2 { font-size:1.22rem; margin:38px 0 8px; }
-  h3 { font-size:1.02rem; margin:24px 0 6px; }
-  ul, ol { padding-left:22px; margin:8px 0; }
-  li { margin:5px 0; }
-  p { margin:10px 0; }
-  a { color:var(--accent); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  main p a, main li a, footer a { text-decoration:underline; text-underline-offset:2px; }
-  main p a.btn { text-decoration:none; }
-  .btn { display:inline-block; background:var(--accent); color:var(--btn-text); padding:12px 22px; border-radius:6px; font-weight:600; }
-  .btn:hover { opacity:.92; }
-  .btn-note { color:var(--muted); font-size:.9rem; margin:8px 0 0; }
-  .badge { display:inline-block; background:var(--panel); border:1px solid var(--border); border-radius:100px; padding:2px 12px; font-size:.8rem; color:var(--muted); margin:0 4px 6px 0; }
-  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:20px 0; }
-  .panel p:first-child { margin-top:0; } .panel p:last-child { margin-bottom:0; }
-  figure { margin:26px 0; }
-  figure img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:8px; }
-  figcaption { color:var(--muted); font-size:.88rem; margin-top:8px; }
-  .tablewrap { overflow-x:auto; }
-  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:.92rem; }
-  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--border); }
-  th { color:var(--muted); font-weight:600; }
-  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.86em; background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; overflow-wrap:anywhere; }
-  pre { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:.82rem; line-height:1.5; }
-  pre code { background:none; border:0; padding:0; font-size:1em; overflow-wrap:normal; }
-  footer { max-width:760px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:.85rem; border-top:1px solid var(--border); }
-</style>
+<meta property="og:image" content="https://arbeitstyp.de/assets/og/group-export.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=f226a2b6">
+<script src="/assets/site.js?v=e71b0b00" defer></script>
+
 </head>
 <body>
-<main>
-<h1>Support for Group Export for Jira</h1>
-  <p class="meta">Questions, bug reports and ideas</p>
-
-  <div class="panel">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a>
+<nav aria-label="Arbeitstyp"><details class="menu"><summary>Apps</summary><ul><li><a href="/apps/group-audit/"><img src="/assets/group-audit.svg" width="40" height="40" alt=""><span><b>Group Audit</b><span>Where is this group used?</span></span></a></li><li><a href="/apps/goal-seek/"><img src="/assets/goal-seek.svg" width="40" height="40" alt=""><span><b>Goal Seek</b><span>Which input gives me this result?</span></span></a></li><li><a href="/apps/literature-watch/"><img src="/assets/literature-watch.svg" width="40" height="40" alt=""><span><b>Literature Watch</b><span>What was published since we last looked?</span></span></a></li><li><a href="/apps/group-export/"><img src="/assets/group-export.svg" width="40" height="40" alt=""><span><b>Group Export</b><span>Who is in which group?</span></span></a></li></ul></details><a href="/guides/">Guides</a><a class="wide" href="/#contact">Contact</a></nav>
+</div></header>
+<section class="bar" aria-label="Group Export for Jira"><div class="wrap"><a class="bar-app" href="/apps/group-export/"><img src="/assets/group-export.svg" width="28" height="28" alt=""><b>Group Export</b></a><nav aria-label="Group Export"><a href="/apps/group-export/">Overview</a><a href="/apps/group-export/#docs">Documentation</a><a href="/apps/group-export/export-jira-group-members/">Guide</a><a href="/apps/group-export/support/" aria-current="page">Support</a><a href="/apps/group-export/security/">Security</a><a href="/apps/group-export/privacy/">Privacy</a></nav><span class="btn small soon">Coming soon</span></div></section>
+<main id="main"><div class="wrap doc">
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#common-questions">Common questions</a></li><li><a href="#what-helps-with-a-bug-report">What helps with a bug report</a></li><li><a href="#security">Security</a></li></ol></nav>
+<article>
+<header><h1>Support</h1>
+<p class="meta">Questions, bug reports and ideas</p></header>
+<details class="toc-small"><summary>On this page</summary><ol><li><a href="#common-questions">Common questions</a></li><li><a href="#what-helps-with-a-bug-report">What helps with a bug report</a></li><li><a href="#security">Security</a></li></ol></details>
+<div class="panel">
     <p><strong>Contact:</strong> <a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a><br>
     We usually reply within two business days (Monday to Friday, Central European Time).</p>
   </div>
 
-  <h2>Common questions</h2>
-  <h3>Where do I find the app in Jira?</h3>
+  <h2 id="common-questions">Common questions<a class="hash" href="#common-questions" aria-hidden="true" tabindex="-1"></a></h2>
+  <h3 id="where-do-i-find-the-app-in-jira">Where do I find the app in Jira?<a class="hash" href="#where-do-i-find-the-app-in-jira" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     Open <em>Settings (⚙) → Marketplace apps</em>. <em>Group Export</em> is in the menu on the left, under <em>Apps</em>. Only Jira administrators see it.
   </p>
-  <h3>“Jira does not let you read the groups”</h3>
+  <h3 id="jira-does-not-let-you-read-the-groups">“Jira does not let you read the groups”<a class="hash" href="#jira-does-not-let-you-read-the-groups" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     Your account needs the global permission <em>Browse users and groups</em>. A Jira administrator can add it under
     <em>Settings (⚙) → System → Global permissions</em>. Then reload the page.
   </p>
-  <h3>“Jira does not let the app read email addresses on this site”</h3>
+  <h3 id="jira-does-not-let-the-app-read-email-addresses-on-this-site">“Jira does not let the app read email addresses on this site”<a class="hash" href="#jira-does-not-let-the-app-read-email-addresses-on-this-site" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     Your site may not have approved the permission for email addresses yet. An organization or site admin can do that in
     <a href="https://support.atlassian.com/organization-administration/docs/managing-an-installed-app/#Update-an-app" rel="noopener">Atlassian Administration</a>:
     <em>Apps → your site → Connected apps → Group Export → Update</em>. Everything else works without it, and the app offers you the file without email addresses.
   </p>
-  <h3>“Only 2,000 of 5,000 email addresses are here”</h3>
+  <h3 id="only-2-000-of-5-000-email-addresses-are-here">“Only 2,000 of 5,000 email addresses are here”<a class="hash" href="#only-2-000-of-5-000-email-addresses-are-here" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     Jira limits how many email addresses an app can read in an hour, for all sites together. Wait as long as the app says, then click
     <em>Try again</em>: it asks only for the ones that are still missing, as long as you leave the page open. Or download the file with the addresses it has. The
     others are marked with “(not read)”. Reading groups and members does not use this limit.
   </p>
-  <h3>“The members of 1 group could not be read”</h3>
+  <h3 id="the-members-of-1-group-could-not-be-read">“The members of 1 group could not be read”<a class="hash" href="#the-members-of-1-group-could-not-be-read" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     Jira did not send them, mostly because it was busy. Click <em>Try again</em>. If that does not help, send us the answer of Jira, it is in small print
     under the message. You can also export without these groups: a row in brackets says in the file which ones are missing.
   </p>
-  <h3>“This list can be incomplete”</h3>
+  <h3 id="this-list-can-be-incomplete">“This list can be incomplete”<a class="hash" href="#this-list-can-be-incomplete" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     The app does not know all members of some groups, so it cannot say whether they belong in this list. If Jira did not send the members, click
     <em>Try again</em> at the top of the page. If Jira counts more members than it sends, that does not help: this happens with damaged records of deleted accounts,
     for example after an import. The file names these groups.
   </p>
-  <h3>My CSV file looks wrong in Excel</h3>
+  <h3 id="my-csv-file-looks-wrong-in-excel">My CSV file looks wrong in Excel<a class="hash" href="#my-csv-file-looks-wrong-in-excel" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     Choose the Excel format, it works in every language. When Excel opens a CSV file, it can turn names like 1-2 or 0123 into dates or numbers.
     And if everything is in one column, your Excel has another language than your browser: the app uses the separator that Excel expects in the language of the browser.
     Then use <em>Data → From Text/CSV</em> in Excel.
   </p>
-  <h3>Where is the group used?</h3>
+  <h3 id="where-is-the-group-used">Where is the group used?<a class="hash" href="#where-is-the-group-used" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     Group Export doesn’t know that. See the <a href="/apps/group-audit/where-is-a-group-used-in-jira-cloud/">guide with all the places</a>,
     or our paid app <a href="/apps/group-audit/">Group Audit for Jira</a>.
   </p>
 
-  <h2>What helps with a bug report</h2>
+  <h2 id="what-helps-with-a-bug-report">What helps with a bug report<a class="hash" href="#what-helps-with-a-bug-report" aria-hidden="true" tabindex="-1"></a></h2>
   <ul>
     <li>What you did, and what you expected</li>
     <li>The message on the page, word for word, or a picture of it</li>
@@ -118,18 +95,23 @@
     <li><strong>No passwords, no tokens, and no exported files, please.</strong> We never need access to your Jira. Hide the names in a picture.</li>
   </ul>
 
-  <h2>Security</h2>
+  <h2 id="security">Security<a class="hash" href="#security" aria-hidden="true" tabindex="-1"></a></h2>
   <p>
     Have you found a security problem? Please write to
     <a href="mailto:kontakt@arbeitstyp.de?subject=SECURITY%20Group%20Export">kontakt@arbeitstyp.de</a> with “SECURITY” in the subject.
     We read those first.
   </p>
-
-</main>
-<footer>
-  <a href="../">Group Export for Jira</a> · <a href="../export-jira-group-members/">Guide</a> · <a href="../security/">Security</a> · <a href="../privacy/">Privacy policy</a> · <a href="https://arbeitstyp.de/impressum.html">Impressum</a> · <a href="https://arbeitstyp.de/datenschutz.html">Website privacy (Datenschutz)</a><br>
-  Operated by Arbeitstyp. Jira is a trademark of Atlassian Pty Ltd. This app is not affiliated with or endorsed by Atlassian.
-</footer>
-<script src="/apps/group-audit/pageview.js" defer></script>
+</article>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a><p><a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a></p></div>
+<nav aria-label="Apps"><h2>Apps</h2><ul><li><a href="/apps/group-audit/">Group Audit</a></li><li><a href="/apps/goal-seek/">Goal Seek</a></li><li><a href="/apps/literature-watch/">Literature Watch</a></li><li><a href="/apps/group-export/">Group Export</a></li></ul></nav>
+<nav aria-label="Help"><h2>Help</h2><ul><li><a href="/apps/group-audit/support/">Group Audit</a></li><li><a href="/apps/goal-seek/support/">Goal Seek</a></li><li><a href="/apps/literature-watch/support/">Literature Watch</a></li><li><a href="/apps/group-export/support/">Group Export</a></li></ul></nav>
+<nav class="foot-guides" aria-label="Guides"><h2>Guides</h2><ul><li><a href="/apps/group-audit/where-is-a-group-used-in-jira-cloud/">Where is this group used in Jira Cloud?</a></li><li><a href="/apps/group-audit/who-has-access-to-jira-project/">How to see who has access to a Jira project (space)</a></li><li><a href="/apps/group-audit/rename-group-entra-id-okta-jira-cloud/">Group renamed in Entra ID or Okta, but not in Jira Cloud?</a></li><li><a href="/apps/group-export/export-jira-group-members/">How to export Jira group members to Excel or CSV</a></li><li><a href="/apps/goal-seek/how-to-goal-seek-in-google-sheets/">How to do Goal Seek in Google Sheets</a></li><li><a href="/apps/goal-seek/what-if-analysis-google-sheets/">What-if and sensitivity analysis in Google Sheets</a></li><li><a href="/guides/">All guides</a></li></ul></nav>
+</div>
+<div class="foot-end"><p class="foot-legal"><a href="/impressum.html" hreflang="de">Legal notice (Impressum)</a><a href="/datenschutz.html" hreflang="de">Website privacy (Datenschutz)</a><a href="/kognit/" hreflang="de">Kognit</a></p>
+<p>Operated by Arbeitstyp. Jira is a trademark of Atlassian Pty Ltd. This app is not affiliated with or endorsed by Atlassian.</p></div>
+</div></footer>
 </body>
 </html>

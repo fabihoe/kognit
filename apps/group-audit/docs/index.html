@@ -1,45 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-app="group-audit">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Documentation — Group Audit for Jira</title>
 <meta name="description" content="How to use Group Audit for Jira: scan, find every use of a group, plan a rename, merge or deletion, check who can get into a space, compare two scans or two groups, add automation flows, ask in Rovo, CSV columns, troubleshooting.">
-<style>
-  :root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#1868db; }
-  @media (prefers-color-scheme: dark) {
-    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#669df1; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
-  main { max-width:720px; margin:0 auto; padding:48px 20px 64px; }
-  h1 { font-size:1.7rem; margin:0 0 4px; }
-  .meta { color:var(--muted); font-size:0.9rem; margin:0 0 28px; }
-  h2 { font-size:1.15rem; margin:32px 0 8px; }
-  h3 { font-size:1rem; margin:20px 0 6px; }
-  ul, ol { padding-left:20px; margin:8px 0; }
-  li { margin:4px 0; }
-  a { color:var(--accent); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  code { background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; font-size:0.88em; }
-  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:18px 0; }
-  table { border-collapse:collapse; width:100%; font-size:0.92rem; margin:10px 0; }
-  th, td { border:1px solid var(--border); padding:6px 10px; text-align:left; vertical-align:top; }
-  th { background:var(--panel); }
-  .tablewrap { overflow-x:auto; }
-  footer { max-width:720px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
-</style>
+<meta property="og:site_name" content="Arbeitstyp">
+<meta property="og:title" content="Documentation — Group Audit for Jira">
+<meta property="og:description" content="How to use Group Audit for Jira: scan, find every use of a group, plan a rename, merge or deletion, check who can get into a space, compare two scans or two groups, add automation flows, ask in Rovo, CSV columns, troubleshooting.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://arbeitstyp.de/assets/og/group-audit.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=f226a2b6">
+<script src="/assets/site.js?v=e71b0b00" defer></script>
+
 </head>
 <body>
-<main>
-  <h1>Documentation — Group Audit for Jira</h1>
-  <p class="meta">Setup, looking up groups, planning a change, checking access, comparisons, Rovo, CSV reference and troubleshooting. Covers app version 4.0.</p>
-  <p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a>
+<nav aria-label="Arbeitstyp"><details class="menu"><summary>Apps</summary><ul><li><a href="/apps/group-audit/"><img src="/assets/group-audit.svg" width="40" height="40" alt=""><span><b>Group Audit</b><span>Where is this group used?</span></span></a></li><li><a href="/apps/goal-seek/"><img src="/assets/goal-seek.svg" width="40" height="40" alt=""><span><b>Goal Seek</b><span>Which input gives me this result?</span></span></a></li><li><a href="/apps/literature-watch/"><img src="/assets/literature-watch.svg" width="40" height="40" alt=""><span><b>Literature Watch</b><span>What was published since we last looked?</span></span></a></li><li><a href="/apps/group-export/"><img src="/assets/group-export.svg" width="40" height="40" alt=""><span><b>Group Export</b><span>Who is in which group?</span></span></a></li></ul></details><a href="/guides/">Guides</a><a class="wide" href="/#contact">Contact</a></nav>
+</div></header>
+<section class="bar" aria-label="Group Audit for Jira"><div class="wrap"><a class="bar-app" href="/apps/group-audit/"><img src="/assets/group-audit.svg" width="28" height="28" alt=""><b>Group Audit</b></a><nav aria-label="Group Audit"><a href="/apps/group-audit/">Overview</a><a href="/apps/group-audit/#guides">Guides</a><a href="/apps/group-audit/docs/" aria-current="page">Documentation</a><a href="/apps/group-audit/support/">Support</a><a href="/apps/group-audit/security/">Security</a><a href="/apps/group-audit/privacy.html">Privacy</a></nav><a class="btn small" data-track="ga-install-bar" target="_blank" rel="noopener" href="https://marketplace.atlassian.com/apps/1133367000">Install</a></div></section>
+<main id="main"><div class="wrap doc">
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#setup">1. Setup</a></li><li><a href="#looking-up-a-group">2. Looking up a group</a></li><li><a href="#plan">3. Plan a change (new)</a></li><li><a href="#access">4. Check access (new)</a></li><li><a href="#compare">5. Compare (new)</a></li><li><a href="#exports">6. Exports</a></li><li><a href="#rovo">7. Asking in Rovo</a></li><li><a href="#permissions">8. Permissions &amp; security</a></li><li><a href="#troubleshooting">9. Troubleshooting</a></li><li><a href="#contact">Contact</a></li></ol></nav>
+<article>
+<header><h1>Documentation</h1>
+<p class="meta">Setup, looking up groups, planning a change, checking access, comparisons, Rovo, CSV reference and troubleshooting. Covers app version 4.0.</p></header>
+<details class="toc-small"><summary>On this page</summary><ol><li><a href="#setup">1. Setup</a></li><li><a href="#looking-up-a-group">2. Looking up a group</a></li><li><a href="#plan">3. Plan a change (new)</a></li><li><a href="#access">4. Check access (new)</a></li><li><a href="#compare">5. Compare (new)</a></li><li><a href="#exports">6. Exports</a></li><li><a href="#rovo">7. Asking in Rovo</a></li><li><a href="#permissions">8. Permissions &amp; security</a></li><li><a href="#troubleshooting">9. Troubleshooting</a></li><li><a href="#contact">Contact</a></li></ol></details>
+<p>
     Jira now calls projects <em>spaces</em>, issues <em>work items</em> and automation rules
     <em>automation flows</em>. The app and this page use the new words.
   </p>
 
-  <h2>1. Setup</h2>
+  <h2 id="setup">1. Setup<a class="hash" href="#setup" aria-hidden="true" tabindex="-1"></a></h2>
   <ol>
     <li>Open <strong>Group Audit for Jira</strong> in the
       <a href="https://marketplace.atlassian.com/apps/1133367000" rel="noopener">Atlassian Marketplace</a>,
@@ -49,7 +49,7 @@
       It is visible to Jira administrators only, and every request runs with your own Jira permissions.</li>
     <li>No configuration is needed. The app stores nothing and writes nothing.</li>
   </ol>
-  <h3>Updating from version 3</h3>
+  <h3 id="updating-from-version-3">Updating from version 3<a class="hash" href="#updating-from-version-3" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     Version 4 reads more places, so it asks for six more <strong>read</strong> permissions
     (listed in <a href="#permissions">section 8</a>). Atlassian installs such an update only after an
@@ -58,7 +58,7 @@
     the version it has.
   </p>
 
-  <h2>2. Looking up a group</h2>
+  <h2 id="looking-up-a-group">2. Looking up a group<a class="hash" href="#looking-up-a-group" aria-hidden="true" tabindex="-1"></a></h2>
   <ol>
     <li>Start typing a group name and pick the group from the suggestion list
       (keyboard: arrow keys + Enter). You can also paste a group ID.</li>
@@ -82,7 +82,7 @@
     through a link, and a space in the trash can be restored.
   </p>
 
-  <h3>All groups</h3>
+  <h3 id="all-groups">All groups<a class="hash" href="#all-groups" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     The <strong>All groups</strong> tab lists every group of your site with its usage
     count, from the same scan: sortable, filterable and exportable. <em>Count members</em> adds the
@@ -103,7 +103,7 @@
     this person can do, and a right that only the old group has is marked.
   </p>
 
-  <h3>What is scanned</h3>
+  <h3 id="what-is-scanned">What is scanned<a class="hash" href="#what-is-scanned" aria-hidden="true" tabindex="-1"></a></h3>
   <div class="tablewrap">
   <table>
     <tr><th>Area</th><th>What Group Audit finds</th></tr>
@@ -126,7 +126,7 @@
   </table>
   </div>
 
-  <h3 id="automation">Automation flows <em>(new)</em></h3>
+  <h3 id="automation">Automation flows <em>(new)</em><a class="hash" href="#automation" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     Atlassian does not let apps read automation flows. You can add them to the report with Jira’s own export file:
   </p>
@@ -143,7 +143,7 @@
     Flows you change after the export are not included, so export again before you decide.
   </p>
 
-  <h3 id="global">Global permissions <em>(new)</em></h3>
+  <h3 id="global">Global permissions <em>(new)</em><a class="hash" href="#global" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     Global permissions such as <em>Administer Jira</em> or <em>Make bulk changes</em> apply to the whole site.
     No app can read which groups have them. You can add them by copying the page that shows them:
@@ -161,7 +161,7 @@
     the names are gone when you close the page. If a part of the page is missing in your copy, Group Audit says which one. Copy the page again after you changed something there.
   </p>
 
-  <h3 id="coverage">What this scan cannot see</h3>
+  <h3 id="coverage">What this scan cannot see<a class="hash" href="#coverage" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Every report names its limits, on the page and in every export. There are two kinds:</p>
   <p><strong>On your site: check these yourself.</strong> Things Group Audit found but cannot resolve, each with a link. For example:</p>
   <ul>
@@ -199,7 +199,7 @@
     <em>incomplete</em> report.
   </div>
 
-  <h2 id="plan">3. Plan a change <em>(new)</em></h2>
+  <h2 id="plan">3. Plan a change <em>(new)</em><a class="hash" href="#plan" aria-hidden="true" tabindex="-1"></a></h2>
   <p>
     The tab <strong>Plan a change</strong> of a group turns the report into a work list. Choose what you want to do:
     <em>Rename it</em>, <em>Merge it into another group</em> or <em>Delete it</em>. Group Audit then lists the steps
@@ -232,7 +232,7 @@
     when automation flows or global permissions are not part of it, and what you still have to check by hand.
   </p>
 
-  <h2 id="access">4. Check access <em>(new)</em></h2>
+  <h2 id="access">4. Check access <em>(new)</em><a class="hash" href="#access" aria-hidden="true" tabindex="-1"></a></h2>
   <p>The tab <strong>Check access</strong> starts from the other side. It uses the same scan and answers three questions.</p>
   <ul>
     <li><strong>Who can get into a space?</strong> The list shows for every space whether only certain groups and people can
@@ -258,8 +258,8 @@
     see their own requests in its portal or on its support website; that does not count as access here.
   </p>
 
-  <h2 id="compare">5. Compare <em>(new)</em></h2>
-  <h3>What changed since an earlier scan</h3>
+  <h2 id="compare">5. Compare <em>(new)</em><a class="hash" href="#compare" aria-hidden="true" tabindex="-1"></a></h2>
+  <h3 id="what-changed-since-an-earlier-scan">What changed since an earlier scan<a class="hash" href="#what-changed-since-an-earlier-scan" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     Group Audit stores nothing, so you keep the earlier state yourself: in the group report choose
     <em>Export → Download JSON</em>. Later, scan again, open the <strong>Compare</strong> tab of the same group and load
@@ -277,7 +277,7 @@
     New rights that let people change a space or other people’s work stand at the top of the comparison with a snapshot. When you compare
     one group, they are marked in the list.
   </p>
-  <h3 id="members-then">Who joined and who left</h3>
+  <h3 id="members-then">Who joined and who left<a class="hash" href="#members-then" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     Jira does not tell when somebody joined a group. If you save the members today, you can see the changes next time:
     in the tab <strong>Members</strong> of a group, choose <em>Members (CSV)</em>, and later <em>Compare with an earlier list</em> with that file.
@@ -290,13 +290,13 @@
     saves. With a filter you save only the people it finds, and the file says so. When one of the two lists is not complete, the result
     says <em>No change was found, but …</em>: that does not mean that nothing changed.
   </p>
-  <h3>What one group has and another one does not</h3>
+  <h3 id="what-one-group-has-and-another-one-does-not">What one group has and another one does not<a class="hash" href="#what-one-group-has-and-another-one-does-not" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     Open <em>Compare → With another group</em>. The page lists what only the first group has,
     what only the second one has, and what both have in a different way. Queries and flows that name both groups are listed
     separately: they have to be edited before one of the groups is deleted or renamed.
   </p>
-  <h3>How careful the comparison is</h3>
+  <h3 id="how-careful-the-comparison-is">How careful the comparison is<a class="hash" href="#how-careful-the-comparison-is" aria-hidden="true" tabindex="-1"></a></h3>
   <ul>
     <li>Areas that only one of the two scans covered are left out, and the page names them.</li>
     <li>An entry is marked <strong>Uncertain</strong> when one of the scans had errors there, or when Jira did not show the place
@@ -308,7 +308,7 @@
       the sites of one organization can share groups.</li>
   </ul>
 
-  <h2 id="exports">6. Exports</h2>
+  <h2 id="exports">6. Exports<a class="hash" href="#exports" aria-hidden="true" tabindex="-1"></a></h2>
   <div class="tablewrap">
   <table>
     <tr><th>Where</th><th>Export</th><th>For</th></tr>
@@ -343,7 +343,7 @@
     which is about 1,000 names of spaces. Of a longer list the file says how many are left out.
     In the JSON files, keys such as <code>projects</code> keep Jira’s old words, so existing scripts go on working.
   </p>
-  <h3>Columns of the report CSV</h3>
+  <h3 id="columns-of-the-report-csv">Columns of the report CSV<a class="hash" href="#columns-of-the-report-csv" aria-hidden="true" tabindex="-1"></a></h3>
   <div class="tablewrap">
   <table>
     <tr><th>Column</th><th>Meaning</th></tr>
@@ -370,7 +370,7 @@
     the “Group members” row says so instead of being left out.
   </p>
 
-  <h2 id="rovo">7. Asking in Rovo</h2>
+  <h2 id="rovo">7. Asking in Rovo<a class="hash" href="#rovo" aria-hidden="true" tabindex="-1"></a></h2>
   <p>
     If your site has Atlassian Rovo, you can ask Group Audit in chat instead of
     opening the admin page. The answers come from the same scan engine and carry
@@ -395,7 +395,7 @@
       with links. Ask it for the steps, and it gives you those of the tab <a href="#plan">Plan a change</a>
       (up to 40 places, without automation flows and global permissions).</li>
   </ol>
-  <h3>What to know</h3>
+  <h3 id="what-to-know">What to know<a class="hash" href="#what-to-know" aria-hidden="true" tabindex="-1"></a></h3>
   <ul>
     <li><strong>Jira administrators only.</strong> Anyone else gets a refusal and
       no data, even if they can open the agent.</li>
@@ -415,7 +415,7 @@
       the same wording as the report and lists what still has to be checked by
       hand.</li>
   </ul>
-  <h3>The five tools</h3>
+  <h3 id="the-five-tools">The five tools<a class="hash" href="#the-five-tools" aria-hidden="true" tabindex="-1"></a></h3>
   <div class="tablewrap">
   <table>
     <tr><th>Tool</th><th>What it returns</th></tr>
@@ -431,7 +431,7 @@
     The same tools are packaged as a skill (<code>group-usage-audit</code>) for
     your own agents in Rovo Studio.
   </p>
-  <h3>External AI clients (MCP)</h3>
+  <h3 id="external-ai-clients-mcp">External AI clients (MCP)<a class="hash" href="#external-ai-clients-mcp" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     The five tools can also be offered to MCP-compatible AI clients through
     Atlassian’s MCP server. This is <strong>off by default</strong>. A site or
@@ -448,7 +448,7 @@
     then delivered to the client the user connected.
   </p>
 
-  <h2 id="permissions">8. Permissions &amp; security</h2>
+  <h2 id="permissions">8. Permissions &amp; security<a class="hash" href="#permissions" aria-hidden="true" tabindex="-1"></a></h2>
   <ul>
     <li>All scopes are granular <strong>read-only</strong> scopes, deliberately not
       the broad “Administer Jira” permission. The app cannot change or delete anything.</li>
@@ -462,7 +462,7 @@
       Jira administrators only. Either way the app can never see more than you can.
       Details: <a href="../security/">security page</a>.</li>
   </ul>
-  <h3>New in version 4: six read permissions</h3>
+  <h3 id="new-in-version-4-six-read-permissions">New in version 4: six read permissions<a class="hash" href="#new-in-version-4-six-read-permissions" aria-hidden="true" tabindex="-1"></a></h3>
   <div class="tablewrap">
   <table>
     <tr><th>Scope</th><th>What it is used for</th></tr>
@@ -475,25 +475,25 @@
   </table>
   </div>
 
-  <h2 id="troubleshooting">9. Troubleshooting</h2>
-  <h3>“Incomplete scan” banner</h3>
+  <h2 id="troubleshooting">9. Troubleshooting<a class="hash" href="#troubleshooting" aria-hidden="true" tabindex="-1"></a></h2>
+  <h3 id="incomplete-scan-banner">“Incomplete scan” banner<a class="hash" href="#incomplete-scan-banner" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     One or more checks could not finish, usually because Jira limits the number of requests on very large
     sites or had a short problem. The failed checks are listed in the banner
     and as “Scan error” rows in the CSV. <strong>Fix:</strong> run the scan again
     (off-peak hours help on big sites). Never act on an incomplete report alone.
   </p>
-  <h3>“Jira could not be read”</h3>
+  <h3 id="jira-could-not-be-read">“Jira could not be read”<a class="hash" href="#jira-could-not-be-read" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     Nothing could be read at all, for example because the connection was lost. Check it and click <em>Try again</em>.
     Results of an earlier scan stay on the page until then. When the connection only breaks during a scan, the
     scan waits up to five minutes and goes on by itself.
   </p>
-  <h3>“The file could not be saved”</h3>
+  <h3 id="the-file-could-not-be-saved">“The file could not be saved”<a class="hash" href="#the-file-could-not-be-saved" aria-hidden="true" tabindex="-1"></a></h3>
   <p>The file is probably larger than your browser can handle. Choose fewer groups or spaces with the filter, or save the report of a single group.</p>
-  <h3>“Jira did not let Group Audit read on your behalf”</h3>
+  <h3 id="jira-did-not-let-group-audit-read-on-your-behalf">“Jira did not let Group Audit read on your behalf”<a class="hash" href="#jira-did-not-let-group-audit-read-on-your-behalf" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Reload the page and choose <em>Allow access</em> when Jira asks. The app reads Jira with your own permissions and needs that approval once.</p>
-  <h3>“This file could not be used”</h3>
+  <h3 id="this-file-could-not-be-used">“This file could not be used”<a class="hash" href="#this-file-could-not-be-used" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     The text below the headline says why. For automation flows, choose the JSON file that <em>Export flows</em> in Jira saved.
     For a comparison with an earlier scan, choose a JSON file from <em>Download JSON</em> or <em>Snapshot (JSON)</em>; the CSV of a report cannot be compared.
@@ -501,40 +501,40 @@
     and letters such as “é” or “ł” when it saves the file again; use the file as Group Audit saved it.
     Files of another Jira site are refused, see <a href="#compare">section 5</a>.
   </p>
-  <h3>“This could not be used” after pasting</h3>
+  <h3 id="this-could-not-be-used-after-pasting">“This could not be used” after pasting<a class="hash" href="#this-could-not-be-used-after-pasting" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     The text below the headline says why. Copy the page <em>Global permissions</em> in the browser itself, not from a document or a chat, because
     Group Audit needs the table with its links. If the page of another Jira site was copied, open the one of this site.
   </p>
-  <h3>“No active license”</h3>
+  <h3 id="no-active-license">“No active license”<a class="hash" href="#no-active-license" aria-hidden="true" tabindex="-1"></a></h3>
   <p>The trial or subscription has ended. A site or organization admin can renew it in
     <em>Atlassian Administration → Apps → Sites → your site → Connected apps</em>, next to Group Audit. The message has a link to that list.</p>
-  <h3>“The site address could not be determined”</h3>
+  <h3 id="the-site-address-could-not-be-determined">“The site address could not be determined”<a class="hash" href="#the-site-address-could-not-be-determined" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Reload the page. Result links and the CSV link column need the site address; everything else works without it.</p>
-  <h3>“You need permission to browse users and groups”</h3>
+  <h3 id="you-need-permission-to-browse-users-and-groups">“You need permission to browse users and groups”<a class="hash" href="#you-need-permission-to-browse-users-and-groups" aria-hidden="true" tabindex="-1"></a></h3>
   <p>The search for groups and people uses your own Jira permissions. Jira administrators normally have them; check the <em>Browse users and groups</em> global permission.</p>
-  <h3>Scan takes a while on a large site</h3>
+  <h3 id="scan-takes-a-while-on-a-large-site">Scan takes a while on a large site<a class="hash" href="#scan-takes-a-while-on-a-large-site" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     The app reads up to sixteen things at once, and fewer as soon as Jira asks it to slow down.
     Sites with hundreds of spaces take a few
     minutes; the progress bar shows where it is, and you can cancel at any time.
   </p>
-  <h3>The agent says the scan is incomplete</h3>
+  <h3 id="the-agent-says-the-scan-is-incomplete">The agent says the scan is incomplete<a class="hash" href="#the-agent-says-the-scan-is-incomplete" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     The answer says why. If the site is too large for one chat answer, or there was not enough time, run the
     scan on the admin page (<em>Settings (⚙) → Marketplace apps → Group Audit</em>), which has
     no time limit. If the app paused to stay inside Jira’s rate limit, try again in an hour at the latest,
     or try the admin page, which reads Jira with your own browser. If Jira stopped answering, try again in a few minutes.
   </p>
-  <h3>The agent says it is for Jira administrators only</h3>
+  <h3 id="the-agent-says-it-is-for-jira-administrators-only">The agent says it is for Jira administrators only<a class="hash" href="#the-agent-says-it-is-for-jira-administrators-only" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     The Rovo tools answer only people with the <em>Administer Jira</em> global permission. This cannot be changed.
     If the agent says that Jira did not tell whether you are an administrator, Jira was busy: try again in a few minutes.
   </p>
-  <h3>There is no “Ask Rovo” button</h3>
+  <h3 id="there-is-no-ask-rovo-button">There is no “Ask Rovo” button<a class="hash" href="#there-is-no-ask-rovo-button" aria-hidden="true" tabindex="-1"></a></h3>
   <p>The button appears only on sites where Rovo is enabled. The admin page works the same without it.</p>
 
-  <h2>Contact</h2>
+  <h2 id="contact">Contact<a class="hash" href="#contact" aria-hidden="true" tabindex="-1"></a></h2>
   <p>
     Anything unclear or broken? <a href="../support/">Support page</a> ·
     <a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a>
@@ -545,12 +545,17 @@
     <a href="https://marketplace.atlassian.com/apps/1133367000?tab=reviews" rel="noopener">rating on the Atlassian Marketplace</a>
     helps other admins decide, good or bad.
   </div>
-</main>
-<footer>
-  <a href="../">Group Audit for Jira</a> · <a href="../support/">Support</a> ·
-  <a href="../privacy.html">Privacy policy</a> · <a href="https://arbeitstyp.de/impressum.html">Impressum</a> · <a href="https://arbeitstyp.de/datenschutz.html">Website privacy (Datenschutz)</a> ·
-  Jira is a trademark of Atlassian Pty Ltd. This app is not affiliated with or endorsed by Atlassian.
-</footer>
-<script src="/apps/group-audit/pageview.js" defer></script>
+</article>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a><p><a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a></p></div>
+<nav aria-label="Apps"><h2>Apps</h2><ul><li><a href="/apps/group-audit/">Group Audit</a></li><li><a href="/apps/goal-seek/">Goal Seek</a></li><li><a href="/apps/literature-watch/">Literature Watch</a></li><li><a href="/apps/group-export/">Group Export</a></li></ul></nav>
+<nav aria-label="Help"><h2>Help</h2><ul><li><a href="/apps/group-audit/support/">Group Audit</a></li><li><a href="/apps/goal-seek/support/">Goal Seek</a></li><li><a href="/apps/literature-watch/support/">Literature Watch</a></li><li><a href="/apps/group-export/support/">Group Export</a></li></ul></nav>
+<nav class="foot-guides" aria-label="Guides"><h2>Guides</h2><ul><li><a href="/apps/group-audit/where-is-a-group-used-in-jira-cloud/">Where is this group used in Jira Cloud?</a></li><li><a href="/apps/group-audit/who-has-access-to-jira-project/">How to see who has access to a Jira project (space)</a></li><li><a href="/apps/group-audit/rename-group-entra-id-okta-jira-cloud/">Group renamed in Entra ID or Okta, but not in Jira Cloud?</a></li><li><a href="/apps/group-export/export-jira-group-members/">How to export Jira group members to Excel or CSV</a></li><li><a href="/apps/goal-seek/how-to-goal-seek-in-google-sheets/">How to do Goal Seek in Google Sheets</a></li><li><a href="/apps/goal-seek/what-if-analysis-google-sheets/">What-if and sensitivity analysis in Google Sheets</a></li><li><a href="/guides/">All guides</a></li></ul></nav>
+</div>
+<div class="foot-end"><p class="foot-legal"><a href="/impressum.html" hreflang="de">Legal notice (Impressum)</a><a href="/datenschutz.html" hreflang="de">Website privacy (Datenschutz)</a><a href="/kognit/" hreflang="de">Kognit</a></p>
+<p>Jira is a trademark of Atlassian Pty Ltd. This app is not affiliated with or endorsed by Atlassian.</p></div>
+</div></footer>
 </body>
 </html>

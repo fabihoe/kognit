@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1D7AFC"/>
+      <stop offset="1" stop-color="#0947B5"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="144" height="144" rx="28" fill="url(#bg)"/>
+
+  <!-- group inside the lens: back person (dimmed), front person (white) -->
+  <g>
+    <circle cx="76" cy="52" r="7" fill="#FFFFFF" opacity="0.55"/>
+    <path d="M64.5 76 v-3.5 a11.5 11.5 0 0 1 23 0 V76 Z" fill="#FFFFFF" opacity="0.55"/>
+    <circle cx="56" cy="55" r="8.5" fill="#FFFFFF"/>
+    <path d="M41.5 81 v-3 a14.5 14.5 0 0 1 29 0 v3 Z" fill="#FFFFFF"/>
+  </g>
+
+  <!-- magnifier -->
+  <circle cx="63" cy="63" r="33.5" fill="none" stroke="#FFFFFF" stroke-width="9"/>
+  <line x1="88" y1="88" x2="110" y2="110" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+</svg>

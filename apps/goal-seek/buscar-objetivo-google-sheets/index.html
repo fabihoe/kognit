@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-app="goal-seek">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- built by goal-seek-sheets/website/build-guides.js -->
 <title>Buscar objetivo en Google Sheets: 3 formas con ejemplos</title>
 <meta name="description" content="Google Sheets no trae la función Buscar objetivo de Excel. Tres formas de hacerlo, con ejemplos: despejar la fórmula, el complemento de Google u otro más rápido.">
 <link rel="canonical" href="https://arbeitstyp.de/apps/goal-seek/buscar-objetivo-google-sheets/">
@@ -15,55 +14,21 @@
 <link rel="alternate" hreflang="fr" href="https://arbeitstyp.de/apps/goal-seek/valeur-cible-google-sheets/">
 <link rel="alternate" hreflang="ja" href="https://arbeitstyp.de/apps/goal-seek/goal-seek-google-spreadsheet-ja/">
 <link rel="alternate" hreflang="x-default" href="https://arbeitstyp.de/apps/goal-seek/how-to-goal-seek-in-google-sheets/">
-<meta property="og:type" content="article">
+<meta property="og:site_name" content="Arbeitstyp">
 <meta property="og:title" content="Buscar objetivo en Google Sheets: 3 formas con ejemplos">
 <meta property="og:description" content="Google Sheets no trae la función Buscar objetivo de Excel. Tres formas de hacerlo, con ejemplos: despejar la fórmula, el complemento de Google u otro más rápido.">
 <meta property="og:url" content="https://arbeitstyp.de/apps/goal-seek/buscar-objetivo-google-sheets/">
-<meta property="og:image" content="https://arbeitstyp.de/apps/goal-seek/assets/guide-goal-seek-es.png">
-<style>
-:root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#188038; }
-  @media (prefers-color-scheme: dark) {
-    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#5bb974; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'Hiragino Sans','Noto Sans JP',sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
-  main { max-width:720px; margin:0 auto; padding:48px 20px 64px; }
-  h1 { font-size:1.75rem; margin:0 0 4px; line-height:1.3; }
-  .meta { color:var(--muted); font-size:0.9rem; margin:0 0 28px; }
-  .back { margin-top:36px; }
-  h2 { font-size:1.25rem; margin:34px 0 8px; }
-  h3 { font-size:1.05rem; margin:22px 0 6px; }
-  ul, ol { padding-left:20px; margin:8px 0; }
-  li { margin:6px 0; }
-  a { color:var(--accent); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:18px 0; }
-  code { background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; font-size:0.9em; overflow-wrap:anywhere; }
-  .scroll { overflow-x:auto; margin:12px 0; }
-  table { border-collapse:collapse; margin:12px 0; width:100%; max-width:420px; }
-  .scroll table { margin:0; width:auto; max-width:none; }
-  th, td { border:1px solid var(--border); padding:6px 10px; text-align:left; font-size:0.95rem; }
-  th { background:var(--panel); }
-  table.model td:last-child, table.model th:last-child, table.num td, table.num th { text-align:right; }
-  table.num th:first-child, table.num td.l { text-align:left; }
-  .neg { background:rgba(234,67,53,.16); }
-  .pos { background:rgba(52,168,83,.20); }
-  .cta { background:var(--panel); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:8px; padding:16px 18px; margin:26px 0; }
-  .shot { margin:18px 0 22px; }
-  .shot img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; }
-  .shot figcaption { color:var(--muted); font-size:0.88rem; margin-top:8px; line-height:1.5; }
-  footer { max-width:720px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
-  .video { margin:18px 0 22px; }
-  .video-box { position:relative; }
-  .video video { display:block; width:100%; height:auto; aspect-ratio:16/9; border:1px solid var(--border); border-radius:10px; background:#edf1fa; }
-  .video button { position:absolute; inset:0; width:100%; padding:0; border:0; border-radius:10px; background:none; cursor:pointer; }
-  .video button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
-  .video .play { position:absolute; left:4.4%; bottom:8%; display:flex; align-items:center; gap:10px; height:44px; padding:0 20px 0 18px; border-radius:999px; background:#1c1e21; color:#fff; font:600 15px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'Hiragino Sans','Noto Sans JP',sans-serif; box-shadow:0 2px 10px rgba(0,0,0,.3); transition:background .15s; }
-  .video .play::before { content:''; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #fff; }
-  @media (max-width:520px) { .video .play { height:34px; gap:8px; padding:0 14px 0 13px; font-size:13px; } .video .play::before { border-width:6px 0 6px 10px; } }
-  .video button:hover .play, .video button:focus-visible .play { background:#0b57d0; }
-  .video figcaption { color:var(--muted); font-size:0.88rem; margin-top:8px; line-height:1.5; }
-</style>
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://arbeitstyp.de/assets/og/goal-seek-buscar-objetivo-google-sheets.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=f226a2b6">
+<script src="/assets/site.js?v=e71b0b00" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -137,12 +102,20 @@
 </script>
 </head>
 <body>
-<main>
-  <h1>Buscar objetivo en Google Sheets</h1>
-  <p class="meta">Diciembre de 2026 · 7 minutos de lectura · <a href="../index.html" lang="en">Goal Seek, Data Table &amp; Sensitivity Analysis</a><br><a href="../how-to-goal-seek-in-google-sheets/" lang="en" hreflang="en">English</a> · <a href="../zielwertsuche-google-sheets/" lang="de" hreflang="de">Deutsch</a> · <a href="../atingir-meta-google-sheets/" lang="pt-BR" hreflang="pt-BR">Português</a> · <a href="../ricerca-obiettivo-google-sheets/" lang="it" hreflang="it">Italiano</a> · <a href="../valeur-cible-google-sheets/" lang="fr" hreflang="fr">Français</a> · <a href="../goal-seek-google-spreadsheet-ja/" lang="ja" hreflang="ja">日本語</a></p>
-
-
-  <p><strong>Buscar objetivo calcula al revés:</strong> sabes qué resultado debe
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a>
+<nav aria-label="Arbeitstyp"><details class="menu"><summary>Apps</summary><ul><li><a href="/apps/group-audit/" hreflang="en"><img src="/assets/group-audit.svg" width="40" height="40" alt=""><span><b>Group Audit</b><span>¿Dónde se usa este grupo?</span></span></a></li><li><a href="/apps/goal-seek/" hreflang="en"><img src="/assets/goal-seek.svg" width="40" height="40" alt=""><span><b>Goal Seek</b><span>¿Qué dato me lleva a este resultado?</span></span></a></li><li><a href="/apps/literature-watch/" hreflang="en"><img src="/assets/literature-watch.svg" width="40" height="40" alt=""><span><b>Literature Watch</b><span>¿Qué se ha publicado desde la última vez?</span></span></a></li><li><a href="/apps/group-export/" hreflang="en"><img src="/assets/group-export.svg" width="40" height="40" alt=""><span><b>Group Export</b><span>¿Quién está en qué grupo?</span></span></a></li></ul></details><a href="/guides/" hreflang="en">Guías</a><a class="wide" href="/#contact">Contacto</a></nav>
+</div></header>
+<section class="bar" aria-label="Goal Seek for Google Sheets"><div class="wrap"><a class="bar-app" href="/apps/goal-seek/" hreflang="en"><img src="/assets/goal-seek.svg" width="28" height="28" alt=""><b>Goal Seek</b></a><nav aria-label="Goal Seek"><a href="/apps/goal-seek/" hreflang="en">Resumen</a><a href="/apps/goal-seek/#guides" hreflang="en">Guías</a><a href="/apps/goal-seek/support/" hreflang="en">Ayuda</a><a href="/apps/goal-seek/privacy.html" hreflang="en">Privacidad</a><a href="/apps/goal-seek/terms.html" hreflang="en">Condiciones</a><span>(en inglés)</span></nav><a class="btn small" data-track="gs-install-bar" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek/640557799458">Instalar</a></div></section>
+<main id="main"><div class="wrap doc">
+<nav class="toc" aria-label="En esta página"><p>En esta página</p><ol><li><a href="#ejemplo">El ejemplo: el precio de equilibrio</a></li><li><a href="#despejar">Forma 1: despejar la fórmula</a></li><li><a href="#google">Forma 2: el complemento “Goal Seek” de Google</a></li><li><a href="#fast-private">Forma 3: Goal Seek, Data Table &amp; Sensitivity Analysis</a></li><li><a href="#ahorro">Segundo ejemplo: ¿qué rentabilidad necesita tu plan de ahorro?</a></li><li><a href="#filas">Muchas filas a la vez</a></li><li><a href="#tabla">Tabla de datos: el resultado para muchos valores</a></li><li><a href="#problemas">Cuando la búsqueda no funciona</a></li><li><a href="#faq">Preguntas frecuentes</a></li></ol></nav>
+<article>
+<header><h1>Buscar objetivo en Google Sheets</h1>
+<p class="meta">Diciembre de 2026 · 7 minutos de lectura · <a href="../index.html" lang="en">Goal Seek, Data Table &amp; Sensitivity Analysis</a></p>
+<p class="langs"><span>También en</span> <a href="../how-to-goal-seek-in-google-sheets/" lang="en" hreflang="en">English</a> <a href="../zielwertsuche-google-sheets/" lang="de" hreflang="de">Deutsch</a> <a href="../atingir-meta-google-sheets/" lang="pt-BR" hreflang="pt-BR">Português</a> <a href="../ricerca-obiettivo-google-sheets/" lang="it" hreflang="it">Italiano</a> <a href="../valeur-cible-google-sheets/" lang="fr" hreflang="fr">Français</a> <a href="../goal-seek-google-spreadsheet-ja/" lang="ja" hreflang="ja">日本語</a></p></header>
+<details class="toc-small"><summary>En esta página</summary><ol><li><a href="#ejemplo">El ejemplo: el precio de equilibrio</a></li><li><a href="#despejar">Forma 1: despejar la fórmula</a></li><li><a href="#google">Forma 2: el complemento “Goal Seek” de Google</a></li><li><a href="#fast-private">Forma 3: Goal Seek, Data Table &amp; Sensitivity Analysis</a></li><li><a href="#ahorro">Segundo ejemplo: ¿qué rentabilidad necesita tu plan de ahorro?</a></li><li><a href="#filas">Muchas filas a la vez</a></li><li><a href="#tabla">Tabla de datos: el resultado para muchos valores</a></li><li><a href="#problemas">Cuando la búsqueda no funciona</a></li><li><a href="#faq">Preguntas frecuentes</a></li></ol></details>
+<p><strong>Buscar objetivo calcula al revés:</strong> sabes qué resultado debe
   dar una fórmula y buscas el valor de entrada que lo consigue. ¿Con qué precio
   la ganancia es exactamente cero? ¿Qué rentabilidad necesita tu plan de ahorro
   para llegar a 40.000&nbsp;€? ¿Qué nota necesitas en el último examen?</p>
@@ -158,23 +131,23 @@
     </ol>
   </div>
 
-  <h2 id="ejemplo">El ejemplo: el precio de equilibrio</h2>
+  <h2 id="ejemplo">El ejemplo: el precio de equilibrio<a class="hash" href="#ejemplo" aria-hidden="true" tabindex="-1"></a></h2>
   <p>Vendes un producto y quieres saber a partir de qué precio dejas de perder
   dinero:</p>
-  <table class="model">
-    <tr><th></th><th>A</th><th>B</th></tr>
+  <div class="tablewrap"><table class="model">
+    <tr><td></td><th>A</th><th>B</th></tr>
     <tr><td><strong>1</strong></td><td>Unidades vendidas</td><td>400</td></tr>
     <tr><td><strong>2</strong></td><td>Precio por unidad</td><td>49,00&nbsp;€</td></tr>
     <tr><td><strong>3</strong></td><td>Costo variable por unidad</td><td>31,00&nbsp;€</td></tr>
     <tr><td><strong>4</strong></td><td>Costos fijos</td><td>9.000,00&nbsp;€</td></tr>
     <tr><td><strong>5</strong></td><td>Ganancia</td><td>=B1*(B2-B3)-B4</td></tr>
-  </table>
+  </table></div>
   <p>Con un precio de 49,00&nbsp;€, la ganancia es de
   <strong>−1.800,00&nbsp;€</strong>. El objetivo: <strong>llevar B5 a 0 cambiando
   B2.</strong> La respuesta es 53,50&nbsp;€, y eso es lo que Google Sheets tiene
   que encontrar.</p>
 
-  <h2 id="despejar">Forma 1: despejar la fórmula</h2>
+  <h2 id="despejar">Forma 1: despejar la fórmula<a class="hash" href="#despejar" aria-hidden="true" tabindex="-1"></a></h2>
   <p>Si puedes despejar el valor de entrada, no necesitas ninguna herramienta. El
   precio de equilibrio se calcula con álgebra sencilla:</p>
   <p><code>=B3+B4/B1</code> da 31 + 9.000 / 400 = <strong>53,50</strong></p>
@@ -183,7 +156,7 @@
   tablas o valores de varias hojas. Entonces pruebas valores a mano o dejas que
   lo haga un complemento.</p>
 
-  <h2 id="google">Forma 2: el complemento “Goal Seek” de Google</h2>
+  <h2 id="google">Forma 2: el complemento “Goal Seek” de Google<a class="hash" href="#google" aria-hidden="true" tabindex="-1"></a></h2>
   <p>Es gratis, lo publica Google y se instala desde Google Workspace Marketplace.
   En un ejemplo como este llega al resultado. Conviene saber algunas
   cosas: pide acceso a <em>todas</em> tus hojas de cálculo y tiene una media de 2,8 de 5
@@ -191,7 +164,7 @@
   se detienen sin solución, por ejemplo, con SUMAR.SI.CONJUNTO. Si a ti te funciona bien,
   quédate con él.</p>
 
-  <h2 id="fast-private">Forma 3: Goal Seek, Data Table &amp; Sensitivity Analysis</h2>
+  <h2 id="fast-private">Forma 3: Goal Seek, Data Table &amp; Sensitivity Analysis<a class="hash" href="#fast-private" aria-hidden="true" tabindex="-1"></a></h2>
   <p>Es nuestro complemento para la misma tarea:</p>
   <ul>
     <li><strong>En español:</strong> los textos siguen el idioma de tu cuenta de
@@ -233,36 +206,36 @@
     desde Google Workspace Marketplace</a>. Gratis, sin límite diario y en español.
   </div>
 
-  <h2 id="ahorro">Segundo ejemplo: ¿qué rentabilidad necesita tu plan de ahorro?</h2>
+  <h2 id="ahorro">Segundo ejemplo: ¿qué rentabilidad necesita tu plan de ahorro?<a class="hash" href="#ahorro" aria-hidden="true" tabindex="-1"></a></h2>
   <p>Hay fórmulas en las que no se puede despejar el valor que buscas. Supongamos que
   ahorras 250&nbsp;€ al mes durante 10 años y quieres llegar a 40.000&nbsp;€:</p>
-  <table class="model">
-    <tr><th></th><th>A</th><th>B</th></tr>
+  <div class="tablewrap"><table class="model">
+    <tr><td></td><th>A</th><th>B</th></tr>
     <tr><td><strong>1</strong></td><td>Ahorro mensual</td><td>250,00&nbsp;€</td></tr>
     <tr><td><strong>2</strong></td><td>Meses</td><td>120</td></tr>
     <tr><td><strong>3</strong></td><td>Rentabilidad mensual</td><td>0,30&nbsp;%</td></tr>
     <tr><td><strong>4</strong></td><td>Saldo final</td><td>=B1*((1+B3)^B2-1)/B3</td></tr>
-  </table>
+  </table></div>
   <p>El objetivo: <strong>llevar B4 a 40.000 cambiando B3.</strong> El resultado es de
   aproximadamente un <strong>0,46&nbsp;% al mes</strong>, es decir, un 5,7&nbsp;% al año. Con
   álgebra no se llega a este número, pero una búsqueda lo encuentra en unos pocos
   pasos.</p>
 
-  <h2 id="filas">Muchas filas a la vez</h2>
+  <h2 id="filas">Muchas filas a la vez<a class="hash" href="#filas" aria-hidden="true" tabindex="-1"></a></h2>
   <p>¿Necesitas el precio de equilibrio de 50 productos? Escribe rangos del mismo
   tamaño en lugar de celdas sueltas, por ejemplo, <code>F2:F51</code> y
   <code>C2:C51</code>. Cada fila obtiene su propia solución, hasta 500 filas en una
   sola búsqueda. También funciona cuando las filas dependen unas de otras, por
   ejemplo, a través de un total.</p>
 
-  <h2 id="tabla">Tabla de datos: el resultado para muchos valores</h2>
+  <h2 id="tabla">Tabla de datos: el resultado para muchos valores<a class="hash" href="#tabla" aria-hidden="true" tabindex="-1"></a></h2>
   <p>En el menú <em>Análisis de hipótesis</em>, Excel ofrece también la tabla de datos, que calcula el
   resultado para toda una serie de valores de entrada. El complemento la incluye en
   la pestaña <em>Tabla de datos</em>: eliges una o dos celdas de entrada con
   inicio, fin e incremento, y la tabla aparece en una hoja nueva. Con dos entradas
   va coloreada de menor a mayor; con una, lleva un gráfico de líneas.</p>
 
-  <h2 id="problemas">Cuando la búsqueda no funciona</h2>
+  <h2 id="problemas">Cuando la búsqueda no funciona<a class="hash" href="#problemas" aria-hidden="true" tabindex="-1"></a></h2>
   <ul>
     <li><strong>“No se encontró ninguna solución”:</strong> la fórmula no alcanza el
       objetivo con ninguno de los valores probados. Muchas veces es imposible: un
@@ -282,71 +255,29 @@
   </ul>
 
 
-  <h2 id="faq">Preguntas frecuentes</h2>
-  <h3>¿Google Sheets tiene la función Buscar objetivo?</h3>
+  <h2 id="faq">Preguntas frecuentes<a class="hash" href="#faq" aria-hidden="true" tabindex="-1"></a></h2>
+  <h3 id="google-sheets-tiene-la-funcion-buscar-objetivo">¿Google Sheets tiene la función Buscar objetivo?<a class="hash" href="#google-sheets-tiene-la-funcion-buscar-objetivo" aria-hidden="true" tabindex="-1"></a></h3>
   <p>No viene incluida. En Excel está en <em>Datos → Análisis de hipótesis</em>; en Google Sheets necesitas un complemento o despejas la fórmula a mano.</p>
-  <h3>¿Es gratis?</h3>
+  <h3 id="es-gratis">¿Es gratis?<a class="hash" href="#es-gratis" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Sí. El complemento de Google es gratis, y el nuestro también, sin límite diario.</p>
-  <h3>¿Puede cambiar varias celdas a la vez?</h3>
+  <h3 id="puede-cambiar-varias-celdas-a-la-vez">¿Puede cambiar varias celdas a la vez?<a class="hash" href="#puede-cambiar-varias-celdas-a-la-vez" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Cada fórmula tiene una sola celda que cambia. Con rangos resuelves muchas fórmulas en una sola búsqueda. Si quieres optimizar varias variables con restricciones, necesitas un solver, que es otro tipo de herramienta.</p>
-  <h3>¿Mis datos están seguros?</h3>
+  <h3 id="mis-datos-estan-seguros">¿Mis datos están seguros?<a class="hash" href="#mis-datos-estan-seguros" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Fíjate en los permisos al instalar. El complemento de Google pide acceso a todas tus hojas de cálculo. El nuestro usa el permiso limitado <code>spreadsheets.currentonly</code>, que solo vale para el archivo en el que lo abres, y no envía nada a servidores externos. Más información en la <a href="../privacy.html" lang="en">política de privacidad (en inglés)</a>.</p>
+</article>
+</div><aside class="next"><div class="wrap">
+<div class="next-app"><img src="/assets/goal-seek.svg" width="56" height="56" alt=""><div><p class="next-name">Goal Seek for Google Sheets</p><p>¿Qué dato me lleva a este resultado?</p></div><p class="next-go"><a class="btn" data-track="gs-install-guide-end" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek/640557799458">Instalar</a><a class="more" href="/apps/goal-seek/" hreflang="en">Resumen</a></p></div>
 
-  <p class="meta back"><a href="../index.html" lang="en">← Goal Seek, Data Table &amp; Sensitivity Analysis para Google Sheets (en inglés)</a></p>
-</main>
-<footer>
-  Escrito por Fabian Hönes · <a href="https://arbeitstyp.de/impressum.html" lang="de">Aviso legal (Impressum)</a> ·
-  <a href="https://arbeitstyp.de/datenschutz.html" lang="de">Privacidad del sitio web (en alemán)</a> · <a href="../support/" lang="en">Soporte (en inglés)</a> ·
-  Google Sheets™, Google Workspace Marketplace™ y Excel son marcas de sus respectivos propietarios.
-  Este sitio no está afiliado a Google ni a Microsoft ni cuenta con su respaldo.
-</footer>
-<script>
-'use strict';
-(function () {
-  // counts clicks on the Marketplace link (GoatCounter, no cookies)
-  var links = document.querySelectorAll('a[data-track]');
-  for (var i = 0; i < links.length; i++) {
-    links[i].addEventListener('click', function () {
-      try {
-        var u = new URL('https://arbeitstyp.goatcounter.com/count');
-        u.searchParams.set('p', '/' + this.getAttribute('data-track'));
-        u.searchParams.set('t', this.getAttribute('data-track'));
-        u.searchParams.set('rnd', String(Date.now()));
-        new Image().src = u.toString();
-      } catch (e) {}
-    });
-  }
-})();
-(function () {
-  // The poster is the start button; nothing is loaded before. Without this
-  // script the video has the controls of the browser. Counts the first start.
-  var videos = document.querySelectorAll('video[data-play]');
-  for (var i = 0; i < videos.length; i++) {
-    (function (v) {
-      var b = document.createElement('button'), s = document.createElement('span');
-      b.type = 'button';
-      s.className = 'play';
-      s.textContent = v.getAttribute('data-play');
-      b.appendChild(s);
-      v.controls = false;
-      v.parentNode.appendChild(b);
-      b.addEventListener('click', function () {
-        v.parentNode.removeChild(b);
-        v.controls = true;
-        v.focus();
-        var p = v.play();
-        if (p && p.catch) p.catch(function () {});
-        try {
-          var u = new URL('https://arbeitstyp.goatcounter.com/count');
-          u.searchParams.set('p', '/' + v.getAttribute('data-track'));
-          u.searchParams.set('t', v.getAttribute('data-track'));
-          u.searchParams.set('rnd', String(Date.now()));
-          new Image().src = u.toString();
-        } catch (e) {}
-      });
-    })(videos[i]);
-  }
-})();
-</script>
+</div></aside></main>
+<footer class="foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a><p><a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a></p></div>
+<nav aria-label="Apps"><h2>Apps</h2><ul><li><a href="/apps/group-audit/" hreflang="en">Group Audit</a></li><li><a href="/apps/goal-seek/" hreflang="en">Goal Seek</a></li><li><a href="/apps/literature-watch/" hreflang="en">Literature Watch</a></li><li><a href="/apps/group-export/" hreflang="en">Group Export</a></li></ul></nav>
+<nav aria-label="Ayuda"><h2>Ayuda</h2><ul><li><a href="/apps/group-audit/support/" hreflang="en">Group Audit</a></li><li><a href="/apps/goal-seek/support/" hreflang="en">Goal Seek</a></li><li><a href="/apps/literature-watch/support/" hreflang="en">Literature Watch</a></li><li><a href="/apps/group-export/support/" hreflang="en">Group Export</a></li></ul></nav>
+<nav class="foot-guides" aria-label="Guías"><h2>Guías</h2><ul><li><a href="/apps/goal-seek/buscar-objetivo-google-sheets/">Buscar objetivo en Google Sheets</a></li><li><a href="/guides/" hreflang="en">Todas las guías</a></li></ul></nav>
+</div>
+<div class="foot-end"><p class="foot-legal"><a href="/impressum.html" hreflang="de">Aviso legal (Impressum)</a><a href="/datenschutz.html" hreflang="de">Privacidad del sitio web (en alemán)</a><a href="/kognit/" hreflang="de">Kognit</a></p>
+<p>Escrito por Fabian Hönes. Google Sheets™, Google Workspace Marketplace™ y Excel son marcas de sus respectivos propietarios. Este sitio no está afiliado a Google ni a Microsoft ni cuenta con su respaldo.</p></div>
+</div></footer>
 </body>
 </html>

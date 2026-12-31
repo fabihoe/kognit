@@ -1,17 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-app="group-export">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to Export Jira Group Members to Excel or CSV (Cloud)</title>
 <meta name="description" content="Three ways to export Jira Cloud groups and their members to Excel or CSV: Atlassian Administration, a short REST API script, or a free app. With steps.">
 <link rel="canonical" href="https://arbeitstyp.de/apps/group-export/export-jira-group-members/">
-<link rel="icon" type="image/png" href="../img/logo.png">
+<meta property="og:site_name" content="Arbeitstyp">
 <meta property="og:title" content="How to Export Jira Group Members to Excel or CSV (Cloud)">
 <meta property="og:description" content="Three ways to export Jira Cloud groups and their members to Excel or CSV: Atlassian Administration, a short REST API script, or a free app. With steps.">
 <meta property="og:url" content="https://arbeitstyp.de/apps/group-export/export-jira-group-members/">
 <meta property="og:type" content="article">
-<meta property="og:image" content="https://arbeitstyp.de/apps/group-export/img/groups.png">
+<meta property="og:image" content="https://arbeitstyp.de/assets/og/group-export-export-jira-group-members.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=f226a2b6">
+<script src="/assets/site.js?v=e71b0b00" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -81,54 +90,21 @@
   ]
 }
 </script>
-<style>
-  :root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#1868db; --btn-text:#ffffff; }
-  @media (prefers-color-scheme: dark) {
-    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#669df1; --btn-text:#101214; }
-  }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
-  main { max-width:760px; margin:0 auto; padding:48px 20px 64px; }
-  h1 { font-size:1.85rem; line-height:1.25; margin:0 0 8px; }
-  .tagline { color:var(--muted); font-size:1.08rem; margin:0 0 20px; }
-  .head { display:flex; gap:16px; align-items:center; margin-bottom:12px; }
-  .head img { flex:none; border-radius:12px; }
-  .head h1 { margin:0 0 2px; } .head .tagline { margin:0; }
-  .meta { color:var(--muted); font-size:.9rem; margin:0 0 26px; }
-  h2 { font-size:1.22rem; margin:38px 0 8px; }
-  h3 { font-size:1.02rem; margin:24px 0 6px; }
-  ul, ol { padding-left:22px; margin:8px 0; }
-  li { margin:5px 0; }
-  p { margin:10px 0; }
-  a { color:var(--accent); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  main p a, main li a, footer a { text-decoration:underline; text-underline-offset:2px; }
-  main p a.btn { text-decoration:none; }
-  .btn { display:inline-block; background:var(--accent); color:var(--btn-text); padding:12px 22px; border-radius:6px; font-weight:600; }
-  .btn:hover { opacity:.92; }
-  .btn-note { color:var(--muted); font-size:.9rem; margin:8px 0 0; }
-  .badge { display:inline-block; background:var(--panel); border:1px solid var(--border); border-radius:100px; padding:2px 12px; font-size:.8rem; color:var(--muted); margin:0 4px 6px 0; }
-  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:20px 0; }
-  .panel p:first-child { margin-top:0; } .panel p:last-child { margin-bottom:0; }
-  figure { margin:26px 0; }
-  figure img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:8px; }
-  figcaption { color:var(--muted); font-size:.88rem; margin-top:8px; }
-  .tablewrap { overflow-x:auto; }
-  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:.92rem; }
-  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--border); }
-  th { color:var(--muted); font-weight:600; }
-  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.86em; background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; overflow-wrap:anywhere; }
-  pre { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:.82rem; line-height:1.5; }
-  pre code { background:none; border:0; padding:0; font-size:1em; overflow-wrap:normal; }
-  footer { max-width:760px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:.85rem; border-top:1px solid var(--border); }
-</style>
 </head>
 <body>
-<main>
-<h1>How to export Jira group members to Excel or CSV</h1>
-  <p class="meta">Jira Cloud · Updated 25 December 2026 · Written by the developer of <a href="../">Group Export for Jira</a>. Two of the three ways need no app.</p>
-
-  <p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a>
+<nav aria-label="Arbeitstyp"><details class="menu"><summary>Apps</summary><ul><li><a href="/apps/group-audit/"><img src="/assets/group-audit.svg" width="40" height="40" alt=""><span><b>Group Audit</b><span>Where is this group used?</span></span></a></li><li><a href="/apps/goal-seek/"><img src="/assets/goal-seek.svg" width="40" height="40" alt=""><span><b>Goal Seek</b><span>Which input gives me this result?</span></span></a></li><li><a href="/apps/literature-watch/"><img src="/assets/literature-watch.svg" width="40" height="40" alt=""><span><b>Literature Watch</b><span>What was published since we last looked?</span></span></a></li><li><a href="/apps/group-export/"><img src="/assets/group-export.svg" width="40" height="40" alt=""><span><b>Group Export</b><span>Who is in which group?</span></span></a></li></ul></details><a href="/guides/">Guides</a><a class="wide" href="/#contact">Contact</a></nav>
+</div></header>
+<section class="bar" aria-label="Group Export for Jira"><div class="wrap"><a class="bar-app" href="/apps/group-export/"><img src="/assets/group-export.svg" width="28" height="28" alt=""><b>Group Export</b></a><nav aria-label="Group Export"><a href="/apps/group-export/">Overview</a><a href="/apps/group-export/#docs">Documentation</a><a href="/apps/group-export/export-jira-group-members/" aria-current="page">Guide</a><a href="/apps/group-export/support/">Support</a><a href="/apps/group-export/security/">Security</a><a href="/apps/group-export/privacy/">Privacy</a></nav><span class="btn small soon">Coming soon</span></div></section>
+<main id="main"><div class="wrap doc">
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#atlassian-administration">1. Export users with their groups in Atlassian Administration</a></li><li><a href="#script">2. Export all groups and members with the REST API</a></li><li><a href="#app">3. Export groups with an app in Jira</a></li><li><a href="#excel">When Excel shows everything in one column</a></li><li><a href="#review">From the list to an access review</a></li><li><a href="#questions">Questions</a></li></ol></nav>
+<article>
+<header><h1>How to export Jira group members to Excel or CSV</h1>
+<p class="meta">Jira Cloud · Updated 25 December 2026 · Written by the developer of <a href="../">Group Export for Jira</a>. Two of the three ways need no app.</p></header>
+<details class="toc-small"><summary>On this page</summary><ol><li><a href="#atlassian-administration">1. Export users with their groups in Atlassian Administration</a></li><li><a href="#script">2. Export all groups and members with the REST API</a></li><li><a href="#app">3. Export groups with an app in Jira</a></li><li><a href="#excel">When Excel shows everything in one column</a></li><li><a href="#review">From the list to an access review</a></li><li><a href="#questions">Questions</a></li></ol></details>
+<p>
     You want a list of who is in which Jira group, for an access review, a cleanup or your auditor. In Jira itself there is no button for it.
     These are the three ways that work in Jira Cloud:
   </p>
@@ -141,7 +117,7 @@
   </table>
   </div>
 
-  <h2 id="atlassian-administration">1. Export users with their groups in Atlassian Administration</h2>
+  <h2 id="atlassian-administration">1. Export users with their groups in Atlassian Administration<a class="hash" href="#atlassian-administration" aria-hidden="true" tabindex="-1"></a></h2>
   <ol>
     <li>Open <a href="https://admin.atlassian.com" rel="noopener">admin.atlassian.com</a> and choose your organization.</li>
     <li>Go to <em>Directory → Users</em>. In some organizations, <em>Users</em> is still inside the site that you select first.</li>
@@ -163,7 +139,7 @@
     <li>It has something that the other two ways do not have: when somebody was last seen in each app.</li>
   </ul>
 
-  <h2 id="script">2. Export all groups and members with the REST API</h2>
+  <h2 id="script">2. Export all groups and members with the REST API<a class="hash" href="#script" aria-hidden="true" tabindex="-1"></a></h2>
   <p>
     Two requests are enough: <code>group/bulk</code> lists the groups, and <code>group/member</code> lists who is in one of them, 50 at a time.
     This script needs Python 3 and nothing else. Create an API token in your
@@ -224,7 +200,7 @@ with open("jira-group-members.csv", "w", newline="", encoding="utf-8-sig") as fi
     <a href="https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-groups/" rel="noopener">REST API documentation</a>.
   </p>
 
-  <h2 id="app">3. Export groups with an app in Jira</h2>
+  <h2 id="app">3. Export groups with an app in Jira<a class="hash" href="#app" aria-hidden="true" tabindex="-1"></a></h2>
   <p>
     Our app <a href="../">Group Export for Jira</a> is free and does what the script does, without a token and with a page to look at first. It is coming to the Atlassian Marketplace soon. After the installation:
   </p>
@@ -241,14 +217,14 @@ with open("jira-group-members.csv", "w", newline="", encoding="utf-8-sig") as fi
     It only reads, and it stores nothing. There are other apps for this on the Marketplace, some of which can change users and groups as well.
   </p>
 
-  <h2 id="excel">When Excel shows everything in one column</h2>
+  <h2 id="excel">When Excel shows everything in one column<a class="hash" href="#excel" aria-hidden="true" tabindex="-1"></a></h2>
   <p>
     Then your Excel expects semicolons, and the CSV file has commas. This is usual in German, French and many other languages.
     In Excel, open an empty workbook, choose <em>Data → From Text/CSV</em>, select the file, and set the delimiter to comma and the file origin to UTF-8.
     Names with accents are right then, too.
   </p>
 
-  <h2 id="review">From the list to an access review</h2>
+  <h2 id="review">From the list to an access review<a class="hash" href="#review" aria-hidden="true" tabindex="-1"></a></h2>
   <ol>
     <li>Add three columns: keep in group, reviewed by, comment.</li>
     <li>Send each group owner the rows of their groups. Start with groups for administrators and with those that have external people in them.</li>
@@ -261,43 +237,33 @@ with open("jira-group-members.csv", "w", newline="", encoding="utf-8-sig") as fi
     workflows and more. Check that as well before you delete a group, even an empty one.
   </p>
 
-  <h2 id="questions">Questions</h2>
-  <h3>Can I export all Jira groups with their members at once?</h3>
+  <h2 id="questions">Questions<a class="hash" href="#questions" aria-hidden="true" tabindex="-1"></a></h2>
+  <h3 id="can-i-export-all-jira-groups-with-their-members-at-once">Can I export all Jira groups with their members at once?<a class="hash" href="#can-i-export-all-jira-groups-with-their-members-at-once" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Yes. In Atlassian Administration, export all users with “Group membership” and “Pivot to column”: the CSV has one row for each user and group. A script with the REST API or an app gives you the same list by group, including the groups that are empty.</p>
-  <h3>Can a Jira administrator export users without being an organization admin?</h3>
+  <h3 id="can-a-jira-administrator-export-users-without-being-an-organ">Can a Jira administrator export users without being an organization admin?<a class="hash" href="#can-a-jira-administrator-export-users-without-being-an-organ" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Not in Atlassian Administration: that export is for organization admins, unit admins, site admins and user access admins. A Jira administrator with the global permission “Browse users and groups” can use the REST API or an app inside Jira.</p>
-  <h3>Why are email addresses missing?</h3>
+  <h3 id="why-are-email-addresses-missing">Why are email addresses missing?<a class="hash" href="#why-are-email-addresses-missing" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Jira’s REST API only returns an email address when the profile settings of the user allow it. The export of Atlassian Administration has a column with the email address. An app needs a permission of its own for it, which the administrator approves when installing the app.</p>
-  <h3>How do I find empty groups in Jira?</h3>
+  <h3 id="how-do-i-find-empty-groups-in-jira">How do I find empty groups in Jira?<a class="hash" href="#how-do-i-find-empty-groups-in-jira" aria-hidden="true" tabindex="-1"></a></h3>
   <p>An export of users cannot show them, because an empty group has no user. Read the list of groups instead: with the REST API (group/bulk, then group/member for each group), or in an app that lists groups with their number of members.</p>
-  <h3>Are deactivated users included?</h3>
+  <h3 id="are-deactivated-users-included">Are deactivated users included?<a class="hash" href="#are-deactivated-users-included" aria-hidden="true" tabindex="-1"></a></h3>
   <p>In Atlassian Administration you choose between all users and only active users. In the REST API, group/member leaves deactivated accounts out unless you add includeInactiveUsers=true.</p>
 
   <p>Something is wrong or has changed? Write to <a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a>, and we correct it.</p>
-</main>
-<footer>
-  <a href="../">Group Export for Jira</a> · <a href="../support/">Support</a> · <a href="../security/">Security</a> · <a href="../privacy/">Privacy policy</a> · <a href="https://arbeitstyp.de/impressum.html">Impressum</a> · <a href="https://arbeitstyp.de/datenschutz.html">Website privacy (Datenschutz)</a><br>
-  Operated by Arbeitstyp. Jira is a trademark of Atlassian Pty Ltd. This app is not affiliated with or endorsed by Atlassian.
-</footer>
-<script>
-'use strict';
-(function () {
-  var GC = 'https://arbeitstyp.goatcounter.com/count';
-  if (location.hostname !== 'arbeitstyp.de' && location.hostname !== 'www.arbeitstyp.de') return;
-  var links = document.querySelectorAll('a[data-track]');
-  for (var i = 0; i < links.length; i++) {
-    links[i].addEventListener('click', function () {
-      try {
-        var u = new URL(GC);
-        u.searchParams.set('p', '/' + this.getAttribute('data-track'));
-        u.searchParams.set('t', this.getAttribute('data-track'));
-        u.searchParams.set('rnd', String(Date.now()));
-        new Image().src = u.toString();
-      } catch (e) {}
-    });
-  }
-})();
-</script>
-<script src="/apps/group-audit/pageview.js" defer></script>
+</article>
+</div><aside class="next"><div class="wrap">
+<div class="next-app"><img src="/assets/group-export.svg" width="56" height="56" alt=""><div><p class="next-name">Group Export for Jira</p><p>Who is in which group?</p></div><p class="next-go"><span class="btn soon">Free, coming soon</span><a class="more" href="/apps/group-export/">Overview</a></p></div>
+<h2>More guides</h2><ul><li><a href="/apps/group-audit/where-is-a-group-used-in-jira-cloud/"><b>Where is this group used in Jira Cloud?</b><span>Every place to check before you rename or delete a group, by hand and with the REST API.</span></a></li><li><a href="/apps/group-audit/who-has-access-to-jira-project/"><b>How to see who has access to a Jira project (space)</b><span>One space, one person, or everybody as a CSV file.</span></a></li><li><a href="/apps/group-audit/rename-group-entra-id-okta-jira-cloud/"><b>Group renamed in Entra ID or Okta, but not in Jira Cloud?</b><span>Why the new name does not arrive, and what to do about it.</span></a></li><li><a href="/apps/goal-seek/how-to-goal-seek-in-google-sheets/"><b>How to do Goal Seek in Google Sheets</b><span>Three ways, worked through with a break-even price.</span></a></li></ul>
+</div></aside></main>
+<footer class="foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a><p><a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a></p></div>
+<nav aria-label="Apps"><h2>Apps</h2><ul><li><a href="/apps/group-audit/">Group Audit</a></li><li><a href="/apps/goal-seek/">Goal Seek</a></li><li><a href="/apps/literature-watch/">Literature Watch</a></li><li><a href="/apps/group-export/">Group Export</a></li></ul></nav>
+<nav aria-label="Help"><h2>Help</h2><ul><li><a href="/apps/group-audit/support/">Group Audit</a></li><li><a href="/apps/goal-seek/support/">Goal Seek</a></li><li><a href="/apps/literature-watch/support/">Literature Watch</a></li><li><a href="/apps/group-export/support/">Group Export</a></li></ul></nav>
+<nav class="foot-guides" aria-label="Guides"><h2>Guides</h2><ul><li><a href="/apps/group-audit/where-is-a-group-used-in-jira-cloud/">Where is this group used in Jira Cloud?</a></li><li><a href="/apps/group-audit/who-has-access-to-jira-project/">How to see who has access to a Jira project (space)</a></li><li><a href="/apps/group-audit/rename-group-entra-id-okta-jira-cloud/">Group renamed in Entra ID or Okta, but not in Jira Cloud?</a></li><li><a href="/apps/group-export/export-jira-group-members/">How to export Jira group members to Excel or CSV</a></li><li><a href="/apps/goal-seek/how-to-goal-seek-in-google-sheets/">How to do Goal Seek in Google Sheets</a></li><li><a href="/apps/goal-seek/what-if-analysis-google-sheets/">What-if and sensitivity analysis in Google Sheets</a></li><li><a href="/guides/">All guides</a></li></ul></nav>
+</div>
+<div class="foot-end"><p class="foot-legal"><a href="/impressum.html" hreflang="de">Legal notice (Impressum)</a><a href="/datenschutz.html" hreflang="de">Website privacy (Datenschutz)</a><a href="/kognit/" hreflang="de">Kognit</a></p>
+<p>Operated by Arbeitstyp. Jira is a trademark of Atlassian Pty Ltd. This app is not affiliated with or endorsed by Atlassian.</p></div>
+</div></footer>
 </body>
 </html>

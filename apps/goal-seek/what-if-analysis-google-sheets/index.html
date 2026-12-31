@@ -1,54 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-app="goal-seek">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- built by goal-seek-sheets/website/build-guides.js -->
 <title>What-If &amp; Sensitivity Analysis in Google Sheets: Data Tables</title>
 <meta name="description" content="How to do a sensitivity analysis in Google Sheets: one- and two-variable data tables like in Excel, with formulas or a free add-on, plus scenarios.">
 <link rel="canonical" href="https://arbeitstyp.de/apps/goal-seek/what-if-analysis-google-sheets/">
 <link rel="alternate" hreflang="en" href="https://arbeitstyp.de/apps/goal-seek/what-if-analysis-google-sheets/">
 <link rel="alternate" hreflang="de" href="https://arbeitstyp.de/apps/goal-seek/was-waere-wenn-analyse-google-sheets/">
 <link rel="alternate" hreflang="x-default" href="https://arbeitstyp.de/apps/goal-seek/what-if-analysis-google-sheets/">
-<meta property="og:type" content="article">
+<meta property="og:site_name" content="Arbeitstyp">
 <meta property="og:title" content="What-If &amp; Sensitivity Analysis in Google Sheets: Data Tables">
 <meta property="og:description" content="How to do a sensitivity analysis in Google Sheets: one- and two-variable data tables like in Excel, with formulas or a free add-on, plus scenarios.">
 <meta property="og:url" content="https://arbeitstyp.de/apps/goal-seek/what-if-analysis-google-sheets/">
-<meta property="og:image" content="https://arbeitstyp.de/apps/goal-seek/assets/guide-data-table-en.png">
-<style>
-:root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#188038; }
-  @media (prefers-color-scheme: dark) {
-    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#5bb974; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'Hiragino Sans','Noto Sans JP',sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
-  main { max-width:720px; margin:0 auto; padding:48px 20px 64px; }
-  h1 { font-size:1.75rem; margin:0 0 4px; line-height:1.3; }
-  .meta { color:var(--muted); font-size:0.9rem; margin:0 0 28px; }
-  .back { margin-top:36px; }
-  h2 { font-size:1.25rem; margin:34px 0 8px; }
-  h3 { font-size:1.05rem; margin:22px 0 6px; }
-  ul, ol { padding-left:20px; margin:8px 0; }
-  li { margin:6px 0; }
-  a { color:var(--accent); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:18px 0; }
-  code { background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; font-size:0.9em; overflow-wrap:anywhere; }
-  .scroll { overflow-x:auto; margin:12px 0; }
-  table { border-collapse:collapse; margin:12px 0; width:100%; max-width:420px; }
-  .scroll table { margin:0; width:auto; max-width:none; }
-  th, td { border:1px solid var(--border); padding:6px 10px; text-align:left; font-size:0.95rem; }
-  th { background:var(--panel); }
-  table.model td:last-child, table.model th:last-child, table.num td, table.num th { text-align:right; }
-  table.num th:first-child, table.num td.l { text-align:left; }
-  .neg { background:rgba(234,67,53,.16); }
-  .pos { background:rgba(52,168,83,.20); }
-  .cta { background:var(--panel); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:8px; padding:16px 18px; margin:26px 0; }
-  .shot { margin:18px 0 22px; }
-  .shot img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; }
-  .shot figcaption { color:var(--muted); font-size:0.88rem; margin-top:8px; line-height:1.5; }
-  footer { max-width:720px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
-</style>
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://arbeitstyp.de/assets/og/goal-seek-what-if-analysis-google-sheets.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=f226a2b6">
+<script src="/assets/site.js?v=e71b0b00" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -125,12 +100,20 @@
 </script>
 </head>
 <body>
-<main>
-  <h1>What-If Analysis in Google Sheets: Data Tables and Sensitivity Analysis</h1>
-  <p class="meta">December 2026 · 7 min read · <a href="../index.html">Goal Seek, Data Table &amp; Sensitivity Analysis</a><br><a href="../was-waere-wenn-analyse-google-sheets/" lang="de" hreflang="de">Deutsch</a></p>
-
-
-  <p><strong>What-if analysis means changing an input and watching the
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a>
+<nav aria-label="Arbeitstyp"><details class="menu"><summary>Apps</summary><ul><li><a href="/apps/group-audit/"><img src="/assets/group-audit.svg" width="40" height="40" alt=""><span><b>Group Audit</b><span>Where is this group used?</span></span></a></li><li><a href="/apps/goal-seek/"><img src="/assets/goal-seek.svg" width="40" height="40" alt=""><span><b>Goal Seek</b><span>Which input gives me this result?</span></span></a></li><li><a href="/apps/literature-watch/"><img src="/assets/literature-watch.svg" width="40" height="40" alt=""><span><b>Literature Watch</b><span>What was published since we last looked?</span></span></a></li><li><a href="/apps/group-export/"><img src="/assets/group-export.svg" width="40" height="40" alt=""><span><b>Group Export</b><span>Who is in which group?</span></span></a></li></ul></details><a href="/guides/">Guides</a><a class="wide" href="/#contact">Contact</a></nav>
+</div></header>
+<section class="bar" aria-label="Goal Seek for Google Sheets"><div class="wrap"><a class="bar-app" href="/apps/goal-seek/"><img src="/assets/goal-seek.svg" width="28" height="28" alt=""><b>Goal Seek</b></a><nav aria-label="Goal Seek"><a href="/apps/goal-seek/">Overview</a><a href="/apps/goal-seek/#guides">Guides</a><a href="/apps/goal-seek/support/">Support</a><a href="/apps/goal-seek/privacy.html">Privacy</a><a href="/apps/goal-seek/terms.html">Terms</a></nav><a class="btn small" data-track="gs-install-bar" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek/640557799458">Install</a></div></section>
+<main id="main"><div class="wrap doc">
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#example">The example</a></li><li><a href="#formulas">Way 1: A data table made of formulas</a></li><li><a href="#add-on">Way 2: A data table with an add-on</a></li><li><a href="#scenarios">Scenarios: switch between complete sets of inputs</a></li><li><a href="#sensitivity">Sensitivity analysis: which input matters most?</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+<article>
+<header><h1>What-If Analysis in Google Sheets: Data Tables and Sensitivity Analysis</h1>
+<p class="meta">December 2026 · 7 min read</p>
+<p class="langs"><span>Also in</span> <a href="../was-waere-wenn-analyse-google-sheets/" lang="de" hreflang="de">Deutsch</a></p></header>
+<details class="toc-small"><summary>On this page</summary><ol><li><a href="#example">The example</a></li><li><a href="#formulas">Way 1: A data table made of formulas</a></li><li><a href="#add-on">Way 2: A data table with an add-on</a></li><li><a href="#scenarios">Scenarios: switch between complete sets of inputs</a></li><li><a href="#sensitivity">Sensitivity analysis: which input matters most?</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+<p><strong>What-if analysis means changing an input and watching the
   result.</strong> What is the profit at a price of 52 instead of 49? And what
   if you sell 100 fewer units at the same time? A <em>data table</em> answers
   many such questions at once: it lists the result for a whole series of input
@@ -149,26 +132,26 @@
     <a href="../how-to-goal-seek-in-google-sheets/">Goal Seek</a>.
   </div>
 
-  <h2 id="example">The example</h2>
-  <table class="model">
-    <tr><th></th><th>A</th><th>B</th></tr>
+  <h2 id="example">The example<a class="hash" href="#example" aria-hidden="true" tabindex="-1"></a></h2>
+  <div class="tablewrap"><table class="model">
+    <tr><td></td><th>A</th><th>B</th></tr>
     <tr><td><strong>1</strong></td><td>Units sold</td><td>400</td></tr>
     <tr><td><strong>2</strong></td><td>Price</td><td>49.00</td></tr>
     <tr><td><strong>3</strong></td><td>Variable cost / unit</td><td>31.00</td></tr>
     <tr><td><strong>4</strong></td><td>Fixed costs</td><td>9,000</td></tr>
     <tr><td><strong>5</strong></td><td>Profit</td><td>=B1*(B2-B3)-B4</td></tr>
-  </table>
+  </table></div>
   <p>With these numbers you lose 1,800. How does that change with the price, and
   how with the number of units?</p>
 
-  <h2 id="formulas">Way 1: A data table made of formulas</h2>
-  <h3>One input</h3>
+  <h2 id="formulas">Way 1: A data table made of formulas<a class="hash" href="#formulas" aria-hidden="true" tabindex="-1"></a></h2>
+  <h3 id="one-input">One input<a class="hash" href="#one-input" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Write the prices you want to compare below each other, for example in D2 to
   D7. Then enter this formula in E2 and drag it down:</p>
   <p><code>=B$1*(D2-B$3)-B$4</code></p>
   <p>It is the profit formula, with D2 in place of the price. The dollar signs
   keep the other inputs in place when you copy the formula.</p>
-  <table class="num">
+  <div class="tablewrap"><table class="num">
     <tr><th>Price</th><th>Profit</th></tr>
     <tr><td class="l">46.00</td><td>-3,000</td></tr>
     <tr><td class="l">48.00</td><td>-2,200</td></tr>
@@ -176,16 +159,16 @@
     <tr><td class="l">52.00</td><td>-600</td></tr>
     <tr><td class="l">54.00</td><td>200</td></tr>
     <tr><td class="l">56.00</td><td>1,000</td></tr>
-  </table>
+  </table></div>
 
-  <h3>Two inputs</h3>
+  <h3 id="two-inputs">Two inputs<a class="hash" href="#two-inputs" aria-hidden="true" tabindex="-1"></a></h3>
   <p>For a grid, put the units into the first column (D2 to D5) and the prices
   into the first row (E1 to I1). The formula for E2, copied to the whole
   grid:</p>
   <p><code>=$D2*(E$1-$B$3)-$B$4</code></p>
   <p><code>$D2</code> always reads the units from column D, <code>E$1</code>
   always reads the price from row 1.</p>
-  <div class="scroll"><table class="num">
+  <div class="tablewrap"><table class="num">
     <tr><th>Units \ Price</th><th>48.00</th><th>50.00</th><th>52.00</th><th>54.00</th><th>56.00</th></tr>
     <tr><td class="l">300</td><td class="neg">-3,900</td><td class="neg">-3,300</td><td class="neg">-2,700</td><td class="neg">-2,100</td><td class="neg">-1,500</td></tr>
     <tr><td class="l">400</td><td class="neg">-2,200</td><td class="neg">-1,400</td><td class="neg">-600</td><td class="pos">200</td><td class="pos">1,000</td></tr>
@@ -195,7 +178,7 @@
   <p>To color the grid, select the numbers and choose <em>Format → Conditional
   formatting → Color scale</em>.</p>
 
-  <h3>Where this stops working</h3>
+  <h3 id="where-this-stops-working">Where this stops working<a class="hash" href="#where-this-stops-working" aria-hidden="true" tabindex="-1"></a></h3>
   <p>The copied formula has to contain the <em>complete</em> calculation. In a
   real model the result comes from a chain of cells: revenue, discounts,
   commission, taxes, often spread over several sheets. You would have to squeeze
@@ -203,7 +186,7 @@
   changes. Excel's data table avoids the problem: it puts each value into the
   input cell itself and lets the whole workbook recalculate.</p>
 
-  <h2 id="add-on">Way 2: A data table with an add-on</h2>
+  <h2 id="add-on">Way 2: A data table with an add-on<a class="hash" href="#add-on" aria-hidden="true" tabindex="-1"></a></h2>
   <p><a href="../index.html">Goal Seek, Data Table &amp; Sensitivity Analysis</a> works the way Excel
   does. It writes each value into your input cell, reads the result, and puts
   the original input back at the end. So it does not matter how many cells lie
@@ -245,7 +228,7 @@
     access the spreadsheet you use it in.
   </div>
 
-  <h2 id="scenarios">Scenarios: switch between complete sets of inputs</h2>
+  <h2 id="scenarios">Scenarios: switch between complete sets of inputs<a class="hash" href="#scenarios" aria-hidden="true" tabindex="-1"></a></h2>
   <p>Excel's Scenario Manager stores several sets of inputs under a name. In
   Google Sheets a drop-down does the same job:</p>
   <ol>
@@ -259,60 +242,48 @@
   </ol>
   <p>Now the whole model follows the choice in D1.</p>
 
-  <h2 id="sensitivity">Sensitivity analysis: which input matters most?</h2>
+  <h2 id="sensitivity">Sensitivity analysis: which input matters most?<a class="hash" href="#sensitivity" aria-hidden="true" tabindex="-1"></a></h2>
   <p>A simple and useful test is to raise one input at a time by 10% and to
   write down how much the result changes. In our example:</p>
-  <table class="num">
+  <div class="tablewrap"><table class="num">
     <tr><th>Input, +10%</th><th>New profit</th><th>Change</th></tr>
     <tr><td class="l">Price: 49.00 → 53.90</td><td>160</td><td>+1,960</td></tr>
     <tr><td class="l">Variable cost: 31.00 → 34.10</td><td>-3,040</td><td>-1,240</td></tr>
     <tr><td class="l">Fixed costs: 9,000 → 9,900</td><td>-2,700</td><td>-900</td></tr>
     <tr><td class="l">Units: 400 → 440</td><td>-1,080</td><td>+720</td></tr>
-  </table>
+  </table></div>
   <p>The price has the greatest effect here, almost three times that of the
   number of units. The inputs with the greatest effect are the ones worth a data
   table.</p>
 
 
-  <h2 id="faq">FAQ</h2>
-  <h3>Can you do a sensitivity analysis in Google Sheets?</h3>
+  <h2 id="faq">FAQ<a class="hash" href="#faq" aria-hidden="true" tabindex="-1"></a></h2>
+  <h3 id="can-you-do-a-sensitivity-analysis-in-google-sheets">Can you do a sensitivity analysis in Google Sheets?<a class="hash" href="#can-you-do-a-sensitivity-analysis-in-google-sheets" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Yes, with a sensitivity table, also called a data table. List the values of one input, or of two inputs in a grid, and calculate the result for each of them. If the whole calculation fits into one formula, you can build the table by hand. For anything longer, let an add-on fill it in.</p>
-  <h3>Does Google Sheets have a what-if analysis?</h3>
+  <h3 id="does-google-sheets-have-a-what-if-analysis">Does Google Sheets have a what-if analysis?<a class="hash" href="#does-google-sheets-have-a-what-if-analysis" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Not as a menu item. For the three tools in Excel there are good substitutes: an add-on for Goal Seek and data tables, and a drop-down with a lookup formula for scenarios.</p>
-  <h3>How do I make a two-variable data table (sensitivity table) in Google Sheets?</h3>
+  <h3 id="how-do-i-make-a-two-variable-data-table-sensitivity-table-in">How do I make a two-variable data table (sensitivity table) in Google Sheets?<a class="hash" href="#how-do-i-make-a-two-variable-data-table-sensitivity-table-in" aria-hidden="true" tabindex="-1"></a></h3>
   <p>Put one input into a column and the other into a row, and use a formula with mixed references such as <code>=$D2*(E$1-$B$3)-$B$4</code>. If your calculation takes more than one cell, use an add-on that puts the values into the input cells of your model.</p>
-  <h3>Does the table update by itself?</h3>
+  <h3 id="does-the-table-update-by-itself">Does the table update by itself?<a class="hash" href="#does-the-table-update-by-itself" aria-hidden="true" tabindex="-1"></a></h3>
   <p>A table made of formulas does. A table created with our add-on is a snapshot: create it again after you have changed the model.</p>
-  <h3>What is the difference between a data table and Goal Seek?</h3>
+  <h3 id="what-is-the-difference-between-a-data-table-and-goal-seek">What is the difference between a data table and Goal Seek?<a class="hash" href="#what-is-the-difference-between-a-data-table-and-goal-seek" aria-hidden="true" tabindex="-1"></a></h3>
   <p>A data table shows the result for many inputs. <a href="../how-to-goal-seek-in-google-sheets/">Goal Seek</a> works backwards: you name the result, and it finds the one input that leads to it.</p>
-  <h3>Does it cost anything?</h3>
+  <h3 id="does-it-cost-anything">Does it cost anything?<a class="hash" href="#does-it-cost-anything" aria-hidden="true" tabindex="-1"></a></h3>
   <p>No. Our add-on is free and has no daily limit. It asks for access to the spreadsheet you use it in, not to your other files.</p>
-
-  <p class="meta back"><a href="../index.html" lang="en">← Goal Seek, Data Table &amp; Sensitivity Analysis for Google Sheets</a></p>
-</main>
-<footer>
-  Written by Fabian Hönes · <a href="https://arbeitstyp.de/impressum.html">Impressum</a> ·
-  <a href="https://arbeitstyp.de/datenschutz.html">Website privacy (Datenschutz)</a> · <a href="../support/">Support</a> ·
-  Google Sheets™, Google Workspace Marketplace™ and Excel are trademarks of their respective owners.
-  This site is not affiliated with or endorsed by Google or Microsoft.
-</footer>
-<script>
-'use strict';
-(function () {
-  // counts clicks on the Marketplace link (GoatCounter, no cookies)
-  var links = document.querySelectorAll('a[data-track]');
-  for (var i = 0; i < links.length; i++) {
-    links[i].addEventListener('click', function () {
-      try {
-        var u = new URL('https://arbeitstyp.goatcounter.com/count');
-        u.searchParams.set('p', '/' + this.getAttribute('data-track'));
-        u.searchParams.set('t', this.getAttribute('data-track'));
-        u.searchParams.set('rnd', String(Date.now()));
-        new Image().src = u.toString();
-      } catch (e) {}
-    });
-  }
-})();
-</script>
+</article>
+</div><aside class="next"><div class="wrap">
+<div class="next-app"><img src="/assets/goal-seek.svg" width="56" height="56" alt=""><div><p class="next-name">Goal Seek for Google Sheets</p><p>Which input gives me this result?</p></div><p class="next-go"><a class="btn" data-track="gs-install-guide-end" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek/640557799458">Install</a><a class="more" href="/apps/goal-seek/">Overview</a></p></div>
+<h2>More guides</h2><ul><li><a href="/apps/goal-seek/how-to-goal-seek-in-google-sheets/"><b>How to do Goal Seek in Google Sheets</b><span>Three ways, worked through with a break-even price.</span></a></li><li><a href="/apps/group-audit/where-is-a-group-used-in-jira-cloud/"><b>Where is this group used in Jira Cloud?</b><span>Every place to check before you rename or delete a group, by hand and with the REST API.</span></a></li><li><a href="/apps/group-audit/who-has-access-to-jira-project/"><b>How to see who has access to a Jira project (space)</b><span>One space, one person, or everybody as a CSV file.</span></a></li><li><a href="/apps/group-audit/rename-group-entra-id-okta-jira-cloud/"><b>Group renamed in Entra ID or Okta, but not in Jira Cloud?</b><span>Why the new name does not arrive, and what to do about it.</span></a></li></ul>
+</div></aside></main>
+<footer class="foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a><p><a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a></p></div>
+<nav aria-label="Apps"><h2>Apps</h2><ul><li><a href="/apps/group-audit/">Group Audit</a></li><li><a href="/apps/goal-seek/">Goal Seek</a></li><li><a href="/apps/literature-watch/">Literature Watch</a></li><li><a href="/apps/group-export/">Group Export</a></li></ul></nav>
+<nav aria-label="Help"><h2>Help</h2><ul><li><a href="/apps/group-audit/support/">Group Audit</a></li><li><a href="/apps/goal-seek/support/">Goal Seek</a></li><li><a href="/apps/literature-watch/support/">Literature Watch</a></li><li><a href="/apps/group-export/support/">Group Export</a></li></ul></nav>
+<nav class="foot-guides" aria-label="Guides"><h2>Guides</h2><ul><li><a href="/apps/group-audit/where-is-a-group-used-in-jira-cloud/">Where is this group used in Jira Cloud?</a></li><li><a href="/apps/group-audit/who-has-access-to-jira-project/">How to see who has access to a Jira project (space)</a></li><li><a href="/apps/group-audit/rename-group-entra-id-okta-jira-cloud/">Group renamed in Entra ID or Okta, but not in Jira Cloud?</a></li><li><a href="/apps/group-export/export-jira-group-members/">How to export Jira group members to Excel or CSV</a></li><li><a href="/apps/goal-seek/how-to-goal-seek-in-google-sheets/">How to do Goal Seek in Google Sheets</a></li><li><a href="/apps/goal-seek/what-if-analysis-google-sheets/">What-if and sensitivity analysis in Google Sheets</a></li><li><a href="/guides/">All guides</a></li></ul></nav>
+</div>
+<div class="foot-end"><p class="foot-legal"><a href="/impressum.html" hreflang="de">Legal notice (Impressum)</a><a href="/datenschutz.html" hreflang="de">Website privacy (Datenschutz)</a><a href="/kognit/" hreflang="de">Kognit</a></p>
+<p>Written by Fabian Hönes. Google Sheets™, Google Workspace Marketplace™ and Excel are trademarks of their respective owners. This site is not affiliated with or endorsed by Google or Microsoft.</p></div>
+</div></footer>
 </body>
 </html>

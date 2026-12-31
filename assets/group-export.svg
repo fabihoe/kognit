@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22A06B"/>
+      <stop offset="1" stop-color="#0B5E43"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="144" height="144" rx="28" fill="url(#bg)"/>
+
+  <!-- the two people of the Group Audit logo -->
+  <g transform="translate(39 23) scale(1.43)" fill="#FFFFFF">
+    <circle cx="34.5" cy="7" r="7" opacity="0.6"/>
+    <path d="M23 31 v-3.5 a11.5 11.5 0 0 1 23 0 V31 Z" opacity="0.6"/>
+    <circle cx="14.5" cy="10" r="8.5"/>
+    <path d="M0 36 v-3 a14.5 14.5 0 0 1 29 0 v3 Z"/>
+  </g>
+
+  <!-- download -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M72 83 V104"/>
+    <path d="M60 94 L72 106 L84 94"/>
+    <path d="M38 102 V112 a7 7 0 0 0 7 7 H99 a7 7 0 0 0 7 -7 V102"/>
+  </g>
+</svg>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-app="group-audit">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,10 +9,21 @@
 <link rel="alternate" hreflang="en" href="https://arbeitstyp.de/apps/group-audit/where-is-a-group-used-in-jira-cloud/">
 <link rel="alternate" hreflang="de" href="https://arbeitstyp.de/apps/group-audit/jira-gruppe-umbenennen-loeschen/">
 <link rel="alternate" hreflang="x-default" href="https://arbeitstyp.de/apps/group-audit/where-is-a-group-used-in-jira-cloud/">
+<meta property="og:site_name" content="Arbeitstyp">
 <meta property="og:title" content="Where is this group used in Jira Cloud? Every place to check before you rename or delete a group">
 <meta property="og:description" content="Every place a Jira Cloud group can be used, what the UI and REST API can tell you without an app, and a checklist before deleting a group.">
 <meta property="og:url" content="https://arbeitstyp.de/apps/group-audit/where-is-a-group-used-in-jira-cloud/">
 <meta property="og:type" content="article">
+<meta property="og:image" content="https://arbeitstyp.de/assets/og/group-audit-where-is-a-group-used-in-jira-cloud.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=f226a2b6">
+<script src="/assets/site.js?v=e71b0b00" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -59,41 +70,23 @@
   ]
 }
 </script>
-<style>
-  :root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#1868db; }
-  @media (prefers-color-scheme: dark) {
-    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#669df1; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
-  main { max-width:720px; margin:0 auto; padding:48px 20px 64px; }
-  h1 { font-size:1.75rem; line-height:1.25; margin:0 0 8px; }
-  .meta { color:var(--muted); font-size:0.9rem; margin:0 0 28px; }
-  h2 { font-size:1.2rem; margin:36px 0 8px; }
-  h3 { font-size:1rem; margin:22px 0 6px; }
-  ul, ol { padding-left:22px; margin:8px 0; }
-  li { margin:5px 0; }
-  p { margin:10px 0; }
-  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:20px 0; }
-  a { color:var(--accent); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.86em; background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; word-break:break-all; }
-  pre { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:0.85em; line-height:1.5; }
-  pre code { background:none; border:0; padding:0; }
-  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:0.92rem; }
-  th, td { text-align:left; vertical-align:top; padding:7px 8px; border-bottom:1px solid var(--border); }
-  th { color:var(--muted); font-weight:600; }
-  .tablewrap { overflow-x:auto; }
-  footer { max-width:720px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
-</style>
 </head>
 <body>
-<main>
-  <h1>Where is this group used in Jira Cloud? Every place to check before you rename or delete a group</h1>
-  <p class="meta">Jira Cloud · REST API v3 · Updated 26 December 2026 · Written by the developer of <a href="../">Group Audit for Jira</a>; nothing in this guide needs the app.<br><a href="../jira-gruppe-umbenennen-loeschen/" lang="de" hreflang="de">Deutsch</a></p>
-  <p class="meta">Jira now calls projects “spaces”, issues “work items” and automation rules “flows”. The API still uses the old words.</p>
-
-  <h2>Why this keeps coming up</h2>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a>
+<nav aria-label="Arbeitstyp"><details class="menu"><summary>Apps</summary><ul><li><a href="/apps/group-audit/"><img src="/assets/group-audit.svg" width="40" height="40" alt=""><span><b>Group Audit</b><span>Where is this group used?</span></span></a></li><li><a href="/apps/goal-seek/"><img src="/assets/goal-seek.svg" width="40" height="40" alt=""><span><b>Goal Seek</b><span>Which input gives me this result?</span></span></a></li><li><a href="/apps/literature-watch/"><img src="/assets/literature-watch.svg" width="40" height="40" alt=""><span><b>Literature Watch</b><span>What was published since we last looked?</span></span></a></li><li><a href="/apps/group-export/"><img src="/assets/group-export.svg" width="40" height="40" alt=""><span><b>Group Export</b><span>Who is in which group?</span></span></a></li></ul></details><a href="/guides/">Guides</a><a class="wide" href="/#contact">Contact</a></nav>
+</div></header>
+<section class="bar" aria-label="Group Audit for Jira"><div class="wrap"><a class="bar-app" href="/apps/group-audit/"><img src="/assets/group-audit.svg" width="28" height="28" alt=""><b>Group Audit</b></a><nav aria-label="Group Audit"><a href="/apps/group-audit/">Overview</a><a href="/apps/group-audit/#guides">Guides</a><a href="/apps/group-audit/docs/">Documentation</a><a href="/apps/group-audit/support/">Support</a><a href="/apps/group-audit/security/">Security</a><a href="/apps/group-audit/privacy.html">Privacy</a></nav><a class="btn small" data-track="ga-install-bar" target="_blank" rel="noopener" href="https://marketplace.atlassian.com/apps/1133367000">Install</a></div></section>
+<main id="main"><div class="wrap doc">
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#why-this-keeps-coming-up">Why this keeps coming up</a></li><li><a href="#rename">“We’re unable to edit the group name”</a></li><li><a href="#where-a-group-can-be-used-in-jira-cloud">Where a group can be used in Jira Cloud</a></li><li><a href="#what-the-ui-gives-you">What the UI gives you</a></li><li><a href="#what-the-rest-api-gives-you">What the REST API gives you</a></li><li><a href="#before-you-delete-a-group-a-short-checklist">Before you delete a group, a short checklist</a></li><li><a href="#where-an-app-fits-and-where-it-does-not">Where an app fits, and where it does not</a></li></ol></nav>
+<article>
+<header><h1>Where is this group used in Jira Cloud? Every place to check before you rename or delete a group</h1>
+<p class="meta">Jira Cloud · REST API v3 · Updated 26 December 2026 · Written by the developer of <a href="../">Group Audit for Jira</a>; nothing in this guide needs the app.</p>
+<p class="meta">Jira now calls projects “spaces”, issues “work items” and automation rules “flows”. The API still uses the old words.</p>
+<p class="langs"><span>Also in</span> <a href="../jira-gruppe-umbenennen-loeschen/" lang="de" hreflang="de">Deutsch</a></p></header>
+<details class="toc-small"><summary>On this page</summary><ol><li><a href="#why-this-keeps-coming-up">Why this keeps coming up</a></li><li><a href="#rename">“We’re unable to edit the group name”</a></li><li><a href="#where-a-group-can-be-used-in-jira-cloud">Where a group can be used in Jira Cloud</a></li><li><a href="#what-the-ui-gives-you">What the UI gives you</a></li><li><a href="#what-the-rest-api-gives-you">What the REST API gives you</a></li><li><a href="#before-you-delete-a-group-a-short-checklist">Before you delete a group, a short checklist</a></li><li><a href="#where-an-app-fits-and-where-it-does-not">Where an app fits, and where it does not</a></li></ol></details>
+<h2 id="why-this-keeps-coming-up">Why this keeps coming up<a class="hash" href="#why-this-keeps-coming-up" aria-hidden="true" tabindex="-1"></a></h2>
   <p>
     Jira Cloud shows you where a space role is used, but not where a group is used.
     <a href="https://jira.atlassian.com/browse/JRACLOUD-71967" rel="noopener">JRACLOUD-71967</a>
@@ -112,7 +105,7 @@
     Only a filter that names the group in its JQL shows an error, to the next person who opens it.
   </p>
 
-  <h2 id="rename">“We’re unable to edit the group name”</h2>
+  <h2 id="rename">“We’re unable to edit the group name”<a class="hash" href="#rename" aria-hidden="true" tabindex="-1"></a></h2>
   <p>
     Renaming can fail the other way round: loudly, but without telling you where. As long as a group is used in some
     Jira settings, Atlassian Administration refuses the new name with
@@ -154,7 +147,7 @@
       Step by step: <a href="../rename-group-entra-id-okta-jira-cloud/">Group renamed in Entra ID or Okta</a>.</li>
   </ul>
 
-  <h2>Where a group can be used in Jira Cloud</h2>
+  <h2 id="where-a-group-can-be-used-in-jira-cloud">Where a group can be used in Jira Cloud<a class="hash" href="#where-a-group-can-be-used-in-jira-cloud" aria-hidden="true" tabindex="-1"></a></h2>
   <p>Inside Jira, a group can sit in any of these places:</p>
   <ol>
     <li><strong>Permission schemes</strong> (as a permission holder), which reach every space using the scheme</li>
@@ -182,7 +175,7 @@
     A group that looks unused in Jira can still be load-bearing elsewhere.
   </p>
 
-  <h2>What the UI gives you</h2>
+  <h2 id="what-the-ui-gives-you">What the UI gives you<a class="hash" href="#what-the-ui-gives-you" aria-hidden="true" tabindex="-1"></a></h2>
   <p>
     Object by object, yes; per group, no. You can open each permission scheme, each notification
     scheme, each space's role page and look for the group. For a handful of spaces that is
@@ -195,7 +188,7 @@
     through the group. It does not show filters, dashboards, notifications or subscriptions.
   </p>
 
-  <h2>What the REST API gives you</h2>
+  <h2 id="what-the-rest-api-gives-you">What the REST API gives you<a class="hash" href="#what-the-rest-api-gives-you" aria-hidden="true" tabindex="-1"></a></h2>
   <p>
     If you script it, these are the calls (Jira Cloud REST API v3, run as a Jira admin with an
     API token). Everything is paginated (<code>startAt</code> / <code>maxResults</code>), and a
@@ -226,7 +219,7 @@
 <pre><code>curl -s -u you@example.com:API_TOKEN \
   "https://your-site.atlassian.net/rest/api/3/filter/search?expand=sharePermissions,editPermissions,jql,subscriptions&amp;overrideSharePermissions=true&amp;maxResults=100&amp;startAt=0"</code></pre>
 
-  <h2>Before you delete a group, a short checklist</h2>
+  <h2 id="before-you-delete-a-group-a-short-checklist">Before you delete a group, a short checklist<a class="hash" href="#before-you-delete-a-group-a-short-checklist" aria-hidden="true" tabindex="-1"></a></h2>
   <ul>
     <li>Export the member list first (you cannot undo a deletion, and membership is the one thing you can restore by hand).</li>
     <li>Check whether the group is a default group for app access. Atlassian does not let you delete it while it is.</li>
@@ -248,7 +241,7 @@
     <li>Keep what you found, with a date, as the evidence for your next access review.</li>
   </ul>
 
-  <h2>Where an app fits, and where it does not</h2>
+  <h2 id="where-an-app-fits-and-where-it-does-not">Where an app fits, and where it does not<a class="hash" href="#where-an-app-fits-and-where-it-does-not" aria-hidden="true" tabindex="-1"></a></h2>
   <div class="panel">
     <p>
       I built <a href="../">Group Audit for Jira</a> because I got tired of the script. It is a
@@ -266,30 +259,20 @@
     the one above, write to <a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a>;
     I will update the article.
   </p>
-</main>
-<footer>
-  <a href="../">Group Audit for Jira</a> · <a href="../docs/">Documentation</a> · <a href="../support/">Support</a> ·
-  Operated by Fabian Hönes (Arbeitstyp) · <a href="https://arbeitstyp.de/impressum.html">Impressum</a> · <a href="https://arbeitstyp.de/datenschutz.html">Website privacy (Datenschutz)</a> ·
-  Jira is a trademark of Atlassian Pty Ltd. This site is not affiliated with or endorsed by Atlassian.
-</footer>
-<script>
-'use strict';
-(function () {
-  var GC = 'https://arbeitstyp.goatcounter.com/count';
-  var links = document.querySelectorAll('a[data-track]');
-  for (var i = 0; i < links.length; i++) {
-    links[i].addEventListener('click', function () {
-      try {
-        var u = new URL(GC);
-        u.searchParams.set('p', '/' + this.getAttribute('data-track'));
-        u.searchParams.set('t', this.getAttribute('data-track'));
-        u.searchParams.set('rnd', String(Date.now()));
-        new Image().src = u.toString();
-      } catch (e) {}
-    });
-  }
-})();
-</script>
-<script src="/apps/group-audit/pageview.js" defer></script>
+</article>
+</div><aside class="next"><div class="wrap">
+<div class="next-app"><img src="/assets/group-audit.svg" width="56" height="56" alt=""><div><p class="next-name">Group Audit for Jira</p><p>Where is this group used?</p></div><p class="next-go"><a class="btn" data-track="ga-install-guide-end" target="_blank" rel="noopener" href="https://marketplace.atlassian.com/apps/1133367000">Install</a><a class="more" href="/apps/group-audit/">Overview</a></p></div>
+<h2>More guides</h2><ul><li><a href="/apps/group-audit/who-has-access-to-jira-project/"><b>How to see who has access to a Jira project (space)</b><span>One space, one person, or everybody as a CSV file.</span></a></li><li><a href="/apps/group-audit/rename-group-entra-id-okta-jira-cloud/"><b>Group renamed in Entra ID or Okta, but not in Jira Cloud?</b><span>Why the new name does not arrive, and what to do about it.</span></a></li><li><a href="/apps/group-export/export-jira-group-members/"><b>How to export Jira group members to Excel or CSV</b><span>Three ways. Two of them need no app.</span></a></li><li><a href="/apps/goal-seek/how-to-goal-seek-in-google-sheets/"><b>How to do Goal Seek in Google Sheets</b><span>Three ways, worked through with a break-even price.</span></a></li></ul>
+</div></aside></main>
+<footer class="foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a><p><a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a></p></div>
+<nav aria-label="Apps"><h2>Apps</h2><ul><li><a href="/apps/group-audit/">Group Audit</a></li><li><a href="/apps/goal-seek/">Goal Seek</a></li><li><a href="/apps/literature-watch/">Literature Watch</a></li><li><a href="/apps/group-export/">Group Export</a></li></ul></nav>
+<nav aria-label="Help"><h2>Help</h2><ul><li><a href="/apps/group-audit/support/">Group Audit</a></li><li><a href="/apps/goal-seek/support/">Goal Seek</a></li><li><a href="/apps/literature-watch/support/">Literature Watch</a></li><li><a href="/apps/group-export/support/">Group Export</a></li></ul></nav>
+<nav class="foot-guides" aria-label="Guides"><h2>Guides</h2><ul><li><a href="/apps/group-audit/where-is-a-group-used-in-jira-cloud/">Where is this group used in Jira Cloud?</a></li><li><a href="/apps/group-audit/who-has-access-to-jira-project/">How to see who has access to a Jira project (space)</a></li><li><a href="/apps/group-audit/rename-group-entra-id-okta-jira-cloud/">Group renamed in Entra ID or Okta, but not in Jira Cloud?</a></li><li><a href="/apps/group-export/export-jira-group-members/">How to export Jira group members to Excel or CSV</a></li><li><a href="/apps/goal-seek/how-to-goal-seek-in-google-sheets/">How to do Goal Seek in Google Sheets</a></li><li><a href="/apps/goal-seek/what-if-analysis-google-sheets/">What-if and sensitivity analysis in Google Sheets</a></li><li><a href="/guides/">All guides</a></li></ul></nav>
+</div>
+<div class="foot-end"><p class="foot-legal"><a href="/impressum.html" hreflang="de">Legal notice (Impressum)</a><a href="/datenschutz.html" hreflang="de">Website privacy (Datenschutz)</a><a href="/kognit/" hreflang="de">Kognit</a></p>
+<p>Operated by Fabian Hönes (Arbeitstyp). Jira is a trademark of Atlassian Pty Ltd. This site is not affiliated with or endorsed by Atlassian.</p></div>
+</div></footer>
 </body>
 </html>

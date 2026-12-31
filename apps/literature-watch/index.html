@@ -1,17 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-app="literature-watch">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Literature Watch for Jira: PubMed Searches, Screening, Report</title>
 <meta name="description" content="Jira Cloud app for medical device and pharma teams: scheduled PubMed searches, one work item per new publication, recorded decisions, a Confluence report.">
 <link rel="canonical" href="https://arbeitstyp.de/apps/literature-watch/">
-<link rel="icon" type="image/png" href="img/logo.png">
+<meta property="og:site_name" content="Arbeitstyp">
 <meta property="og:title" content="Literature Watch for Jira: PubMed Searches, Screening, Report">
 <meta property="og:description" content="Jira Cloud app for medical device and pharma teams: scheduled PubMed searches, one work item per new publication, recorded decisions, a Confluence report.">
 <meta property="og:url" content="https://arbeitstyp.de/apps/literature-watch/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://arbeitstyp.de/apps/literature-watch/img/logo.png">
+<meta property="og:image" content="https://arbeitstyp.de/assets/og/literature-watch.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=f226a2b6">
+<script src="/assets/site.js?v=e71b0b00" defer></script>
+<script src="/assets/demos.js?v=d2ca1fdf" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -24,79 +34,65 @@
   "publisher": { "@type": "Organization", "name": "Arbeitstyp", "url": "https://arbeitstyp.de/" }
 }
 </script>
-<style>
-  :root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#1868db; --btn-text:#ffffff; }
-  @media (prefers-color-scheme: dark) {
-    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#669df1; --btn-text:#101214; }
-  }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
-  main { max-width:760px; margin:0 auto; padding:48px 20px 64px; }
-  h1 { font-size:1.85rem; line-height:1.25; margin:0 0 8px; }
-  .tagline { color:var(--muted); font-size:1.08rem; margin:0 0 20px; }
-  .head { display:flex; gap:16px; align-items:center; margin-bottom:12px; }
-  .head img { flex:none; border-radius:12px; }
-  .head h1 { margin:0 0 2px; } .head .tagline { margin:0; }
-  .meta { color:var(--muted); font-size:.9rem; margin:0 0 26px; }
-  h2 { font-size:1.22rem; margin:38px 0 8px; }
-  h3 { font-size:1.02rem; margin:24px 0 6px; }
-  ul, ol { padding-left:22px; margin:8px 0; }
-  li { margin:5px 0; }
-  p { margin:10px 0; }
-  a { color:var(--accent); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  main p a, main li a, footer a { text-decoration:underline; text-underline-offset:2px; }
-  main p a.btn { text-decoration:none; }
-  .btn { display:inline-block; background:var(--accent); color:var(--btn-text); padding:12px 22px; border-radius:6px; font-weight:600; }
-  .btn.is-soon { background:none; color:var(--muted); border:1px solid var(--border); }
-  .btn-note { color:var(--muted); font-size:.9rem; margin:8px 0 0; }
-  .badge { display:inline-block; background:var(--panel); border:1px solid var(--border); border-radius:100px; padding:2px 12px; font-size:.8rem; color:var(--muted); margin:0 4px 6px 0; }
-  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:20px 0; }
-  .panel p:first-child { margin-top:0; } .panel p:last-child { margin-bottom:0; }
-  figure { margin:26px 0; }
-  figure img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:8px; }
-  figcaption { color:var(--muted); font-size:.88rem; margin-top:8px; }
-  .tablewrap { overflow-x:auto; }
-  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:.92rem; }
-  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--border); }
-  th { color:var(--muted); font-weight:600; }
-  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.86em; background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; overflow-wrap:anywhere; }
-  pre { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:.82rem; line-height:1.5; }
-  pre code { background:none; border:0; padding:0; font-size:1em; overflow-wrap:normal; }
-  footer { max-width:760px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:.85rem; border-top:1px solid var(--border); }
-</style>
 </head>
 <body>
-<main>
-<div class="head">
-    <img src="img/logo.png" width="64" height="64" alt="">
-    <div>
-      <h1>Literature Watch for Jira</h1>
-      <p class="tagline">Run your PubMed searches on a schedule, screen new publications in Jira, and report every decision in Confluence.</p>
-    </div>
-  </div>
-  <p>
-    <span class="badge">Jira Cloud</span>
-    <span class="badge">Report in Confluence</span>
-    <span class="badge">Connects only to PubMed</span>
-    <span class="badge">A person decides</span>
-  </p>
-  <p><span class="btn is-soon">Coming soon to the Atlassian Marketplace</span></p>
-  <p class="btn-note">Works in Jira alone. The report needs Confluence, the suggestions of the agent need Rovo.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a>
+<nav aria-label="Arbeitstyp"><details class="menu"><summary>Apps</summary><ul><li><a href="/apps/group-audit/"><img src="/assets/group-audit.svg" width="40" height="40" alt=""><span><b>Group Audit</b><span>Where is this group used?</span></span></a></li><li><a href="/apps/goal-seek/"><img src="/assets/goal-seek.svg" width="40" height="40" alt=""><span><b>Goal Seek</b><span>Which input gives me this result?</span></span></a></li><li><a href="/apps/literature-watch/"><img src="/assets/literature-watch.svg" width="40" height="40" alt=""><span><b>Literature Watch</b><span>What was published since we last looked?</span></span></a></li><li><a href="/apps/group-export/"><img src="/assets/group-export.svg" width="40" height="40" alt=""><span><b>Group Export</b><span>Who is in which group?</span></span></a></li></ul></details><a href="/guides/">Guides</a><a class="wide" href="/#contact">Contact</a></nav>
+</div></header>
+<section class="bar" aria-label="Literature Watch for Jira"><div class="wrap"><a class="bar-app" href="/apps/literature-watch/"><img src="/assets/literature-watch.svg" width="28" height="28" alt=""><b>Literature Watch</b></a><nav aria-label="Literature Watch"><a href="/apps/literature-watch/" aria-current="page">Overview</a><a href="/apps/literature-watch/#docs">Documentation</a><a href="/apps/literature-watch/support/">Support</a><a href="/apps/literature-watch/security/">Security</a><a href="/apps/literature-watch/privacy.html">Privacy</a><a href="/apps/literature-watch/dpa/">Data processing</a></nav><span class="btn small soon">Coming soon</span></div></section>
+<main id="main" class="app-page"><section class="hero field"><div class="wrap">
+<div class="hero-text">
+<h1>Literature&nbsp;Watch for&nbsp;Jira</h1>
+<div>
+<p class="lead">Run your PubMed searches on a schedule, screen new publications in Jira, and report every decision in Confluence.</p>
+<p class="get"><span class="btn soon">Coming soon to the Atlassian Marketplace</span></p>
+<p class="btn-note">Works in Jira alone. The report needs Confluence, the suggestions of the agent need Rovo.</p>
+</div>
+</div>
+<div class="demo" data-demo="literature-watch"><div class="d-lw"><div class="count"><span><b>23</b>awaiting</span><span><b>10</b>included</span><span><b>32</b>excluded</span></div><div class="cols"><div class="pub"><p class="dh">Five-year results of a cemented knee prosthesis: data from an example registry</p><p class="lab">Example J Orthop. 2026 Dec · PMID 00000001</p><p class="abs">We followed 1,204 patients for five years. 31 knees had a revision, most of them because the tibial part had come loose. Pain and function improved in both age groups.</p></div><form autocomplete="off"><fieldset><legend>Your decision</legend><div class="two"><label class="opt"><input type="radio" name="why" value="0">Include</label><label class="opt"><input type="radio" name="why" value="1">E1 Not about the product</label><label class="opt"><input type="radio" name="why" value="2">E2 No clinical data</label><label class="opt"><input type="radio" name="why" value="3">E3 No original data</label><label class="opt"><input type="radio" name="why" value="4">E4 Duplicate</label></div></fieldset><div class="go"><label class="opt"><input type="checkbox" name="safe">Safety-relevant</label><button class="btn">Record and next</button></div></form></div><div class="log" aria-live="polite"><p>Every decision goes into the log, with name, time and the version of the criteria.</p></div></div></div>
+<p class="demo-note">A working example. Companies, people and publications are invented.</p>
+</div></section>
 
-  <p>
-    Teams that make medical devices or medicines have to follow the literature on their products. Later they have to show what they
-    searched, what they found, and who decided what. Literature Watch keeps this record while the work is done.
-  </p>
-  <ol>
-    <li><strong>It searches.</strong> You save a PubMed search with your criteria. It runs every day, week or month, or when you start it.</li>
-    <li><strong>It creates work items.</strong> Each new publication becomes one work item in Jira, with citation, abstract and links. None is created twice. Whoever you name gets a mail.</li>
-    <li><strong>You decide.</strong> A person includes the publication, or excludes it with a reason. The app keeps the name, the time and the version of your criteria.</li>
-    <li><strong>It keeps looking.</strong> If a publication is retracted later, the app says so, and somebody has to confirm or change the decision.</li>
-    <li><strong>It reports.</strong> For any period you get a page in Confluence with the searches, the numbers and every decision.</li>
-  </ol>
+<section class="sec"><div class="wrap"><div class="split">
+<div>
+<h2>What you searched, what you found, who decided what</h2>
+<p class="intro">
+  Teams that make medical devices or medicines have to follow the literature on their products. Later they have to show what they
+  searched, what they found, and who decided what. Literature Watch keeps this record while the work is done.
+</p>
+</div>
+<ol class="steps">
+<li><span><strong>It searches.</strong> You save a PubMed search with your criteria. It runs every day, week or month, or when you start it.</span></li>
+<li><span><strong>It creates work items.</strong> Each new publication becomes one work item in Jira, with citation, abstract and links. None is created twice. Whoever you name gets a mail.</span></li>
+<li><span><strong>You decide.</strong> A person includes the publication, or excludes it with a reason. The app keeps the name, the time and the version of your criteria.</span></li>
+<li><span><strong>It keeps looking.</strong> If a publication is retracted later, the app says so, and somebody has to confirm or change the decision.</span></li>
+<li><span><strong>It reports.</strong> For any period you get a page in Confluence with the searches, the numbers and every decision.</span></li>
+</ol>
+</div>
+<ul class="facts four">
+<li><strong>Jira Cloud</strong> The publications are work items in a space that you choose.</li>
+<li><strong>Report in Confluence</strong> A new page for each period. Or skip it and stay in Jira.</li>
+<li><strong>Connects only to PubMed</strong> No other server, and none of ours.</li>
+<li><strong>A person decides</strong> The app and its agent never include or exclude anything themselves.</li>
+</ul>
+</div></section>
 
-  <h2 id="docs">Set up your first search</h2>
+<section class="sec"><div class="wrap">
+<figure class="shot first"><img src="img/overview.webp" width="1840" height="1223" loading="lazy" alt="The overview of Literature Watch in Jira: 23 publications await screening, 10 are included, 32 excluded, 5 carry safety information. Below, four searches with their schedule and their last run."><figcaption>The overview: what waits for a decision, and whether every search has run.</figcaption></figure>
+</div></section>
+
+<section class="sec"><div class="wrap"><div class="split wide-right">
+<div>
+<h2>A report you can hand over</h2>
+<p class="intro">Searches, criteria, numbers and every decision with name and time, for any period. Each report is a new page in Confluence and never changes an old one.</p>
+</div>
+<figure class="shot first"><img src="img/flow.webp" width="1240" height="1177" loading="lazy" alt="Part of a report in Confluence: the flow of records from identification through screening to the included publications, with the number of records at each stage."><figcaption>The flow of records in a report, in the order of a PRISMA flow.</figcaption></figure>
+</div></div></section>
+
+<div class="wrap doc"><nav class="toc" aria-label="Documentation"><p>Documentation</p><ol><li><a href="#docs">Set up your first search</a></li><li><a href="#runs">How a search runs</a></li><li><a href="#screening">Screen a publication</a></li><li><a href="#report">Create a report</a></li><li><a href="#limits">Good to know</a></li><li><a href="#lifecycle">When the license ends, or the app is removed</a></li><li><a href="#background">Why teams do this</a></li></ol></nav><article><details class="toc-small"><summary>Documentation</summary><ol><li><a href="#docs">Set up your first search</a></li><li><a href="#runs">How a search runs</a></li><li><a href="#screening">Screen a publication</a></li><li><a href="#report">Create a report</a></li><li><a href="#limits">Good to know</a></li><li><a href="#lifecycle">When the license ends, or the app is removed</a></li><li><a href="#background">Why teams do this</a></li></ol></details>
+<h2 id="docs">Set up your first search<a class="hash" href="#docs" aria-hidden="true" tabindex="-1"></a></h2>
   <ol>
     <li>Install the app in Jira. If you want reports, connect it to Confluence as well.</li>
     <li>Choose a Jira space for the publications, best one space for each product. You have to be an administrator of that space.</li>
@@ -126,7 +122,7 @@
     searches the whole period again.
   </p>
 
-  <h2 id="runs">How a search runs</h2>
+  <h2 id="runs">How a search runs<a class="hash" href="#runs" aria-hidden="true" tabindex="-1"></a></h2>
   <ul>
     <li><strong>It looks for what is new in PubMed.</strong> What counts is the day a record was added to PubMed, not the date of the publication.</li>
     <li><strong>It finds records that are indexed later.</strong> PubMed often adds subject headings (MeSH) weeks or months after a record. Every run
@@ -149,7 +145,7 @@
     record is listed as <em>to check by hand</em>. Open it in PubMed and note in the app what came of it. Reports print the note with your name and the time.
   </p>
 
-  <h3 id="mails">Who is told</h3>
+  <h3 id="mails">Who is told<a class="hash" href="#mails" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     The people you name in a search get at most one mail per run, and only when there is something to do: new publications, open ones taken over from
     an earlier search, a later retraction, records to check by hand, or a search that has failed several times in a row. When a reviewer flags a
@@ -157,7 +153,7 @@
     one, the app tries again every hour for up to three days, and the mail about the next run includes what is still untold.
   </p>
 
-  <h2 id="screening">Screen a publication</h2>
+  <h2 id="screening">Screen a publication<a class="hash" href="#screening" aria-hidden="true" tabindex="-1"></a></h2>
   <ol>
     <li>Open the tab <em>Screening</em> and click <em>Start screening</em>. The publications come one after the other, with the abstract on the left and your
       criteria on the right.</li>
@@ -183,7 +179,7 @@
     The tab also has lists of what was decided, what carries a safety flag, what was decided under earlier criteria, and what was retracted or
     questioned after the decision.
   </p>
-  <h3>For boards and filters</h3>
+  <h3 id="for-boards-and-filters">For boards and filters<a class="hash" href="#for-boards-and-filters" aria-hidden="true" tabindex="-1"></a></h3>
   <p>You can use these fields in JQL, for example <code>lwStatus = included AND lwDecided &gt;= -30d</code>:</p>
   <div class="tablewrap">
   <table>
@@ -198,14 +194,14 @@
     <tr><td><code>lwPmid</code></td><td>the number in PubMed, for example <code>lwPmid = "12345678"</code></td></tr>
   </table>
   </div>
-  <h3 id="agent">With Rovo: ask the agent for a suggestion</h3>
+  <h3 id="agent">With Rovo: ask the agent for a suggestion<a class="hash" href="#agent" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     If your site has Rovo, the panel has the button <em>Ask Rovo for a suggestion</em>. The agent reads title and abstract, goes through your
     criteria and stores a suggestion: include, exclude or unsure, with its reasons, and whether there may be safety information. It cannot
     record a decision.
   </p>
 
-  <h2 id="report">Create a report</h2>
+  <h2 id="report">Create a report<a class="hash" href="#report" aria-hidden="true" tabindex="-1"></a></h2>
   <p>
     Open <em>Reports</em>, choose the searches, a period and a Confluence space. The app publishes a new page with:
   </p>
@@ -223,7 +219,7 @@
     A report never changes an existing page, each one is a new page. It has citations, but no abstracts.
   </p>
 
-  <h2 id="limits">Good to know</h2>
+  <h2 id="limits">Good to know<a class="hash" href="#limits" aria-hidden="true" tabindex="-1"></a></h2>
   <ul>
     <li><strong>PubMed only.</strong> If your plan names Embase or local journals, you have to search them separately.</li>
     <li><strong>Title and abstract only.</strong> Full texts are read and assessed outside the app.</li>
@@ -235,13 +231,13 @@
       makes you compliant. Assess it under your own quality system before you rely on it.</li>
   </ul>
 
-  <h2 id="lifecycle">When the license ends, or the app is removed</h2>
-  <h3>Without an active license</h3>
+  <h2 id="lifecycle">When the license ends, or the app is removed<a class="hash" href="#lifecycle" aria-hidden="true" tabindex="-1"></a></h2>
+  <h3 id="without-an-active-license">Without an active license<a class="hash" href="#without-an-active-license" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     The app becomes read-only. No search runs, and nobody can record a decision or create a report. Everything recorded so far stays
     readable. After a renewal, the next run also covers the time in between.
   </p>
-  <h3>Removed and installed again</h3>
+  <h3 id="removed-and-installed-again">Removed and installed again<a class="hash" href="#removed-and-installed-again" aria-hidden="true" tabindex="-1"></a></h3>
   <p>
     Removing the app deletes its searches, the search log and the decision log. The work items with their comments stay in Jira, and the
     reports stay in Confluence. So create a report before you remove the app.
@@ -253,7 +249,7 @@
     decisions as not confirmed, because the log to compare them with is gone.
   </p>
 
-  <h2 id="background">Why teams do this</h2>
+  <h2 id="background">Why teams do this<a class="hash" href="#background" aria-hidden="true" tabindex="-1"></a></h2>
   <p>Pointers to the original texts, not legal advice:</p>
   <ul>
     <li>Regulation (EU) 2017/745 on medical devices: Article 83 asks for a post-market surveillance system. Annex III section 1.1(a) names relevant
@@ -264,24 +260,37 @@
     <li>EMA guideline on good pharmacovigilance practices, Module VI (Rev 2), section VI.B.1.1.2 and Appendix 2: review of widely used
       reference databases at least once a week, with a record of the search, the database and the date.</li>
   </ul>
+</article></div>
 
-  <h2>Permissions and data</h2>
-  <p>
-    The records are kept in your Jira, your Confluence and the storage of the app on Atlassian. The only thing that leaves Atlassian is
-    the search string with the numbers of PubMed records, and it goes to PubMed. Details are on the <a href="security/">security page</a> and in the
-    <a href="privacy.html">privacy policy</a>.
-  </p>
+<section class="sec tint"><div class="wrap"><div class="split">
+<h2>Permissions and data</h2>
+<div>
+<p>
+  The records are kept in your Jira, your Confluence and the storage of the app on Atlassian. The only thing that leaves Atlassian is
+  the search string with the numbers of PubMed records, and it goes to PubMed. Details are on the <a href="security/">security page</a> and in the
+  <a href="privacy.html">privacy policy</a>. There is also a <a href="dpa/">data processing agreement</a>.
+</p>
+</div>
+</div></div></section>
 
-  <h2>Questions</h2>
-  <p>
-    Write to <a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a>, or see the <a href="support/">support page</a>.
-    We usually reply within two business days.
-  </p>
-</main>
-<footer>
-  <a href="support/">Support</a> · <a href="security/">Security</a> · <a href="privacy.html">Privacy policy</a> · <a href="dpa/">Data processing agreement</a> · <a href="https://arbeitstyp.de/impressum.html">Impressum</a> · <a href="https://arbeitstyp.de/datenschutz.html">Website privacy (Datenschutz)</a><br>
-  Operated by Arbeitstyp. Jira, Confluence and Rovo are trademarks of Atlassian Pty Ltd. PubMed is a registered trademark of the U.S. National Library of Medicine. This app is not affiliated with or endorsed by Atlassian or the National Library of Medicine.
-</footer>
-<script src="/apps/literature-watch/pageview.js" defer></script>
+<section class="sec"><div class="wrap"><div class="split">
+<h2>Questions</h2>
+<div>
+<p>
+  Write to <a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a>, or see the <a href="support/">support page</a>.
+  We usually reply within two business days.
+</p>
+</div>
+</div></div></section></main>
+<footer class="foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a><p><a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a></p></div>
+<nav aria-label="Apps"><h2>Apps</h2><ul><li><a href="/apps/group-audit/">Group Audit</a></li><li><a href="/apps/goal-seek/">Goal Seek</a></li><li><a href="/apps/literature-watch/">Literature Watch</a></li><li><a href="/apps/group-export/">Group Export</a></li></ul></nav>
+<nav aria-label="Help"><h2>Help</h2><ul><li><a href="/apps/group-audit/support/">Group Audit</a></li><li><a href="/apps/goal-seek/support/">Goal Seek</a></li><li><a href="/apps/literature-watch/support/">Literature Watch</a></li><li><a href="/apps/group-export/support/">Group Export</a></li></ul></nav>
+<nav class="foot-guides" aria-label="Guides"><h2>Guides</h2><ul><li><a href="/apps/group-audit/where-is-a-group-used-in-jira-cloud/">Where is this group used in Jira Cloud?</a></li><li><a href="/apps/group-audit/who-has-access-to-jira-project/">How to see who has access to a Jira project (space)</a></li><li><a href="/apps/group-audit/rename-group-entra-id-okta-jira-cloud/">Group renamed in Entra ID or Okta, but not in Jira Cloud?</a></li><li><a href="/apps/group-export/export-jira-group-members/">How to export Jira group members to Excel or CSV</a></li><li><a href="/apps/goal-seek/how-to-goal-seek-in-google-sheets/">How to do Goal Seek in Google Sheets</a></li><li><a href="/apps/goal-seek/what-if-analysis-google-sheets/">What-if and sensitivity analysis in Google Sheets</a></li><li><a href="/guides/">All guides</a></li></ul></nav>
+</div>
+<div class="foot-end"><p class="foot-legal"><a href="/impressum.html" hreflang="de">Legal notice (Impressum)</a><a href="/datenschutz.html" hreflang="de">Website privacy (Datenschutz)</a><a href="/kognit/" hreflang="de">Kognit</a></p>
+<p>Operated by Arbeitstyp. Jira, Confluence and Rovo are trademarks of Atlassian Pty Ltd. PubMed is a registered trademark of the U.S. National Library of Medicine. This app is not affiliated with or endorsed by Atlassian or the National Library of Medicine.</p></div>
+</div></footer>
 </body>
 </html>

@@ -1,70 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-app="literature-watch">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data processing agreement for Literature Watch for Jira</title>
 <meta name="description" content="The data processing agreement (DPA) for Literature Watch for Jira: the standard contractual clauses of the European Commission with annexes about the app.">
 <link rel="canonical" href="https://arbeitstyp.de/apps/literature-watch/dpa/">
-<link rel="icon" type="image/png" href="../img/logo.png">
-<style>
-  :root { --text:#1c1e21; --muted:#5c6066; --bg:#ffffff; --panel:#f5f6f7; --border:#e0e2e5; --accent:#1868db; --btn-text:#ffffff; }
-  @media (prefers-color-scheme: dark) {
-    :root { --text:#d6d7d9; --muted:#9a9da3; --bg:#1b1c1e; --panel:#242628; --border:#3a3d40; --accent:#669df1; --btn-text:#101214; }
-  }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
-  main { max-width:760px; margin:0 auto; padding:48px 20px 64px; }
-  h1 { font-size:1.85rem; line-height:1.25; margin:0 0 8px; }
-  .tagline { color:var(--muted); font-size:1.08rem; margin:0 0 20px; }
-  .head { display:flex; gap:16px; align-items:center; margin-bottom:12px; }
-  .head img { flex:none; border-radius:12px; }
-  .head h1 { margin:0 0 2px; } .head .tagline { margin:0; }
-  .meta { color:var(--muted); font-size:.9rem; margin:0 0 26px; }
-  h2 { font-size:1.22rem; margin:38px 0 8px; }
-  h3 { font-size:1.02rem; margin:24px 0 6px; }
-  ul, ol { padding-left:22px; margin:8px 0; }
-  li { margin:5px 0; }
-  p { margin:10px 0; }
-  a { color:var(--accent); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  main p a, main li a, footer a { text-decoration:underline; text-underline-offset:2px; }
-  main p a.btn { text-decoration:none; }
-  .btn { display:inline-block; background:var(--accent); color:var(--btn-text); padding:12px 22px; border-radius:6px; font-weight:600; }
-  .btn.is-soon { background:none; color:var(--muted); border:1px solid var(--border); }
-  .btn-note { color:var(--muted); font-size:.9rem; margin:8px 0 0; }
-  .badge { display:inline-block; background:var(--panel); border:1px solid var(--border); border-radius:100px; padding:2px 12px; font-size:.8rem; color:var(--muted); margin:0 4px 6px 0; }
-  .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin:20px 0; }
-  .panel p:first-child { margin-top:0; } .panel p:last-child { margin-bottom:0; }
-  figure { margin:26px 0; }
-  figure img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:8px; }
-  figcaption { color:var(--muted); font-size:.88rem; margin-top:8px; }
-  .tablewrap { overflow-x:auto; }
-  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:.92rem; }
-  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--border); }
-  th { color:var(--muted); font-weight:600; }
-  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.86em; background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; overflow-wrap:anywhere; }
-  pre { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:.82rem; line-height:1.5; }
-  pre code { background:none; border:0; padding:0; font-size:1em; overflow-wrap:normal; }
-  footer { max-width:760px; margin:0 auto; padding:20px 20px 40px; color:var(--muted); font-size:.85rem; border-top:1px solid var(--border); }
-  h2 { margin-top:46px; }
-  h4 { font-size:.98rem; margin:18px 0 4px; }
-  .cl { display:grid; grid-template-columns:2.2em 1fr; margin:8px 0; }
-  .cl p { margin:0; }
-  .cl.in { margin-left:2.2em; }
-  dl { margin:10px 0 18px; }
-  dt { font-weight:600; margin-top:12px; }
-  dd { margin:2px 0 0; }
-  dd p, dd ul { margin:4px 0; }
-  dd a { text-decoration:underline; text-underline-offset:2px; }
-</style>
+<meta property="og:site_name" content="Arbeitstyp">
+<meta property="og:title" content="Data processing agreement for Literature Watch for Jira">
+<meta property="og:description" content="The data processing agreement (DPA) for Literature Watch for Jira: the standard contractual clauses of the European Commission with annexes about the app.">
+<meta property="og:url" content="https://arbeitstyp.de/apps/literature-watch/dpa/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://arbeitstyp.de/assets/og/literature-watch.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=f226a2b6">
+<script src="/assets/site.js?v=e71b0b00" defer></script>
+
 </head>
 <body>
-<main>
-<h1>Data processing agreement for Literature Watch for Jira</h1>
-  <p class="meta">Version of 30 December 2026</p>
-
-  <div class="panel">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a>
+<nav aria-label="Arbeitstyp"><details class="menu"><summary>Apps</summary><ul><li><a href="/apps/group-audit/"><img src="/assets/group-audit.svg" width="40" height="40" alt=""><span><b>Group Audit</b><span>Where is this group used?</span></span></a></li><li><a href="/apps/goal-seek/"><img src="/assets/goal-seek.svg" width="40" height="40" alt=""><span><b>Goal Seek</b><span>Which input gives me this result?</span></span></a></li><li><a href="/apps/literature-watch/"><img src="/assets/literature-watch.svg" width="40" height="40" alt=""><span><b>Literature Watch</b><span>What was published since we last looked?</span></span></a></li><li><a href="/apps/group-export/"><img src="/assets/group-export.svg" width="40" height="40" alt=""><span><b>Group Export</b><span>Who is in which group?</span></span></a></li></ul></details><a href="/guides/">Guides</a><a class="wide" href="/#contact">Contact</a></nav>
+</div></header>
+<section class="bar" aria-label="Literature Watch for Jira"><div class="wrap"><a class="bar-app" href="/apps/literature-watch/"><img src="/assets/literature-watch.svg" width="28" height="28" alt=""><b>Literature Watch</b></a><nav aria-label="Literature Watch"><a href="/apps/literature-watch/">Overview</a><a href="/apps/literature-watch/#docs">Documentation</a><a href="/apps/literature-watch/support/">Support</a><a href="/apps/literature-watch/security/">Security</a><a href="/apps/literature-watch/privacy.html">Privacy</a><a href="/apps/literature-watch/dpa/" aria-current="page">Data processing</a></nav><span class="btn small soon">Coming soon</span></div></section>
+<main id="main"><div class="wrap doc">
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#section-i">SECTION I</a></li><li><a href="#section-ii-obligations-of-the-parties">SECTION II OBLIGATIONS OF THE PARTIES</a></li><li><a href="#section-iii-final-provisions">SECTION III FINAL PROVISIONS</a></li><li><a href="#annex-1">ANNEX I List of parties</a></li><li><a href="#annex-2">ANNEX II Description of the processing</a></li><li><a href="#annex-3">ANNEX III Technical and organisational measures including technical and organisational measures to ensure the security of the data</a></li><li><a href="#annex-4">ANNEX IV List of sub-processors</a></li></ol></nav>
+<article>
+<header><h1>Data processing agreement for Literature Watch for Jira</h1>
+<p class="meta">Version of 30 December 2026</p></header>
+<details class="toc-small"><summary>On this page</summary><ol><li><a href="#section-i">SECTION I</a></li><li><a href="#section-ii-obligations-of-the-parties">SECTION II OBLIGATIONS OF THE PARTIES</a></li><li><a href="#section-iii-final-provisions">SECTION III FINAL PROVISIONS</a></li><li><a href="#annex-1">ANNEX I List of parties</a></li><li><a href="#annex-2">ANNEX II Description of the processing</a></li><li><a href="#annex-3">ANNEX III Technical and organisational measures including technical and organisational measures to ensure the security of the data</a></li><li><a href="#annex-4">ANNEX IV List of sub-processors</a></li></ol></details>
+<div class="panel">
     <p><strong>In short:</strong> Literature Watch stores the names and account IDs of the people who use it. For this data your organization is the
     controller and Arbeitstyp is the processor. This agreement is part of the terms of the app on the Atlassian Marketplace. Whoever orders the app
     there accepts it with them. No separate signature is needed.</p>
@@ -90,29 +62,29 @@
   </p>
 
 <section id="clauses">
-<h2>SECTION I</h2>
-<h3 id="clause-1">Clause 1<br>Purpose and scope</h3>
+<h2 id="section-i">SECTION I<a class="hash" href="#section-i" aria-hidden="true" tabindex="-1"></a></h2>
+<h3 id="clause-1">Clause 1<br>Purpose and scope<a class="hash" href="#clause-1" aria-hidden="true" tabindex="-1"></a></h3>
 <div class="cl"><span>(a)</span><p>The purpose of these Standard Contractual Clauses (the Clauses) is to ensure compliance with Article 28(3) and (4) of Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation).</p></div>
 <div class="cl"><span>(b)</span><p>The controllers and processors listed in Annex I have agreed to these Clauses in order to ensure compliance with Article 28(3) and (4) of Regulation (EU) 2016/679 and/or Article 29(3) and (4) of Regulation (EU) 2018/1725.</p></div>
 <div class="cl"><span>(c)</span><p>These Clauses apply to the processing of personal data as specified in Annex II.</p></div>
 <div class="cl"><span>(d)</span><p>Annexes I to IV are an integral part of the Clauses.</p></div>
 <div class="cl"><span>(e)</span><p>These Clauses are without prejudice to obligations to which the controller is subject by virtue of Regulation (EU) 2016/679 and/or Regulation (EU) 2018/1725.</p></div>
 <div class="cl"><span>(f)</span><p>These Clauses do not by themselves ensure compliance with obligations related to international transfers in accordance with Chapter V of Regulation (EU) 2016/679 and/or Regulation (EU) 2018/1725.</p></div>
-<h3 id="clause-2">Clause 2<br>Invariability of the Clauses</h3>
+<h3 id="clause-2">Clause 2<br>Invariability of the Clauses<a class="hash" href="#clause-2" aria-hidden="true" tabindex="-1"></a></h3>
 <div class="cl"><span>(a)</span><p>The Parties undertake not to modify the Clauses, except for adding information to the Annexes or updating information in them.</p></div>
 <div class="cl"><span>(b)</span><p>This does not prevent the Parties from including the standard contractual clauses laid down in these Clauses in a broader contract, or from adding other clauses or additional safeguards provided that they do not directly or indirectly contradict the Clauses or detract from the fundamental rights or freedoms of data subjects.</p></div>
-<h3 id="clause-3">Clause 3<br>Interpretation</h3>
+<h3 id="clause-3">Clause 3<br>Interpretation<a class="hash" href="#clause-3" aria-hidden="true" tabindex="-1"></a></h3>
 <div class="cl"><span>(a)</span><p>Where these Clauses use the terms defined in Regulation (EU) 2016/679 or Regulation (EU) 2018/1725 respectively, those terms shall have the same meaning as in that Regulation.</p></div>
 <div class="cl"><span>(b)</span><p>These Clauses shall be read and interpreted in the light of the provisions of Regulation (EU) 2016/679 or Regulation (EU) 2018/1725 respectively.</p></div>
 <div class="cl"><span>(c)</span><p>These Clauses shall not be interpreted in a way that runs counter to the rights and obligations provided for in Regulation (EU) 2016/679 / Regulation (EU) 2018/1725 or in a way that prejudices the fundamental rights or freedoms of the data subjects.</p></div>
-<h3 id="clause-4">Clause 4<br>Hierarchy</h3>
+<h3 id="clause-4">Clause 4<br>Hierarchy<a class="hash" href="#clause-4" aria-hidden="true" tabindex="-1"></a></h3>
 <p>In the event of a contradiction between these Clauses and the provisions of related agreements between the Parties existing at the time when these Clauses are agreed or entered into thereafter, these Clauses shall prevail.</p>
-<h3 id="clause-5">Clause 5 - Optional<br>Docking clause</h3>
+<h3 id="clause-5">Clause 5 - Optional<br>Docking clause<a class="hash" href="#clause-5" aria-hidden="true" tabindex="-1"></a></h3>
 <p>Not used.</p>
-<h2>SECTION II<br>OBLIGATIONS OF THE PARTIES</h2>
-<h3 id="clause-6">Clause 6<br>Description of processing(s)</h3>
+<h2 id="section-ii-obligations-of-the-parties">SECTION II<br>OBLIGATIONS OF THE PARTIES<a class="hash" href="#section-ii-obligations-of-the-parties" aria-hidden="true" tabindex="-1"></a></h2>
+<h3 id="clause-6">Clause 6<br>Description of processing(s)<a class="hash" href="#clause-6" aria-hidden="true" tabindex="-1"></a></h3>
 <p>The details of the processing operations, in particular the categories of personal data and the purposes of processing for which the personal data is processed on behalf of the controller, are specified in Annex II.</p>
-<h3 id="clause-7">Clause 7<br>Obligations of the Parties</h3>
+<h3 id="clause-7">Clause 7<br>Obligations of the Parties<a class="hash" href="#clause-7" aria-hidden="true" tabindex="-1"></a></h3>
 <h4>7.1. Instructions</h4>
 <div class="cl"><span>(a)</span><p>The processor shall process personal data only on documented instructions from the controller, unless required to do so by Union or Member State law to which the processor is subject. In this case, the processor shall inform the controller of that legal requirement before processing, unless the law prohibits this on important grounds of public interest. Subsequent instructions may also be given by the controller throughout the duration of the processing of personal data. These instructions shall always be documented.</p></div>
 <div class="cl"><span>(b)</span><p>The processor shall immediately inform the controller if, in the processor’s opinion, instructions given by the controller infringe Regulation (EU) 2016/679 / Regulation (EU) 2018/1725 or the applicable Union or Member State data protection provisions.</p></div>
@@ -140,7 +112,7 @@
 <h4>7.8. International transfers</h4>
 <div class="cl"><span>(a)</span><p>Any transfer of data to a third country or an international organisation by the processor shall be done only on the basis of documented instructions from the controller or in order to fulfil a specific requirement under Union or Member State law to which the processor is subject and shall take place in compliance with Chapter V of Regulation (EU) 2016/679 or Regulation (EU) 2018/1725.</p></div>
 <div class="cl"><span>(b)</span><p>The controller agrees that where the processor engages a sub-processor in accordance with Clause 7.7. for carrying out specific processing activities (on behalf of the controller) and those processing activities involve a transfer of personal data within the meaning of Chapter V of Regulation (EU) 2016/679, the processor and the sub-processor can ensure compliance with Chapter V of Regulation (EU) 2016/679 by using standard contractual clauses adopted by the Commission in accordance with of Article 46(2) of Regulation (EU) 2016/679, provided the conditions for the use of those standard contractual clauses are met.</p></div>
-<h3 id="clause-8">Clause 8<br>Assistance to the controller</h3>
+<h3 id="clause-8">Clause 8<br>Assistance to the controller<a class="hash" href="#clause-8" aria-hidden="true" tabindex="-1"></a></h3>
 <div class="cl"><span>(a)</span><p>The processor shall promptly notify the controller of any request it has received from the data subject. It shall not respond to the request itself, unless authorised to do so by the controller.</p></div>
 <div class="cl"><span>(b)</span><p>The processor shall assist the controller in fulfilling its obligations to respond to data subjects’ requests to exercise their rights, taking into account the nature of the processing. In fulfilling its obligations in accordance with (a) and (b), the processor shall comply with the controller’s instructions</p></div>
 <div class="cl"><span>(c)</span><p>In addition to the processor’s obligation to assist the controller pursuant to Clause 8(b), the processor shall furthermore assist the controller in ensuring compliance with the following obligations, taking into account the nature of the data processing and the information available to the processor:</p></div>
@@ -149,7 +121,7 @@
 <div class="cl in"><span>(3)</span><p>the obligation to ensure that personal data is accurate and up to date, by informing the controller without delay if the processor becomes aware that the personal data it is processing is inaccurate or has become outdated;</p></div>
 <div class="cl in"><span>(4)</span><p>the obligations in Article 32 of Regulation (EU) 2016/679.</p></div>
 <div class="cl"><span>(d)</span><p>The Parties shall set out in Annex III the appropriate technical and organisational measures by which the processor is required to assist the controller in the application of this Clause as well as the scope and the extent of the assistance required.</p></div>
-<h3 id="clause-9">Clause 9<br>Notification of personal data breach</h3>
+<h3 id="clause-9">Clause 9<br>Notification of personal data breach<a class="hash" href="#clause-9" aria-hidden="true" tabindex="-1"></a></h3>
 <p>In the event of a personal data breach, the processor shall cooperate with and assist the controller for the controller to comply with its obligations under Articles 33 and 34 of Regulation (EU) 2016/679 or under Articles 34 and 35 of Regulation (EU) 2018/1725, where applicable, taking into account the nature of processing and the information available to the processor.</p>
 <h4>9.1 Data breach concerning data processed by the controller</h4>
 <p>In the event of a personal data breach concerning data processed by the controller, the processor shall assist the controller:</p>
@@ -167,8 +139,8 @@
 <div class="cl"><span>(c)</span><p>its likely consequences and the measures taken or proposed to be taken to address the breach, including to mitigate its possible adverse effects.</p></div>
 <p>Where, and insofar as, it is not possible to provide all this information at the same time, the initial notification shall contain the information then available and further information shall, as it becomes available, subsequently be provided without undue delay.</p>
 <p>The Parties shall set out in Annex III all other elements to be provided by the processor when assisting the controller in the compliance with the controller’s obligations under Articles 33 and 34 of Regulation (EU) 2016/679.</p>
-<h2>SECTION III<br>FINAL PROVISIONS</h2>
-<h3 id="clause-10">Clause 10<br>Non-compliance with the Clauses and termination</h3>
+<h2 id="section-iii-final-provisions">SECTION III<br>FINAL PROVISIONS<a class="hash" href="#section-iii-final-provisions" aria-hidden="true" tabindex="-1"></a></h2>
+<h3 id="clause-10">Clause 10<br>Non-compliance with the Clauses and termination<a class="hash" href="#clause-10" aria-hidden="true" tabindex="-1"></a></h3>
 <div class="cl"><span>(a)</span><p>Without prejudice to any provisions of Regulation (EU) 2016/679 and/or Regulation (EU) 2018/1725, in the event that the processor is in breach of its obligations under these Clauses, the controller may instruct the processor to suspend the processing of personal data until the latter complies with these Clauses or the contract is terminated. The processor shall promptly inform the controller in case it is unable to comply with these Clauses, for whatever reason.</p></div>
 <div class="cl"><span>(b)</span><p>The controller shall be entitled to terminate the contract insofar as it concerns processing of personal data in accordance with these Clauses if:</p></div>
 <div class="cl in"><span>(1)</span><p>the processing of personal data by the processor has been suspended by the controller pursuant to point (a) and if compliance with these Clauses is not restored within a reasonable time and in any event within one month following suspension;</p></div>
@@ -178,8 +150,8 @@
 <div class="cl"><span>(d)</span><p>Following termination of the contract, the processor shall, at the choice of the controller, delete all personal data processed on behalf of the controller and certify to the controller that it has done so, or, return all the personal data to the controller and delete existing copies unless Union or Member State law requires storage of the personal data. Until the data is deleted or returned, the processor shall continue to ensure compliance with these Clauses.</p></div>
 </section>
 
-<h2 id="annex-1">ANNEX I<br>List of parties</h2>
-<h3>Controller(s)</h3>
+<h2 id="annex-1">ANNEX I<br>List of parties<a class="hash" href="#annex-1" aria-hidden="true" tabindex="-1"></a></h2>
+<h3 id="controller-s">Controller(s)<a class="hash" href="#controller-s" aria-hidden="true" tabindex="-1"></a></h3>
 <dl>
   <dt>Name</dt>
   <dd>The organization that has ordered Literature Watch for Jira on the Atlassian Marketplace</dd>
@@ -191,7 +163,7 @@
   <dt>Signature and accession date</dt>
   <dd>Given electronically with the first order of the app on the Atlassian Marketplace, on the date of that order</dd>
 </dl>
-<h3>Processor(s)</h3>
+<h3 id="processor-s">Processor(s)<a class="hash" href="#processor-s" aria-hidden="true" tabindex="-1"></a></h3>
 <dl>
   <dt>Name</dt>
   <dd>Arbeitstyp. The name of the owner is in the <a href="https://arbeitstyp.de/impressum.html">legal notice (Impressum)</a>.</dd>
@@ -203,7 +175,7 @@
   <dd>Given electronically with this agreement in the listing of the app on the Atlassian Marketplace, on the date of the controller’s first order</dd>
 </dl>
 
-<h2 id="annex-2">ANNEX II<br>Description of the processing</h2>
+<h2 id="annex-2">ANNEX II<br>Description of the processing<a class="hash" href="#annex-2" aria-hidden="true" tabindex="-1"></a></h2>
 <dl>
   <dt>Categories of data subjects whose personal data is processed</dt>
   <dd><ul>
@@ -245,10 +217,10 @@
   <dd>Atlassian runs the app and stores its data for the same duration (see <a href="#annex-4">Annex IV</a>).</dd>
 </dl>
 
-<h2 id="annex-3">ANNEX III<br>Technical and organisational measures including technical and organisational measures to ensure the security of the data</h2>
+<h2 id="annex-3">ANNEX III<br>Technical and organisational measures including technical and organisational measures to ensure the security of the data<a class="hash" href="#annex-3" aria-hidden="true" tabindex="-1"></a></h2>
 <p>The processor has no servers and keeps no copies of the controller’s data. Some of the measures are therefore taken by the app and the processor, the
 others by Atlassian, on whose platform the app runs.</p>
-<h3>The app and the processor</h3>
+<h3 id="the-app-and-the-processor">The app and the processor<a class="hash" href="#the-app-and-the-processor" aria-hidden="true" tabindex="-1"></a></h3>
 <ul>
   <li><strong>Access.</strong> The app checks what a person does, on a page or through the agent, against that person’s own Jira permissions. Only
   administrators of a space can create or change its searches. A decision needs the permission to edit the work item.</li>
@@ -267,7 +239,7 @@ others by Atlassian, on whose platform the app runs.</p>
   vulnerabilities before each release.</li>
   <li><strong>Certificates.</strong> The processor has none of its own.</li>
 </ul>
-<h3>Atlassian</h3>
+<h3 id="atlassian">Atlassian<a class="hash" href="#atlassian" aria-hidden="true" tabindex="-1"></a></h3>
 <ul>
   <li><strong>Encryption.</strong> Data is encrypted with TLS 1.2 or higher on public networks and with AES-256 where it is stored.</li>
   <li><strong>Separation.</strong> The storage of the app is separate for each site.</li>
@@ -279,7 +251,7 @@ others by Atlassian, on whose platform the app runs.</p>
 </ul>
 <p>The complete list is in Exhibit B of Atlassian’s
 <a href="https://developer.atlassian.com/platform/forge/resources/Forge-Data-Processing-Addendum.pdf">Forge Data Processing Addendum</a>.</p>
-<h3>Assistance to the controller</h3>
+<h3 id="assistance-to-the-controller">Assistance to the controller<a class="hash" href="#assistance-to-the-controller" aria-hidden="true" tabindex="-1"></a></h3>
 <ul>
   <li><strong>Requests of data subjects.</strong> The controller finds in the app who saved a search, started a run, decided on a publication or published a
   report. The processor answers questions about which data is where. If the controller has to correct or erase something that the app cannot, the processor
@@ -289,7 +261,7 @@ others by Atlassian, on whose platform the app runs.</p>
   after it has learned of the breach. The mail contains what Clause 9.2 asks for, as far as it is known by then. The rest follows.</li>
 </ul>
 
-<h2 id="annex-4">ANNEX IV<br>List of sub-processors</h2>
+<h2 id="annex-4">ANNEX IV<br>List of sub-processors<a class="hash" href="#annex-4" aria-hidden="true" tabindex="-1"></a></h2>
 <p>The controller has authorised the use of the following sub-processors:</p>
 <dl>
   <dt>Name</dt>
@@ -310,10 +282,17 @@ others by Atlassian, on whose platform the app runs.</p>
 </dl>
 <p>The U.S. National Library of Medicine is not a sub-processor. The app sends it search strings and record numbers because people of the controller have
 it search in PubMed, and no data about users.</p>
-</main>
-<footer>
-  <a href="../">Literature Watch for Jira</a> · <a href="../support/">Support</a> · <a href="../security/">Security</a> · <a href="../privacy.html">Privacy policy</a> · <a href="https://arbeitstyp.de/impressum.html">Impressum</a> · <a href="https://arbeitstyp.de/datenschutz.html">Website privacy (Datenschutz)</a><br>
-  Operated by Arbeitstyp. Jira, Confluence and Rovo are trademarks of Atlassian Pty Ltd. PubMed is a registered trademark of the U.S. National Library of Medicine. This app is not affiliated with or endorsed by Atlassian or the National Library of Medicine.
-</footer>
+</article>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div class="foot-cols">
+<div class="foot-brand"><a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 0h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path class="hole" d="M13.6 6.6h4.8L25.6 25.4h-4.2L16 10.6 10.6 25.4H6.4z"/><circle class="hole" cx="16" cy="22.6" r="2.7"/></svg>Arbeitstyp</a><p><a href="mailto:kontakt@arbeitstyp.de">kontakt@arbeitstyp.de</a></p></div>
+<nav aria-label="Apps"><h2>Apps</h2><ul><li><a href="/apps/group-audit/">Group Audit</a></li><li><a href="/apps/goal-seek/">Goal Seek</a></li><li><a href="/apps/literature-watch/">Literature Watch</a></li><li><a href="/apps/group-export/">Group Export</a></li></ul></nav>
+<nav aria-label="Help"><h2>Help</h2><ul><li><a href="/apps/group-audit/support/">Group Audit</a></li><li><a href="/apps/goal-seek/support/">Goal Seek</a></li><li><a href="/apps/literature-watch/support/">Literature Watch</a></li><li><a href="/apps/group-export/support/">Group Export</a></li></ul></nav>
+<nav class="foot-guides" aria-label="Guides"><h2>Guides</h2><ul><li><a href="/apps/group-audit/where-is-a-group-used-in-jira-cloud/">Where is this group used in Jira Cloud?</a></li><li><a href="/apps/group-audit/who-has-access-to-jira-project/">How to see who has access to a Jira project (space)</a></li><li><a href="/apps/group-audit/rename-group-entra-id-okta-jira-cloud/">Group renamed in Entra ID or Okta, but not in Jira Cloud?</a></li><li><a href="/apps/group-export/export-jira-group-members/">How to export Jira group members to Excel or CSV</a></li><li><a href="/apps/goal-seek/how-to-goal-seek-in-google-sheets/">How to do Goal Seek in Google Sheets</a></li><li><a href="/apps/goal-seek/what-if-analysis-google-sheets/">What-if and sensitivity analysis in Google Sheets</a></li><li><a href="/guides/">All guides</a></li></ul></nav>
+</div>
+<div class="foot-end"><p class="foot-legal"><a href="/impressum.html" hreflang="de">Legal notice (Impressum)</a><a href="/datenschutz.html" hreflang="de">Website privacy (Datenschutz)</a><a href="/kognit/" hreflang="de">Kognit</a></p>
+<p>Operated by Arbeitstyp. Jira, Confluence and Rovo are trademarks of Atlassian Pty Ltd. PubMed is a registered trademark of the U.S. National Library of Medicine. This app is not affiliated with or endorsed by Atlassian or the National Library of Medicine.</p></div>
+</div></footer>
 </body>
 </html>
