@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- built by goal-seek-sheets/website/build-guides.js -->
-<title>What-If Analysis in Google Sheets: Data Tables Like in Excel</title>
-<meta name="description" content="Google Sheets has no What-If Analysis menu. How to build one- and two-variable data tables anyway, with formulas or a free add-on, plus scenarios.">
+<title>What-If &amp; Sensitivity Analysis in Google Sheets: Data Tables</title>
+<meta name="description" content="How to do a sensitivity analysis in Google Sheets: one- and two-variable data tables like in Excel, with formulas or a free add-on, plus scenarios.">
 <link rel="canonical" href="https://arbeitstyp.de/apps/goal-seek/what-if-analysis-google-sheets/">
 <link rel="alternate" hreflang="en" href="https://arbeitstyp.de/apps/goal-seek/what-if-analysis-google-sheets/">
 <link rel="alternate" hreflang="de" href="https://arbeitstyp.de/apps/goal-seek/was-waere-wenn-analyse-google-sheets/">
 <link rel="alternate" hreflang="x-default" href="https://arbeitstyp.de/apps/goal-seek/what-if-analysis-google-sheets/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="What-If Analysis in Google Sheets: Data Tables Like in Excel">
-<meta property="og:description" content="Google Sheets has no What-If Analysis menu. How to build one- and two-variable data tables anyway, with formulas or a free add-on, plus scenarios.">
+<meta property="og:title" content="What-If &amp; Sensitivity Analysis in Google Sheets: Data Tables">
+<meta property="og:description" content="How to do a sensitivity analysis in Google Sheets: one- and two-variable data tables like in Excel, with formulas or a free add-on, plus scenarios.">
 <meta property="og:url" content="https://arbeitstyp.de/apps/goal-seek/what-if-analysis-google-sheets/">
 <meta property="og:image" content="https://arbeitstyp.de/apps/goal-seek/assets/guide-data-table-en.png">
 <style>
@@ -53,11 +53,11 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "What-If Analysis in Google Sheets: Data Tables Like in Excel",
-  "description": "Google Sheets has no What-If Analysis menu. How to build one- and two-variable data tables anyway, with formulas or a free add-on, plus scenarios.",
+  "headline": "What-If & Sensitivity Analysis in Google Sheets: Data Tables",
+  "description": "How to do a sensitivity analysis in Google Sheets: one- and two-variable data tables like in Excel, with formulas or a free add-on, plus scenarios.",
   "inLanguage": "en",
   "datePublished": "2026-12-25",
-  "dateModified": "2026-12-25",
+  "dateModified": "2026-12-31",
   "author": {
     "@type": "Person",
     "name": "Fabian Hönes"
@@ -74,6 +74,14 @@
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "Can you do a sensitivity analysis in Google Sheets?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with a sensitivity table, also called a data table. List the values of one input, or of two inputs in a grid, and calculate the result for each of them. If the whole calculation fits into one formula, you can build the table by hand. For anything longer, let an add-on fill it in."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Does Google Sheets have a what-if analysis?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -82,7 +90,7 @@
     },
     {
       "@type": "Question",
-      "name": "How do I make a two-variable data table in Google Sheets?",
+      "name": "How do I make a two-variable data table (sensitivity table) in Google Sheets?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Put one input into a column and the other into a row, and use a formula with mixed references such as =$D2*(E$1-$B$3)-$B$4. If your calculation takes more than one cell, use an add-on that puts the values into the input cells of your model."
@@ -93,7 +101,7 @@
       "name": "Does the table update by itself?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A table made of formulas does. A table created with Goal Seek – Fast & Private is a snapshot: create it again after you have changed the model."
+        "text": "A table made of formulas does. A table created with our add-on is a snapshot: create it again after you have changed the model."
       }
     },
     {
@@ -109,7 +117,7 @@
       "name": "Does it cost anything?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Goal Seek – Fast & Private is free and has no daily limit. It asks for access to the spreadsheet you use it in, not to your other files."
+        "text": "No. Our add-on is free and has no daily limit. It asks for access to the spreadsheet you use it in, not to your other files."
       }
     }
   ]
@@ -119,7 +127,7 @@
 <body>
 <main>
   <h1>What-If Analysis in Google Sheets: Data Tables and Sensitivity Analysis</h1>
-  <p class="meta">December 2026 · 7 min read · <a href="../index.html">Goal Seek – Fast &amp; Private</a><br><a href="../was-waere-wenn-analyse-google-sheets/" lang="de" hreflang="de">Deutsch</a></p>
+  <p class="meta">December 2026 · 7 min read · <a href="../index.html">Goal Seek, Data Table &amp; Sensitivity Analysis</a><br><a href="../was-waere-wenn-analyse-google-sheets/" lang="de" hreflang="de">Deutsch</a></p>
 
 
   <p><strong>What-if analysis means changing an input and watching the
@@ -196,15 +204,15 @@
   input cell itself and lets the whole workbook recalculate.</p>
 
   <h2 id="add-on">Way 2: A data table with an add-on</h2>
-  <p><a href="../index.html">Goal Seek – Fast &amp; Private</a> works the way Excel
+  <p><a href="../index.html">Goal Seek, Data Table &amp; Sensitivity Analysis</a> works the way Excel
   does. It writes each value into your input cell, reads the result, and puts
   the original input back at the end. So it does not matter how many cells lie
   between the input and the result.</p>
   <figure class="shot"><img src="../assets/guide-data-table-en.png" width="1280" height="640" loading="lazy" alt="Google Sheets with a colored data table: profit for nine prices and five quantities, next to the Goal Seek sidebar"><figcaption>A data table for two inputs, created with the add-on. The frame marks the values you have at the moment.</figcaption></figure>
   <ol>
-    <li><a data-track="gs-install-whatif-steps" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek_%E2%80%93_fast_private/640557799458">Install Goal Seek – Fast &amp; Private</a> from the
+    <li><a data-track="gs-install-whatif-steps" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek/640557799458">Install Goal Seek, Data Table &amp; Sensitivity Analysis</a> from the
       Google Workspace Marketplace (free).</li>
-    <li>Open <em>Extensions → Goal Seek – Fast &amp; Private → Create data table
+    <li>Open <em>Extensions → Goal Seek … → Create data table
       (what-if)</em>. The first time, Google asks for two permissions: tick
       <em>all</em> boxes, then click <em>Continue</em>.</li>
     <li><em>Formula cell:</em> B5. You can type it, or click the grid button and
@@ -232,7 +240,7 @@
   </ul>
 
   <div class="cta">
-    <strong>Try it:</strong> <a data-track="gs-install-whatif-cta" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek_%E2%80%93_fast_private/640557799458">install Goal Seek – Fast &amp; Private
+    <strong>Try it:</strong> <a data-track="gs-install-whatif-cta" target="_blank" rel="noopener" href="https://workspace.google.com/marketplace/app/goal_seek/640557799458">install Goal Seek, Data Table &amp; Sensitivity Analysis
     from the Google Workspace Marketplace</a>. Free, no daily limit, and it can only
     access the spreadsheet you use it in.
   </div>
@@ -267,18 +275,20 @@
 
 
   <h2 id="faq">FAQ</h2>
+  <h3>Can you do a sensitivity analysis in Google Sheets?</h3>
+  <p>Yes, with a sensitivity table, also called a data table. List the values of one input, or of two inputs in a grid, and calculate the result for each of them. If the whole calculation fits into one formula, you can build the table by hand. For anything longer, let an add-on fill it in.</p>
   <h3>Does Google Sheets have a what-if analysis?</h3>
   <p>Not as a menu item. For the three tools in Excel there are good substitutes: an add-on for Goal Seek and data tables, and a drop-down with a lookup formula for scenarios.</p>
-  <h3>How do I make a two-variable data table in Google Sheets?</h3>
+  <h3>How do I make a two-variable data table (sensitivity table) in Google Sheets?</h3>
   <p>Put one input into a column and the other into a row, and use a formula with mixed references such as <code>=$D2*(E$1-$B$3)-$B$4</code>. If your calculation takes more than one cell, use an add-on that puts the values into the input cells of your model.</p>
   <h3>Does the table update by itself?</h3>
-  <p>A table made of formulas does. A table created with Goal Seek – Fast &amp; Private is a snapshot: create it again after you have changed the model.</p>
+  <p>A table made of formulas does. A table created with our add-on is a snapshot: create it again after you have changed the model.</p>
   <h3>What is the difference between a data table and Goal Seek?</h3>
   <p>A data table shows the result for many inputs. <a href="../how-to-goal-seek-in-google-sheets/">Goal Seek</a> works backwards: you name the result, and it finds the one input that leads to it.</p>
   <h3>Does it cost anything?</h3>
-  <p>No. Goal Seek – Fast &amp; Private is free and has no daily limit. It asks for access to the spreadsheet you use it in, not to your other files.</p>
+  <p>No. Our add-on is free and has no daily limit. It asks for access to the spreadsheet you use it in, not to your other files.</p>
 
-  <p class="meta back"><a href="../index.html" lang="en">← Goal Seek – Fast &amp; Private for Google Sheets</a></p>
+  <p class="meta back"><a href="../index.html" lang="en">← Goal Seek, Data Table &amp; Sensitivity Analysis for Google Sheets</a></p>
 </main>
 <footer>
   Written by Fabian Hönes · <a href="https://arbeitstyp.de/impressum.html">Impressum</a> ·
